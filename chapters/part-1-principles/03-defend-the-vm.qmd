@@ -1,10 +1,21 @@
 # Defend the VM, Standardize the Boundary {#sec-defend-the-vm}
 
-## The Bitter Lesson, Turned Inward {#sec-bitter-lesson-vm}
+## Muscle, Not Fat {#sec-bitter-lesson-vm}
 
-- Rich Sutton's *Bitter Lesson* applied to agentic systems: why hand-crafted harness workflows, rigid prompt pipelines, and deterministic memory heuristics keep losing to general model capability—provided the model has a general substrate to inhabit
-- Concentrating all of Plurnk's heresy inside a small, fiercely defended virtual machine: giving the model fewer, more universal primitives instead of sprawling single-purpose toolbags
-- Three classical systems ancestors refactored for stochastic intelligence: Plan 9 (everything is an addressable URI), Smalltalk (a persistent live image rather than disposable runs), and Emacs (one uniform text and selection algebra across every resource)
+Applied to agentic tooling, Rich Sutton's *Bitter Lesson*—that general methods scaling with intelligence inevitably outrun clever hand-coded domain tricks—is usually read as a mandate to build the thinnest possible harness.
+In the popular imagination, the harness will simply wither away like the state after a Communist revolution.
+Plurnk rejects that conclusion in favor of what looks, at first glance, like a deliberately "fat" runtime.
+
+The plurnky reading of the Bitter Lesson is that models will only keep getting stronger—and are already far more capable than most tooling assumes.
+To use that strength, a model needs an environment sophisticated enough to hand it real leverage.
+Plurnk's bulk is muscle, not fat: it expands the surface area the model directly owns rather than shrinking the environment down to a chat loop and a shell escape.
+
+Where thin wrappers drop the model into `sh` and wish it luck, Plurnk synthesizes three older systems ideas—Plan 9's everything-is-a-URI namespace, Smalltalk's persistent live image, and Emacs's uniform text and selection algebra—into a virtual machine built for a stochastic operator.
+Every resource in a workspace, from project files and MCP tool schemas down to the model's own distilled `note` entries, lives in one addressable namespace and gets indexed automatically so the model's operations and pattern queries compose across all of them.
+
+That uniform substrate is strictly better than falling back on raw Unix command-line tools for routine discovery and editing.
+A capable model can certainly muddle through with `ripgrep` and `python`—assuming both happen to be installed—but every Unix utility brings its own flag dialect, output quirk, escaping trap, and failure mode.
+The virtual machine won't be sublimated away by stronger models, because it isn't heuristic scaffolding trying to think on the model's behalf; it is deterministic plumbing built to serve and amplify stochastic intelligence rather than substitute for it.
 
 ## Open Standards at the Surface {#sec-open-standards-surface}
 

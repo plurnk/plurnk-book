@@ -47,7 +47,7 @@ Under this discipline, the model decides for itself what stays in the pot: readi
 That is an extra responsibility for the model, and one that should never be abdicated.
 When context fills up, the runtime doesn't "help" by compacting—it simply refuses to admit new bulk until the model clears room for it.
 
-## Mastering Model-Managed Memory {#sec-mastering-memory}
+## Boiling the Pot {#sec-boiling-the-pot}
 
 Once the model owns its memory, figuring out what matters stops being the runtime's job—and just as importantly, it stops being the application developer's job too.
 Entire categories of agentic plumbing simply evaporate.
