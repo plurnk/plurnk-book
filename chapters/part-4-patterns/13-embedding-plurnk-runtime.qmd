@@ -1,8 +1,8 @@
 # Embedding Plurnk as an Application Runtime {#sec-embedding-plurnk}
 
 - Crossing the threshold from *using* Plurnk as an engineering workbench to *embedding* `plurnk-service` as the agentic engine inside your own software product
-- Architectural tour of **Funishments** in production: how the web application pairs human family accountability (`/`, `/play`) with **Scoutmaster Gookie** (`/chat`) running inside `plurnk-service`
-- Workspace isolation by design: giving Gookie her own dedicated workspace (`gookie/`) with her own `AGENTS.md`, `.agents` skills, `REWARDS.md` policy context, and authenticated media directory (`gookie/media/`) separate from the application's source tree
-- Least-privilege capability attenuation: scoping embedded agent sessions with the capability semilattice (`session:<wsId>`, `files:read`/`files:write`, `mcp:<server>`, `net` restrictions) so an application agent cannot wander into host shell execution or sibling workspaces
-- Multi-member conversation topology: mapping authenticated application users (`ExteriorActor` identity attribution) onto persistent per-member coaching threads while preserving shared household domain truth
-- Process topology, health checks (`/healthz`, daemon `quiescence()`), Unix domain socket vs. loopback HTTP binding, and credential boundaries in deployment
+- Architectural tour of **Funishments** in production: how the web application pairs household accountability (`/`, `/play`) with **Scoutmaster Gookie** (`/chat`) running inside `plurnk-service`
+- Workspace isolation by design: giving Gookie her own dedicated workspace (`gookie/`) with her own `AGENTS.md`, Scouting skills, reward guidelines, and authenticated media directory (`gookie/media/`) separate from the application's source tree
+- Least-privilege capability attenuation: scoping embedded agent sessions (`session:<wsId>`, `files:read`/`files:write`, `mcp:<server>`, `net` boundaries) so an application persona cannot wander into host shell execution or sibling workspaces
+- Multi-member conversation topology: mapping authenticated household members onto persistent per-Scout coaching threads while sharing common household state
+- Process topology, health checks, Unix domain socket vs. loopback HTTP binding, and credential boundaries in deployment

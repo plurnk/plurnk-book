@@ -2,8 +2,8 @@
 
 - Why Plurnk treats configuration as a layered environment cascade (`default` → `host` / XDG `~/.config/plurnk/.env` → `service` → `workspace` → `session`) rather than mutating committed repository files
 - Why provider API keys belong to `plurnk-service` (the daemon), never to stateless terminal or web clients
-- Inspecting and mutating configuration cleanly (`plurnk daemon config defaults`, `plurnk daemon config set`, and client configuration planes) while respecting key-editability policies and never echoing secret values
-- Model catalog discovery via `models.dev` (`@plurnk/plurnk-models`), provider adapters (`@plurnk/plurnk-providers`), and ergonomic selector aliases (`@plurnk/plurnk-aliases`)
-- Filtering and sorting candidate models by capability, context window, and USD-per-1M-token cost (`inputPer1M`, `outputPer1M`, `reasoningPer1M`, `cacheReadPer1M`, `cacheWritePer1M`)
+- Inspecting and updating configuration cleanly (`plurnk daemon config defaults`, `plurnk daemon config set`, and live client settings) without leaking secret values
+- Model discovery via `models.dev` (`plurnk models`), provider routing, and ergonomic model aliases
+- Comparing candidate models by capability, context window, and token pricing—including testing modest local models alongside frontier models
 - Tuning durable `Effort` levels (`off`, `adaptive`, `low`, `medium`, `high`, `xhigh`, `max`) per session or delegated `work` / `fork` child
-- Reading usage and spend projections (`usageStatus`, complete totals vs. `knownUsage` / `knownCostUsd` subtotals across retries and failovers)
+- Tracking token usage and spend transparently across workspaces, retries, and model routes

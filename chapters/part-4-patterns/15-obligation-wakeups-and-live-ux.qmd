@@ -2,7 +2,7 @@
 
 - The anti-pattern of chatty ambient agents that interrupt every click, waste tokens, and pollute transcripts
 - Obligation-driven wakeups ("silence by default"): waking the agent *only* when a domain transition creates an explicit obligation she owes
-- Case study in *Funishments*: why human-assigned item activity stays strictly on the task board (readable by Gookie later via `/mcp` if needed), whereas submitting a Gookie-assigned item for verification or finishing a Gookie-assigned Play deck dispatches a concise summary turn to `/chat`
-- Choosing `runLoop` delivery dispositions (`reply` / `wake`, `"injected_next_turn"`, `"enqueued_new_loop"`, `"published_passive"`) to match user concurrency and rapid multi-action bursts
-- Building calm, progressive-enhancement agentic UIs backed by `/acp` and `/notifications` SSE (`NotificationsClient`, `Last-Event-ID` resume, snapshot resync): the breathing chat header indicator while a turn is pending, automatic board refresh, and smooth transition to `/chat` on reply arrival without breaking no-JS navigation
-- Rendering rich agent deliverables safely in the browser: GFM prose, inline Mermaid SVGs, authenticated local media (`/chat/media/:filename`), and domain reference links while stripping unsafe HTML
+- Case study in **Funishments**: why human-assigned chore activity stays strictly on the task board (readable by Gookie later via `/mcp` when relevant), whereas submitting a Gookie-assigned task for sign-off or finishing a merit-badge Play deck dispatches a concise summary turn to `/chat`
+- Handling user concurrency cleanly: waking an active or idle session vs. publishing passive observations that don't force an immediate reply
+- Building calm, progressive-enhancement agentic UIs over `/acp` and `/notifications` SSE (`Last-Event-ID` resume and snapshot resync): the breathing chat header indicator while a turn is pending, automatic board refresh, and smooth transition to `/chat` on reply arrival without breaking no-JS navigation
+- Rendering rich agent deliverables safely in the browser: GFM prose, inline Mermaid SVGs, authenticated local media, and Scouting reference links while stripping unsafe HTML

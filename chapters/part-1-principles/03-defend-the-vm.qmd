@@ -1,9 +1,18 @@
 # Defend the VM, Standardize the Boundary {#sec-defend-the-vm}
 
-- The architectural prime directive: defend the core organs of the Plurnk virtual machine while converging aggressively on open standards everywhere outside it
-- Three intellectual ancestors: Plan 9's mountable URI namespaces, Smalltalk's persistent image, and Emacs's uniform selection and text-region algebra
-- ACPv2 as the Schelling point for agent-client interaction: becoming an ACPv2 agent paradigmatically rather than maintaining a permanent bespoke translation layer (`_plurnk/action` as a shrinking residual bridge only where ACPv2 has no native noun yet)
-- Symmetrical standards leadership across MCP (both outbound host and inbound `/mcp` server), Agent Skills (`SKILL.md`), OAuth 2.1 / PKCE, RFC 9457 Problem Details, SARIF 2.1.0, W3C Trace Context / OpenTelemetry, and SSE (`/notifications`)
-- Explicit rejection of single-vendor proprietary file and directory conventions in favor of portable open contracts (`AGENTS.md`, `SKILL.md`, `mcp.json`, `mcp.d/*.json`)
-- POSIX / GNU / Unix bedrock: XDG paths, `NO_COLOR`, signals, exit codes, `stdio`, and Unix domain sockets (`PLURNK_SOCKET`)
-- Total renames and erasing retired forms: keeping living specifications, schemas, and code free of compatibility shims and historical sediment
+## The Bitter Lesson, Turned Inward {#sec-bitter-lesson-vm}
+
+- Rich Sutton's *Bitter Lesson* applied to agentic systems: why hand-crafted harness workflows, rigid prompt pipelines, and deterministic memory heuristics keep losing to general model capability—provided the model has a general substrate to inhabit
+- Concentrating all of Plurnk's heresy inside a small, fiercely defended virtual machine: giving the model fewer, more universal primitives instead of sprawling single-purpose toolbags
+- Three classical systems ancestors refactored for stochastic intelligence: Plan 9 (everything is an addressable URI), Smalltalk (a persistent live image rather than disposable runs), and Emacs (one uniform text and selection algebra across every resource)
+
+## Open Standards at the Surface {#sec-open-standards-surface}
+
+- Why "weird in the middle, standard at the surface" insulates both your daily workbench and your production applications from vendor lock-in
+- Rejecting single-vendor proprietary config silos and bespoke SDK wrappers in favor of portable, plain-text open contracts (`AGENTS.md`, `SKILL.md`, `mcp.json`)
+- Converging on **ACPv2** for client-to-agent session control and **MCP** symmetrically in both directions (consuming external tools *and* exposing Plurnk workspaces as `/mcp` servers), backed by standard OAuth 2.1 and `/notifications` SSE
+
+## Standing on Unix Bedrock {#sec-unix-bedrock}
+
+- Refactoring Unix for models *inside* the VM without abandoning Unix *outside* it: `stdio` pipelines, exit codes, `NO_COLOR`, XDG directories, layered `.env` files, and Unix domain sockets
+- What this boundary discipline buys **Funishments** (and your own projects): routing freely across frontier and local models, switching seamlessly among CLI, Web, and Telegram surfaces, and embedding **Scoutmaster Gookie** over standard `/acp` and `/mcp` with zero proprietary glue

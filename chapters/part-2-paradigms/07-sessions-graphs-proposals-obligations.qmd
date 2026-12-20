@@ -1,9 +1,9 @@
 # Sessions, Graphs, Proposals, and Obligations {#sec-sessions-graphs}
 
-- Why opaque one-shot subagents fail when delegated engineering or domain workflows require follow-up, inspection, or structured contracts
-- First-class durable session graphs: `work` (fresh child session), `fork` (branched from a donor session), `bare` (stateless structured or unstructured completion), `send`, `wait`, `done`, and `fail`
-- Open Messages, `reply` / `wake` semantics, and JSON Schema 2020-12 `outputSchema` validation at admission and resolution (non-short-circuiting diagnostics across every leaf violation)
-- Exterior actor attribution (`ExteriorActor`) when humans, webhooks, or multi-user applications address sessions
-- Stopped-world Proposals (`ProposalPolicy`: `review | accept | reject`), `SessionOwner` boundaries, standing `allow_always` / `reject_always` grants, and structured client elicitations (`ClientInteractionRequest` in `form` and `url` modes)
-- The principal and session capability meet-semilattice (`acp`, `session`, `files:read`, `files:write`, `exec:<runtime>`, `mcp:<server>:<tool>`, `net`, `net:read`, down to hermetic `[]` $\bot$ reasoning sessions)
-- Durable schedules and obligations (`@plurnk/plurnk-schedule`), daemon quiescence (`quiescence()`), and `?passive=1` SSE hibernation
+- Why opaque one-shot subagents fall short when delegated engineering or domain workflows need follow-up questions, auditability, or strict output contracts
+- First-class durable session graphs instead of external orchestration frameworks: `work` (fresh child session), `fork` (branched from an existing session), `bare` (stateless single-call inference), `send`, `wait`, `done`, and `fail`
+- Open Messages, `reply` / `wake` semantics, and JSON Schema `outputSchema` enforcement when you need machine-checked structured deliverables from a session
+- Attribution when multiple humans, chat members, or application users talk to workspaces and sessions
+- Stopped-world Proposals (`review`, `accept`, `reject`), standing permission grants, and structured interactive questions/forms posed back to the user
+- Least-privilege capability scopes (`acp`, `session`, `files:read`, `files:write`, `exec`, `mcp:<server>:<tool>`, `net`, `net:read`, down to hermetic zero-I/O reasoning sessions)
+- Built-in durable schedules and obligations driven by `_plurnk` without external cron wrappers

@@ -1,8 +1,8 @@
 # Contract-Driven Plurnking {#sec-contract-driven-plurnking}
 
 - Putting the complete developer workbench together on the **Funishments** repository (`SPEC.md`-first development, SQLite migrations, server-rendered progressive enhancement, PWA offline read rules, and Playwright verification suites)
-- Driving multi-file exploration and surgical refactoring with the 6 pattern dialects (`&` symbol graphs, `$` JSONPath, `//` XPath, `~` FTS5, `/` regex) and `@<Base62>` line-anchored edits
-- Keeping documentation, `SPEC.md`, schemas, tests, and implementation aligned in single atomic landings (total renames, zero retired-form residue)
-- Delegating parallel verification, no-JS browser checks, and edge-case audits across child sessions (`work` and `fork`) while keeping the main architectural session clean
-- Using forensic snapshots, interviews, and reports (`@plurnk/plurnk-digest`) and OpenTelemetry traces (`@plurnk/plurnk-otel`) to diagnose misbehaving turns or upstream model regressions at the root cause
-- Enforcing deterministic release gates (`npm run verify`) before signing and pushing commits
+- Driving multi-file exploration and surgical refactoring with the 6 pattern dialects (`&` symbol graphs, `$` JSONPath, `//` XPath, `~` full-text, `/` regex, and globs) and `@<anchor>` content-anchored edits
+- Keeping documentation, `SPEC.md`, schemas, tests, and implementation aligned as the application grows
+- Delegating parallel verification, no-JS browser checks, and merit-badge deck audits across child sessions (`work` and `fork`) while keeping the main architectural session focused
+- Using turn digests and OpenTelemetry traces (`OTEL_*`) when diagnosing misbehaving prompts or comparing model behavior
+- Enforcing deterministic release gates (`npm run verify`) before landing changes

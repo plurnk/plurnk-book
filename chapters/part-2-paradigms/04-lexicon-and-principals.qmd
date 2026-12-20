@@ -1,11 +1,11 @@
 # The Plurnky Lexicon and the Three Principals {#sec-lexicon-and-principals}
 
 - Core vocabulary required to reason cleanly about Plurnk without overloading generic "agent" buzzwords
-- The three principals sharing one workspace address space, statement AST, consent gate, and causal journal: `model` (stochastic reasoning), `client` (humans and external applications), and `_plurnk` (deterministic schedules, sentinels, and derivations)
-- Daemon (`plurnk-service`) vs. stateless clients (`plurnk` CLI/Term, `plurnk-web`, `plurnkbot`, IDEs, custom `/acp` consumers)
-- Workspace vs. Session (`<workspaceId>#<sessionName>`): why workspaces exist even without a filesystem `project_root` or an active model route, and what state belongs to a workspace vs. an individual session
-- Loops, turns, and lifecycle dispositions (`idle`, `queued` `100`, `running` `102`, `parked` `202`, `completed` `<400`, `cancelled` `499`, `failed` `>=400`)
-- Entries, channels, weights, and channel states (`static`, `active`, `passive`, `closed`, `errored`)
-- Packet assembly and tokenomics ("one room, one gauge, one rule"): `log:///<loop>/<turn>/<action>/<leaf>` receipt coordinates, `ceil(chars / 2)` curation weight calibrated against live provider token reports, the `## Log Curation` gauge (`tokens`, `budget`, `percent`, and `largest` outliers), and engine rails (`413 result-exceeds-budget` bounded preview pages, `budget_exceeded` cleanup directives, and `continued_without_note`)
-- Factual English diagnostic discipline: RFC 9457 `ProblemDetails` (`type`, `title`, `status`, `detail`, `recovery`) and `Notice` observations that report what was read and done without guessing intent
-- Mapping the three principals onto *Funishments*: human family members (`client`), Scoutmaster Gookie (`model`), and scheduled/event-driven obligations (`_plurnk`)
+- The three principals sharing one workspace address space, consent gate, and causal journal: `model` (stochastic reasoning), `client` (humans and external applications), and `_plurnk` (deterministic schedules, sentinels, and environment updates)
+- Daemon (`plurnk-service`) vs. stateless clients (`plurnk` CLI/Term, `plurnk-web`, `plurnkbot`, editors, and custom `/acp` applications)
+- Workspace vs. Session (`<workspaceId>#<sessionName>`): why workspaces can exist with or without a project folder on disk, and what belongs to the shared workspace vs. an individual session
+- Loops, turns, and session lifecycles (queued, running, parked waiting on work or replies, completed, cancelled, or failed)
+- Entries, channels, and live vs. settled stream states
+- How the session packet gives the model proprioception over its finite context budget (addressable `log:///` receipts, bounded preview pages, live curation gauges, and clear refusal notices instead of hidden compaction)
+- Factual diagnostic discipline: RFC 9457 Problem Details and notices that tell the model and developer *what* was read, *what* failed, and *how* to write a valid call without guessing intent
+- Mapping the three principals onto **Funishments**: family members (`client`), **Scoutmaster Gookie** (`model`), and scheduled or event-driven obligations (`_plurnk`)
