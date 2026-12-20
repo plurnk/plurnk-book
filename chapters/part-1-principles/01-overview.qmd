@@ -17,7 +17,7 @@ To the untrained eye, Linux looks like a bare command prompt rather than an IDE;
 Give a model the right principles, paradigms, practices, and patterns, and its work begins to compound in ways first-generation harnesses simply cannot reach.
 
 What does that look like in practice?
-It means giving the model one unified URI address space for every resource, one coherent instruction set for reading and mutating that space, and one pattern meta-notation for querying and transforming it at scale—then letting the model use those same primitives to curate its own context instead of having its memory compacted from the outside.
+It means giving the model one unified URI address space for every resource, one coherent instruction set for reading and mutating that space, and one pattern meta-notation for querying and transforming it at scale (@sec-everything-is-a-uri)—then letting the model use those same primitives to curate its own context (@sec-perpetual-stew) instead of having its memory compacted from the outside.
 That is the core of Plurnk: a **P**attern-**L**ookup **U**niversal **R**esource **N**etwor**k**.
 
 That core is the virtual machine—the environment the model actually inhabits.
@@ -49,7 +49,31 @@ Notice those two nouns that keep surfacing: *workspace* and *session*.
 In a first-generation chat harness, a conversation is just an ephemeral transcript pointed at a working directory; close the process and the room disappears.
 Plurnk splits persistent agency into two distinct layers on the daemon.
 A **workspace** is the shared place: usually anchored to a project folder, it owns the indexed resource tree, shared MCP servers, skills, personas, schedules, and configuration.
-Inside a workspace live one or more **sessions**—durable, addressable threads of agency, each with its own execution loop and self-curated working memory.
+Inside a workspace live one or more **sessions**—durable, addressable threads of agency, each with its own execution loop and self-curated working memory (@fig-daemon-topology).
+
+```{mermaid}
+%%| label: fig-daemon-topology
+%%| fig-cap: "Stateless clients and applications connect over port 1066 to durable workspaces and sessions inside plurnk-service."
+%%| fig-width: 5.2
+flowchart LR
+  subgraph Clients["Stateless Surfaces"]
+    CLI["plurnk CLI & Term"]
+    Web["Plurnk Web (/)"]
+    Bot["plurnkbot"]
+    App["Funishments App"]
+  end
+
+  subgraph Daemon["plurnk-service (:1066)"]
+    Ports["/acp · /mcp · /notifications"]
+    subgraph WS["Workspace"]
+      S1["session1"]
+      S2["scoutmaster"]
+    end
+    Ports --> WS
+  end
+
+  CLI & Web & Bot & App --> Ports
+```
 
 That two-layer split makes everyday Unix composition and persistent interactive work play together naturally.
 Launch `plurnk` bare inside a repository and Plurnk Term attaches to that folder's workspace and resumes your default `session1`.
@@ -63,8 +87,8 @@ plurnk --session="scoutmaster" "Which rank requirements still need lessons?"
 Because every client—CLI, Term, Web, `plurnkbot`, or an editor speaking `ACPv2`—is just a stateless window onto `plurnk-service`, provider API keys, MCP connections, and working memory belong to the daemon rather than to any terminal tab.
 Close your laptop, disconnect mid-turn, or hop from a shell session to a phone browser, and the mind on the other end is still standing in the same room—with its curated context intact rather than wiped on exit or compacted into mush.
 
-Plurnk is the most weird in the middle but strives to be the least weird at the surface.
 By closely tracking the latest emerging agentic standards, Plurnk integrates with your meta-harness, can be called by your other agents, and slides right into the standard interfaces of your existing agentic pipelines and runtimes.
+A settling community with settling standards is already taking shape, and Plurnk strives to align with it rather than introducing yet another bespoke, proprietary interface to contend with.
 
 ## Meet Funishments {#sec-meet-funishments}
 
@@ -75,5 +99,5 @@ Unlike most weekend to-do apps, Funishments kept compounding instead of collapsi
 Today it is an agentic web application that tracks daily responsibilities, runs my consulting practice, homeschools our children, and delivers high-level household reporting to my wife.
 Inside it lives **Scoutmaster Gookie**, an embedded Plurnk persona connected to `plurnk-service` over `/acp` and equipped with narrow domain tools over `/mcp` to author interactive lessons, verify completed work, and coach each member of the troop without ever touching raw database state.
 
-Funishments is free and open source, and it serves as our running example throughout this book because it was both built *with* Plurnk (Part III) and built *on* Plurnk (Part IV).
-It shows what happens when an environment solves the hardest headaches of agentic development at the root: discovery, orientation, and memory simply *work*, leaving you and the model free to focus on what is actually worth discovering, building, and remembering.
+Funishments is free and open source, and it serves as our running example throughout this book because it was both built *with* Plurnk (Part III, @sec-contract-driven-plurnking) and built *on* Plurnk (Part IV, @sec-embedding-plurnk).
+It shows what happens when an environment solves the hardest headaches of agentic development at the root: discovery, orientation, and memory become stochastic considerations, not plumbing problems.

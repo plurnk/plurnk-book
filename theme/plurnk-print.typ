@@ -29,6 +29,8 @@
   width: 100%,
 )
 
+#show terms: block.with(above: 0.65em, below: 1em)
+
 #show heading.where(level: 1): it => {
   it
 }

@@ -31,6 +31,9 @@ jobs:
         with:
           version: "1.11.9"
 
+      - name: Install Quarto headless shell for diagram rendering
+        run: quarto install chrome-headless-shell --no-prompt
+
       - name: Verify contracts and render HTML, Typst PDF, and EPUB3
         run: npm test
 

@@ -185,7 +185,7 @@ const renderOut = execFileSync("quarto", ["render"], {
 
 assert.doesNotMatch(
   renderOut,
-  /Unable to resolve crossref|\?@sec-/i,
+  /Unable to resolve crossref|\?@(?:sec|fig|tbl|lst)-/i,
   "Quarto reported unresolved cross-references",
 );
 
