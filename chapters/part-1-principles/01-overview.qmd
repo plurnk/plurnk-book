@@ -8,4 +8,25 @@
 - Introducing the running project, **Funishments**: ordered daily accountability stack (`/`), interactive Magic Markdown Play decks (`/play`), and per-member coaching (`/chat`) with **Scoutmaster Gookie**
 - The dual role *Funishments* plays across the book: a real codebase we evolve *with* Plurnk (Part III) and an agentic web application built *on* Plurnk via `/acp` and `/mcp` (Part IV)
 
-You can't strike a moving target by aiming directly at it. When I started building plurnk, I realized that Agentic Development was the target to aim for, but that the target was moving faster than anything has ever moved in the entire history of software development.
+## Leading the Target {#sec-leading-the-target}
+
+You can't strike a moving target by aiming directly at it.
+When I started building Plurnk, agentic development was clearly the target, but it was moving faster than anything in the history of software.
+To build an environment that wouldn't be obsolete on arrival, I had to lead the target—aiming somewhere far afield, fiercely opinionated, and bordering on the absurd.
+
+What does agentic development actually look like today?
+Is the endgame really a chatbot wrapper around a model with shell permissions bolted on?
+That first-generation recipe works surprisingly well—not because the chat wrapper is right, but because dropping into `sh` hands the model fifty years of Unix's composable, accretive tooling.
+
+Plurnk rests on several strong convictions, chief among them this: models deserve an operating environment built around stochastic intelligence, not one inherited from human operators typing at 1970s Unix teletypes and minicomputers.
+For the first principles of the Unix philosophy to survive the agentic era, they have to be refactored into a radically different substrate.
+
+To the untrained eye, Linux looks like a bare command prompt rather than an IDE; Plurnk looks like another agentic chat harness rather than an agentic runtime, virtual machine, and operating environment.
+Give a model the right principles, paradigms, practices, and patterns, and its work begins to compound in ways first-generation harnesses simply cannot reach.
+
+What does that look like in practice?
+It means giving the model one unified URI address space for every resource, one coherent instruction set for reading and mutating that space, and one pattern meta-notation for querying and transforming it at scale—then letting the model use those same primitives to curate its own context instead of having its memory compacted from the outside.
+That is the core of Plurnk: a **P**attern-**L**ookup **U**niversal **R**esource **N**etwor**k**.
+
+That core is the virtual machine—the environment the model actually inhabits.
+The rest of the Plurnk ecosystem bridges that opinionated engine to the two worlds outside it: the open protocol standards where modern tools and agents meet, and the developers and end users building and living with agentic software.

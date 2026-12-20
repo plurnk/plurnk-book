@@ -7,6 +7,7 @@ Normative contract for `plurnk-book`: ***Practicing Plurnk: Building Agentic Sol
 - **Title:** *Practicing Plurnk: Building Agentic Solutions with Plurnk*
 - **Posture:** Opinionated, technically exact craft book in the O'Reilly / Larry Wall (*Programming Perl*) tradition—philosophical conviction backed by canonical virtual-machine semantics.
 - **Authorial ownership:** Chapter files begin as skeletal checklists of topics to cover so structure, terminology, and progression stay coherent across the manuscript. Agents must not replace skeletal topic checklists with synthetic book prose unless explicitly directed for a specific section.
+- **House style & formatting:** Format prose with semantic line breaks (one sentence per line, blank line between paragraphs). Capitalize `Plurnk` when referring to the system/VM, format `` `plurnk` `` in monospace for the CLI binary, use lowercase *plurnk* / *plurnking* as a verb, always capitalize `Unix`, and prefer lowercase *agentic development* in running prose.
 
 ## 2. Licensing (`{§licensing}`)
 
