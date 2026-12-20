@@ -19,11 +19,22 @@ The virtual machine won't be sublimated away by stronger models, because it isn'
 
 ## Open Standards at the Surface {#sec-open-standards-surface}
 
-- Why "weird in the middle, standard at the surface" insulates both your daily workbench and your production applications from vendor lock-in
-- Rejecting single-vendor proprietary config silos and bespoke SDK wrappers in favor of portable, plain-text open contracts (`AGENTS.md`, `SKILL.md`, `mcp.json`)
-- Converging on **ACPv2** for client-to-agent session control and **MCP** symmetrically in both directions (consuming external tools *and* exposing Plurnk workspaces as `/mcp` servers), backed by standard OAuth 2.1 and `/notifications` SSE
+While Plurnk's virtual machine isn't an industry standard (yet!), every boundary around it is built to align strictly with open, community-governed specifications.
+Inside a turn, every capability speaks MCP: Plurnk's built-in verbs—even its `sh` shell executor—present to the model with the exact same MCP tool shape and behavior as any third-party server.
+On disk, workspaces ingest portable plain-text contracts (`AGENTS.md`, `SKILL.md`, `mcp.json`) rather than single-vendor configuration silos.
+
+In fact, open standards are the *only* way to talk to Plurnk.
+We dogfood that rule internally: Plurnk's CLI, Term, Web workbench, and `plurnkbot` all communicate with `plurnk-service` exclusively through standard `ACPv2`, `MCP`, OAuth 2.1, and `/notifications` SSE plumbing, with zero private backdoors.
+That contrarian core wrapped in a conventional crust means building with Plurnk incurs neither vendor lock-in nor integration debt.
 
 ## Standing on Unix Bedrock {#sec-unix-bedrock}
 
-- Refactoring Unix for models *inside* the VM without abandoning Unix *outside* it: `stdio` pipelines, exit codes, `NO_COLOR`, XDG directories, layered `.env` files, and Unix domain sockets
-- What this boundary discipline buys **Funishments** (and your own projects): routing freely across frontier and local models, switching seamlessly among CLI, Web, and Telegram surfaces, and embedding **Scoutmaster Gookie** over standard `/acp` and `/mcp` with zero proprietary glue
+Plurnk refuses to pretend that a raw 1970s Unix shell is an agentic operating environment—it isn't—yet from the outside, Plurnk behaves like a textbook Unix citizen.
+The `plurnk` client slots naturally into `stdio` shell pipelines with honest exit codes and `NO_COLOR` discipline, while `plurnk-service` exposes its entire surface over standard HTTP, WebSocket, and SSE on `http://localhost:1066` (or over a local Unix domain socket when you don't want a TCP port at all).
+
+All configuration flows through a single cascading environment-variable model—resolved across XDG config paths, the host shell, daemon flags, and scoped service, workspace, or session overrides.
+That same configuration plane is surfaced safely back to the model as an MCP tool (redacting secrets at the boundary), giving humans and models one unified way to tune the runtime.
+Because every build system, container runtime, and CI runner already speaks environment variables and standard streams, Plurnk drops into existing infrastructure without ceremony.
+
+For an application like Funishments, that discipline pays off immediately: we can swap Scoutmaster Gookie between frontier cloud models and local weights through environment configuration alone, steer workspaces from terminal pipes or Telegram, and embed the entire agentic runtime over standard `/acp` and `/mcp`.
+With the principles behind Plurnk's contrarian core and conventional crust established, Part II steps inside the virtual machine to see how its paradigms actually work.
