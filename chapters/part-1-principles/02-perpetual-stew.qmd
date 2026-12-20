@@ -18,19 +18,41 @@ An agentic runtime's first priority, then, is protecting the quality of that con
 Measured against those three rules, compaction—even the "smart" variety that hands a bloated transcript off to a summarizer model to decide what still warrants attention—is an expensive, lossy disaster.
 Even a capable summarizer destroys addressability, leaving no underlying receipt to recover when a seemingly minor detail on line 340 turns out to be load-bearing twenty turns later.
 Categorically, no bystander model or deterministic filter can substitute for the principal model itself in judging what matters to the task in front of it.
-Worse still, rewriting the transcript prefix behind the model's back blows away the provider's KV cache—forcing you to pay full prefill latency and cost all over again right after paying for the compaction pass—while bigger context windows merely let append-only noise pile higher before falling off a more expensive cliff.
+
+At the risk of sounding like a therapist, it boils down to trust.
+Models that suffer compaction necessarily develop a learned helplessness where they're never really sure if what they're looking at is the ground truth or a summarized and truncated distortion of it.
+While caching and cost considerations seem relevant, benchmarking confirms that curation that trusts the model costs about as much as compaction that attempts to optimize for caching expenses.
+You pay the same, often less, for better results.
 
 ## Simmering the Stew {#sec-simmering-the-stew}
 
-- The Perpetual Stew metaphor (a pot kept simmering continuously—fresh ingredients go in, spent bones come out, reduced stock stays rich) paired with Smalltalk's persistent live image
-- Plurnk's prime memory invariant: `plurnk-service` never compacts behind the model's back
-- The 7-line session operating card (`plurnk.md`): why distilling every new conclusion, finding, and plan into parallel `note` calls every turn is an enforced operating contract (`continued_without_note`) rather than polite prompt advice
-- Every receipt has an address (`log:///<loop>/<turn>/<action>/<leaf>`): reading wide (`find` / `read`), distilling durable truth into `note` entries, and actively retiring (`kill`) or trimming (`edit`) spent raw bulk
+Think of a medieval perpetual stew: a pot kept simmering on the hearth indefinitely, where fresh ingredients go in, spent bones get fished out, and the reduced stock grows richer over weeks instead of getting dumped down the drain every night.
+In the lineage of Smalltalk's persistent live image, a Plurnk session treats context the same way—`plurnk-service` never compacts the pot behind the model's back.
 
-## One Room, One Gauge, One Rule {#sec-one-room-one-gauge}
+Instead, Plurnk relies on one operating rule, while everything else about plurnky behavior is revealed progressively through its tools and skills.
+That single rule exists because the model is expected to own every token of its context—including its chain of reasoning:
 
-- Giving stochastic intelligence physical proprioception over its own finite room instead of hiding token pressure until an invisible compaction cliff
-- Deterministic curation weight (`ceil(chars / 2)` calibrated against live provider token reports) and the `## Log Curation` packet gauge (`tokens`, `budget`, `percent`, plus `largest` pinpointing the heaviest `log:///` rows when pressure rises)
-- Guardrails that refuse silent amnesia: `413 result-exceeds-budget` (with bounded preview pages on oversized line reads so one careless full-file read never floods the room) and `budget_exceeded` notices requiring `log:///` cleanup before admitting new retrieval bulk
-- Keeping provider KV caches hot by isolating stable historical log prefixes from the trailing live status clump
-- Grounding in **Funishments**: how Perpetual Context lets developers evolve the codebase without losing `SPEC.md` constraints—and lets **Scoutmaster Gookie** coach a Scout across months of Tenderfoot-to-Eagle progress without summarized chat amnesia
+```text
+YOU MUST distill and persist EVERY new conclusion, finding, and plan into notes in parallel tool calls every turn.
+```
+
+Conventional harnesses pass raw reasoning traces from one turn to the next as the model's ongoing "thinking" about the task.
+That reasoning layer soon succumbs to the exact same bloat as the rest of the transcript: reasoning tokens pile up until truncated or summarized, typically requiring a sidecar model to reason about the reasoning—thinking hard about which thoughts the thinking model ought to keep thinking about.
+
+In Plurnk, any conclusions, findings, or plans the model fails to `note` evaporate when the turn settles.
+A `note` becomes a first-class, addressable artifact in regular context rather than an unfiltered monologue trapped in a shadow realm of raw reasoning.
+The obvious risk is that a model won't take enough notes—hence the aggressively worded singular commandment sitting at the very top of every packet.
+
+Under this discipline, the model decides for itself what stays in the pot: reading wide, boiling durable insights down into `note` entries, and retiring spent receipts and stale notes once their value has been extracted.
+That is an extra responsibility for the model, and one that should never be abdicated.
+When context fills up, the runtime doesn't "help" by compacting—it simply refuses to admit new bulk until the model clears room for it.
+
+## Mastering Model-Managed Memory {#sec-mastering-memory}
+
+Once the model owns its memory, figuring out what matters stops being the runtime's job—and just as importantly, it stops being the application developer's job too.
+Entire categories of agentic plumbing simply evaporate.
+
+With Funishments, we will stress-test that claim by throwing a household's worth of real life at Plurnk without bolting on RAG pipelines, writing custom salience filters to guess what matters, or sweeping away expired to-do items behind the scenes.
+Can even a modest local model juggle hundreds of recurring and one-off responsibilities, step into **Scoutmaster Gookie**'s boots with full command of every merit-badge program, and keep winning over weeks and months—growing sharper with time instead of dumber?
+
+We're going to find out.

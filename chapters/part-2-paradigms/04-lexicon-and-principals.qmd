@@ -6,5 +6,6 @@
 - Workspace vs. Session (`<workspaceId>#<sessionName>`): why workspaces exist even without a filesystem `project_root` or an active model route, and what state belongs to a workspace vs. an individual session
 - Loops, turns, and lifecycle dispositions (`idle`, `queued` `100`, `running` `102`, `parked` `202`, `completed` `<400`, `cancelled` `499`, `failed` `>=400`)
 - Entries, channels, weights, and channel states (`static`, `active`, `passive`, `closed`, `errored`)
+- Packet assembly and tokenomics ("one room, one gauge, one rule"): `log:///<loop>/<turn>/<action>/<leaf>` receipt coordinates, `ceil(chars / 2)` curation weight calibrated against live provider token reports, the `## Log Curation` gauge (`tokens`, `budget`, `percent`, and `largest` outliers), and engine rails (`413 result-exceeds-budget` bounded preview pages, `budget_exceeded` cleanup directives, and `continued_without_note`)
 - Factual English diagnostic discipline: RFC 9457 `ProblemDetails` (`type`, `title`, `status`, `detail`, `recovery`) and `Notice` observations that report what was read and done without guessing intent
 - Mapping the three principals onto *Funishments*: human family members (`client`), Scoutmaster Gookie (`model`), and scheduled/event-driven obligations (`_plurnk`)
