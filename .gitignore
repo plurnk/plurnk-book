@@ -3,6 +3,7 @@ dist/
 _site/
 _book/
 .quarto/
+*_files/
 .env
 .env.*
 !.env.defaults

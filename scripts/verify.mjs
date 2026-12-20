@@ -169,6 +169,7 @@ for (const file of tracked) {
   assert.ok(
     !file.startsWith("_book/") &&
       !file.startsWith(".quarto/") &&
+      !file.includes("_files/") &&
       !file.endsWith(".pdf") &&
       !file.endsWith(".epub"),
     `Generated build artifact must not be tracked in git: ${file}`,
