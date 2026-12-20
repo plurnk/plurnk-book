@@ -72,6 +72,8 @@ format:
     filecolor: "#7a1632"
     include-in-header:
       file: theme/plurnk-print.typ
+    include-before-body:
+      file: theme/plurnk-body.typ
   epub:
     toc: true
     toc-depth: 2

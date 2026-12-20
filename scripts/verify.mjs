@@ -19,6 +19,7 @@ const REQUIRED_FILES = [
   "theme/plurnk-light.scss",
   "theme/plurnk-dark.scss",
   "theme/plurnk-print.typ",
+  "theme/plurnk-body.typ",
   ".github/workflows/publish.yml",
 ];
 

@@ -1,13 +1,5 @@
 # An Overview of Plurnk {#sec-overview}
 
-- What Plurnk actually is in one breath: "The SQLite of Agent Runtimes" — a self-hosted, model-agnostic agentic VM daemon (`plurnk-service`) on port `1066`
-- Installing `@plurnk/plurnk` on Node.js 26+, Linux, macOS/Homebrew, Docker, or Dev Containers and letting first launch wake the background daemon
-- Running a zero-ceremony Unix one-shot (`plurnk "..."`, piping `git diff | plurnk`, structured `--json | jq`)
-- Stepping into interactive Plurnk Term (`plurnk`) and opening Plurnk Web (`http://localhost:1066/`) against the exact same live workspace and session
-- First encounter with a persistent, non-compacted workspace: observing how context survives client disconnects and surface switches
-- Introducing the running project, **Funishments**: ordered daily accountability stack (`/`), interactive Magic Markdown Play decks (`/play`), and per-member coaching (`/chat`) with **Scoutmaster Gookie**
-- The dual role *Funishments* plays across the book: a real codebase we evolve *with* Plurnk (Part III) and an agentic web application built *on* Plurnk via `/acp` and `/mcp` (Part IV)
-
 ## Leading the Target {#sec-leading-the-target}
 
 You can't strike a moving target by aiming directly at it.
@@ -30,3 +22,52 @@ That is the core of Plurnk: a **P**attern-**L**ookup **U**niversal **R**esource 
 
 That core is the virtual machine—the environment the model actually inhabits.
 The rest of the Plurnk ecosystem bridges that opinionated engine to the two worlds outside it: the open protocol standards where modern tools and agents meet, and the developers and end users building and living with agentic software.
+
+## Persistent Plurnking {#sec-persistent-plurnking}
+
+Plurnk runs as a background service, `plurnk-service`, that clients connect to (conventionally on port `1066`).
+It is designed to stay up as a persistent daemon, though the `plurnk` client will quietly spin up its own local daemon if it can't find one running.
+Type `plurnk` in a project directory and you land at a straightforward interactive prompt—without any fanfare announcing that you are actually attached to a durable *session* inside a *workspace* inside a persistent agentic environment.
+
+Once Plurnk is installed (@sec-unix-pipe-and-term), the `plurnk` client behaves like a standard shell filter when invoked with arguments or standard input, and opens interactive Plurnk Term otherwise:
+
+```bash
+plurnk "What is the Scout Oath?"
+```
+
+When you run that command, `plurnk` doesn't hoard conversation state inside your terminal process; it sends the prompt over the Agent Client Protocol v2 (`ACPv2`) to `plurnk-service` at `http://localhost:1066/acp`.
+Every surface of the daemon lives on port `1066`:
+
+- `/acp` — Agent Client Protocol v2 (`ACPv2`) for CLI calls, Plurnk Term, editors, and external applications
+- `/mcp` — Inbound Model Context Protocol endpoint (Plurnk is an MCP server in its own right, not just an MCP client)
+- `/notifications` — Server-Sent Events (SSE) Watch stream for monitoring live workspace and session activity
+- `/` — `plurnk-web`, the built-in browser and installable PWA workbench
+- `/quiescence`, `/storage`, and `/share` — Daemon idle and health probes, storage management, and portable workspace archives (alongside `/.well-known/*` endpoints when OAuth 2.1 authentication is enabled)
+
+Most of the time you don't need to think about that plumbing—until you open `http://localhost:1066/` in a browser to pick up work in Plurnk Web, or connect `plurnkbot` to the daemon so every private Telegram group you add your bot to becomes a live agentic workspace you can steer from your phone.
+
+Notice those two nouns that keep surfacing: *workspace* and *session*.
+In a first-generation chat harness, a conversation is just an ephemeral transcript pointed at a working directory; close the process and the room disappears.
+Plurnk splits persistent agency into two distinct layers on the daemon.
+A **workspace** is the shared place: usually anchored to a project folder (though a `plurnkbot` group chat doesn't need a directory on disk at all), it owns the indexed resource tree, shared MCP servers, skills, personas, schedules, and configuration.
+Inside a workspace live one or more **sessions**—durable, addressable threads of agency, each with its own execution loop and self-curated working memory.
+
+That two-layer split makes everyday Unix composition and persistent interactive work play together naturally.
+Launch `plurnk` bare inside a repository and Plurnk Term attaches to that folder's workspace and resumes your default `session1`.
+Run a pipeline in another terminal pane and `plurnk` executes a clean one-shot session inside that same already-indexed workspace without cluttering your interactive thread—or pass `--workspace` and `--session` to aim a shell command, terminal, and browser tab at the exact same conversation:
+
+```bash
+git diff | plurnk "Check this patch for broken invariants"
+plurnk --session session1 "Summarize what we still owe before release"
+```
+
+Because every client—CLI, Term, Web, `plurnkbot`, or an editor speaking `ACPv2`—is just a stateless window onto `plurnk-service`, provider API keys, MCP connections, and working memory belong to the daemon rather than to any terminal tab.
+Close your laptop, disconnect mid-turn, or hop from a shell session to a phone browser, and the mind on the other end is still standing in the same room—with its curated context intact rather than wiped on exit or compacted into mush.
+
+## Meet Funishments {#sec-meet-funishments}
+
+- Introducing the book's running application at 10,000 feet: ordered daily household accountability (`/`), interactive Magic Markdown Play decks (`/play`), and per-member coaching (`/chat`) with **Scoutmaster Gookie**
+- Why one nontrivial application anchors the book across two distinct planes:
+  - Developer workbench (Part III): wielding Plurnk to explore, refactor, and verify the *Funishments* codebase against its `SPEC.md` contract
+  - Embedded agentic runtime (Part IV): how *Funishments* embeds `plurnk-service` via `/acp` and a narrow domain `/mcp` surface to run Scoutmaster Gookie safely in production
+- Handing off to Chapter 2 (*The Perpetual Stew*): why none of this compounds if the runtime secretly compacts and forgets its own working memory
