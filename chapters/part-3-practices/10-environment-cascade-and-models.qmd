@@ -1,0 +1,9 @@
+# The Environment Cascade and Model Routing {#sec-environment-cascade}
+
+- Why Plurnk treats configuration as a layered environment cascade (`default` → `host` / XDG `~/.config/plurnk/.env` → `service` → `workspace` → `session`) rather than mutating committed repository files
+- Why provider API keys belong to `plurnk-service` (the daemon), never to stateless terminal or web clients
+- Inspecting and mutating configuration cleanly (`plurnk daemon config defaults`, `plurnk daemon config set`, and client configuration planes) while respecting key-editability policies and never echoing secret values
+- Model catalog discovery via `models.dev` (`@plurnk/plurnk-models`), provider adapters (`@plurnk/plurnk-providers`), and ergonomic selector aliases (`@plurnk/plurnk-aliases`)
+- Filtering and sorting candidate models by capability, context window, and USD-per-1M-token cost (`inputPer1M`, `outputPer1M`, `reasoningPer1M`, `cacheReadPer1M`, `cacheWritePer1M`)
+- Tuning durable `Effort` levels (`off`, `adaptive`, `low`, `medium`, `high`, `xhigh`, `max`) per session or delegated `work` / `fork` child
+- Reading usage and spend projections (`usageStatus`, complete totals vs. `knownUsage` / `knownCostUsd` subtotals across retries and failovers)

@@ -1,0 +1,9 @@
+# Preface {#sec-preface .unnumbered}
+
+- Who this book is for (systems engineers, tool builders, and application developers moving beyond disposable chat wrappers)
+- Why "plurnk" is simultaneously a daemon, a virtual machine, a verb, and an engineering posture
+- How the Four Parts progress from theoretical convictions (*Principles*) and virtual-machine anatomy (*Paradigms*) to day-to-day workbench fluency (*Practices*) and embedded production systems (*Patterns*)
+- How to read the book depending on immediate goal (wielding Plurnk on an existing repo vs. embedding Plurnk inside an agentic product)
+- Brief orientation to **Funishments** and **Scoutmaster Gookie** as the single running application seen from both developer-workbench and embedded-runtime planes
+- Typographic conventions, callout boxes, numbered code annotations, and URI/statement notation
+- Open-source collaboration model (canonical Gitea forge, public GitHub mirror) and dual-license terms (`CC BY-NC-ND 4.0` prose, `MIT` code)

@@ -1,0 +1,9 @@
+# Defend the VM, Standardize the Boundary {#sec-defend-the-vm}
+
+- The architectural prime directive: defend the core organs of the Plurnk virtual machine while converging aggressively on open standards everywhere outside it
+- Three intellectual ancestors: Plan 9's mountable URI namespaces, Smalltalk's persistent image, and Emacs's uniform selection and text-region algebra
+- ACPv2 as the Schelling point for agent-client interaction: becoming an ACPv2 agent paradigmatically rather than maintaining a permanent bespoke translation layer (`_plurnk/action` as a shrinking residual bridge only where ACPv2 has no native noun yet)
+- Symmetrical standards leadership across MCP (both outbound host and inbound `/mcp` server), Agent Skills (`SKILL.md`), OAuth 2.1 / PKCE, RFC 9457 Problem Details, SARIF 2.1.0, W3C Trace Context / OpenTelemetry, and SSE (`/notifications`)
+- Explicit rejection of single-vendor proprietary file and directory conventions in favor of portable open contracts (`AGENTS.md`, `SKILL.md`, `mcp.json`, `mcp.d/*.json`)
+- POSIX / GNU / Unix bedrock: XDG paths, `NO_COLOR`, signals, exit codes, `stdio`, and Unix domain sockets (`PLURNK_SOCKET`)
+- Total renames and erasing retired forms: keeping living specifications, schemas, and code free of compatibility shims and historical sediment

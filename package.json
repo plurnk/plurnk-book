@@ -1,0 +1,18 @@
+{
+  "name": "@plurnk/plurnk-book",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Practicing Plurnk: Building Agentic Solutions with Plurnk",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "build": "quarto render",
+    "clean": "rm -rf _book .quarto",
+    "preview": "quarto preview",
+    "test": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

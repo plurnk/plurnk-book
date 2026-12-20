@@ -1,0 +1,78 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - .nojekyll
+
+book:
+  title: "Practicing Plurnk"
+  subtitle: "Building Agentic Solutions with Plurnk"
+  author: "Plurnk Contributors"
+  output-file: "Practicing-Plurnk"
+  search: true
+  repo-url: https://github.com/plurnk/plurnk-book
+  downloads: [pdf, epub]
+  page-navigation: true
+  page-footer:
+    left: "Practicing Plurnk — Prose: CC BY-NC-ND 4.0 · Code: MIT"
+    right: "Canonical source: repo.possumtech.com/plurnk/plurnk-book"
+
+  chapters:
+    - index.qmd
+    - part: "Plurnky Principles"
+      chapters:
+        - chapters/part-1-principles/01-overview.qmd
+        - chapters/part-1-principles/02-perpetual-stew.qmd
+        - chapters/part-1-principles/03-defend-the-vm.qmd
+    - part: "Plurnky Paradigms"
+      chapters:
+        - chapters/part-2-paradigms/04-lexicon-and-principals.qmd
+        - chapters/part-2-paradigms/05-everything-is-a-uri.qmd
+        - chapters/part-2-paradigms/06-one-wire-tool.qmd
+        - chapters/part-2-paradigms/07-sessions-graphs-proposals-obligations.qmd
+    - part: "Plurnky Practices"
+      chapters:
+        - chapters/part-3-practices/08-unix-pipe-and-term.qmd
+        - chapters/part-3-practices/09-browser-workbench.qmd
+        - chapters/part-3-practices/10-environment-cascade-and-models.qmd
+        - chapters/part-3-practices/11-teaching-the-workspace.qmd
+        - chapters/part-3-practices/12-contract-driven-plurnking.qmd
+    - part: "Plurnky Patterns"
+      chapters:
+        - chapters/part-4-patterns/13-embedding-plurnk-runtime.qmd
+        - chapters/part-4-patterns/14-narrow-domain-mcp-surfaces.qmd
+        - chapters/part-4-patterns/15-obligation-wakeups-and-live-ux.qmd
+        - chapters/part-4-patterns/16-choreography-and-social-plurnking.qmd
+
+  appendices:
+    - appendices/a-isa-cli-slash-reference.qmd
+    - appendices/b-configuration-catalog.qmd
+    - appendices/c-glossary-of-plurnkisms.qmd
+
+code-annotations: below
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme/plurnk-light.scss]
+      dark: [darkly, theme/plurnk-dark.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    smooth-scroll: true
+  typst:
+    toc: true
+    toc-depth: 2
+    section-numbering: "1.1"
+    fontsize: 10pt
+    linestretch: 1.15
+    linkcolor: "#7a1632"
+    citecolor: "#7a1632"
+    filecolor: "#7a1632"
+    include-in-header:
+      file: theme/plurnk-print.typ
+  epub:
+    toc: true
+    toc-depth: 2
+    number-sections: true

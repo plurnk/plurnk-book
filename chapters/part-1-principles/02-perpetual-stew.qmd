@@ -1,0 +1,10 @@
+# The Perpetual Stew {#sec-perpetual-stew}
+
+- The orthodox industry assumption (append-only chat transcripts periodically summarized by lossy harness-side compaction) and why it fails serious engineering
+- How hidden compaction destroys invariant tracking, silently drops edge cases, and thrashes provider prompt/KV caches
+- The Perpetual Stew metaphor: ongoing, model-owned context curation inside a durable workspace address space
+- Lineage in Smalltalk's persistent live image rather than stateless request/response scripts
+- The 7-line session operating card (`plurnk.md`) and why distilling conclusions, findings, and plans into `note` operations every turn is a hard contract rather than polite advice
+- Addressable entry bodies and active curation via `read`, `edit`, and `kill` instead of sliding-window amnesia
+- Packet budgeting (`chars/2`), deterministic token/monetary accounting (`ProviderRequestAccounting`), and cache locality over long-horizon work
+- Why *Funishments* relies on durable per-member coaching continuity rather than summarized chat amnesia

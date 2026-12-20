@@ -1,0 +1,9 @@
+# The Browser Workbench {#sec-browser-workbench}
+
+- `@plurnk/plurnk-web` mounted at `/` on `plurnk-service` (`http://localhost:1066/`) as a pure `/acp` and `/notifications` client with zero private backend state (and disabling it headlessly via `PLURNK_WEB_ENABLED=0`)
+- Installable PWA workflow and switching seamlessly between CLI, Term, and Browser mid-turn
+- Managing parallel workspace sessions, watching live streaming turns, reviewing proposals, and answering schema-driven elicitations in the browser
+- Workspace file browsing, previewing, and editing with optimistic conflict detection
+- Automatic UI narrowing under capability-scoped tokens (full ACP workbench vs. `files:write` vs. `files:read` views)
+- Scoped runtime administration from the browser across `service`, `workspace`, and `session` planes (models, MCP servers, skills, personas, environment knobs, schedules, usage/spend, and storage reclamation)
+- Deployment topologies and authentication: zero-prompt local loopback, OIDC / OAuth 2.1 PKCE (`PLURNK_AUTH_ISSUER`, `PLURNK_AUTH_CLIENT_ID`), reverse-proxy cookie login (`PLURNK_WEB_AUTH_LOGIN_URL`, `PLURNK_WEB_AUTH_LOGOUT_URL`), and split-origin hosting (`PLURNK_ACP_URL`)

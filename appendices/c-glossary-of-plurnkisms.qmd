@@ -1,0 +1,5 @@
+# Glossary of Plurnkisms {#sec-appendix-glossary}
+
+- Alphabetical, opinionated Camel-Book-style definitions pairing crisp technical exactness with Plurnky voice
+- Core VM nouns to define: ACPv2, Aside, Bare Completion, Capability Semilattice, Channel, Compaction (and why Plurnk refuses it), Curated Log, Effort, Entry, Environment Cascade, Exterior Actor, Functionality
+- Operational & protocol terms to define: Loop, `MCP_WIRE_TOOL`, Notice, Obligation, Open Message, Operating Card (`plurnk.md`), Packet (`chars/2`), Passive Stream, Perpetual Stew, Persona (`persona://`), Plurnk (noun, verb, daemon), Principals (`model`, `client`, `_plurnk`), Problem Details (RFC 9457), Proposal, Quiescence, RENO (Reflective Emission Normalization), Session Graph (`work`/`fork`/`wait`/`send`/`done`/`fail`), Schelling Point, Skill (`skill://`), Total Rename, Turn, Watch (`Snapshot ⊕ Deltas`), Workspace

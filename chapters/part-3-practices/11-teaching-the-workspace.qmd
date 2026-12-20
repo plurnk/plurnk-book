@@ -1,0 +1,8 @@
+# Teaching the Workspace {#sec-teaching-the-workspace}
+
+- Separating what belongs in `SPEC.md` (normative system invariants), `AGENTS.md` (engineering boundaries and verification rules), `AGENTS.local.md` (untracked host/operator specifics), `SKILL.md` (on-demand procedural playbooks), and `persona://` (role, voice, and output contracts)
+- Authoring portable Agent Skills (`@plurnk/plurnk-agent-skills`, `@plurnk/plurnk-skills`) with resource trees, git/path provenance, and workspace lifecycle management (`list`, `discover`, `add`, `replace`, `enable`, `disable`, `remove`)
+- Defining workspace personas (`@plurnk/plurnk-personas`), default model/effort preferences, and optional JSON Schema `outputSchema` constraints
+- Attaching external MCP capabilities (`mcp.json`, `mcp.d/*.json`, ACP session admission `mcpServers`): `stdio` vs. `streamable-http` servers and `McpOAuth` flows (interactive PKCE, Client ID Metadata Documents, Dynamic Client Registration, `client_credentials`)
+- Understanding `FunctionalityProvenance` across `host`, `service`, `workspace`, and `session` origins
+- Examining how *Funishments* structures both its root repository `AGENTS.md` and Scoutmaster Gookie's workspace skills (such as curriculum and deck-authoring skills)

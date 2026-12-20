@@ -1,7 +1,12 @@
 node_modules/
 dist/
 _site/
+_book/
+.quarto/
 .env
 .env.*
 !.env.defaults
 *.log
+
+/.quarto/
+**/*.quarto_ipynb

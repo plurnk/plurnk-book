@@ -1,0 +1,11 @@
+# An Overview of Plurnk {#sec-overview}
+
+- What Plurnk actually is in one breath: "The SQLite of Agent Runtimes" — a self-hosted, model-agnostic agentic VM daemon (`plurnk-service`) on port `1066`
+- Installing `@plurnk/plurnk` on Node.js 26+, Linux, macOS/Homebrew, Docker, or Dev Containers and letting first launch wake the background daemon
+- Running a zero-ceremony Unix one-shot (`plurnk "..."`, piping `git diff | plurnk`, structured `--json | jq`)
+- Stepping into interactive Plurnk Term (`plurnk`) and opening Plurnk Web (`http://localhost:1066/`) against the exact same live workspace and session
+- First encounter with a persistent, non-compacted workspace: observing how context survives client disconnects and surface switches
+- Introducing the running project, **Funishments**: ordered daily accountability stack (`/`), interactive Magic Markdown Play decks (`/play`), and per-member coaching (`/chat`) with **Scoutmaster Gookie**
+- The dual role *Funishments* plays across the book: a real codebase we evolve *with* Plurnk (Part III) and an agentic web application built *on* Plurnk via `/acp` and `/mcp` (Part IV)
+
+You can't strike a moving target by aiming directly at it. When I started building plurnk, I realized that Agentic Development was the target to aim for, but that the target was moving faster than anything has ever moved in the entire history of software development.

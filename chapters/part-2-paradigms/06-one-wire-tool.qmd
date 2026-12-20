@@ -1,0 +1,10 @@
+# One Wire Tool to Rule Them All {#sec-one-wire-tool}
+
+- Why conventional MCP hosts serialize `tools/list` directly into `tools[]`—and how dynamic server connections or OAuth unlocks blow up prompt prefixes and invalidate provider KV caches mid-session
+- Plurnk's `MCP_WIRE_TOOL` invariant: exposing a single constant wire tool `mcp({ server, tool, aside, arguments })` on every emission-capable turn
+- Why `aside` precedes `arguments` in the wire schema (committing terse intent before payload)
+- Materializing tool catalogs and JSON Schemas on demand as `mcp:///` resources rather than stuffing every schema into every prompt prefix
+- `@plurnk/plurnk-parser` lowering (`lowerMcpCall`, `parseStatements`), canonical `PlurnkStatement` ASTs, and `ops://` turn-source reflection (`<server>.<tool>({ ... }) // aside`)
+- Reflective Emission Normalization (RENO): absorbing deterministic model-tier near-misses (range shorthands, tolerated field aliases, single-`=` JSONPath filters) while reserving `400` refusals with working-form `recovery` for genuinely ambiguous calls
+- Symmetrical MCP architecture (`@plurnk/plurnk-mcp`): Plurnk consuming external `stdio` and `streamable-http` MCP servers *and* exposing itself as an `/mcp` server to peer agents and applications
+- ACPv2 session transport (`/acp` over Streamable HTTP and WebSocket) paired with the idempotent `/notifications` SSE watch stream (`Snapshot ⊕ Deltas === Snapshot'`)

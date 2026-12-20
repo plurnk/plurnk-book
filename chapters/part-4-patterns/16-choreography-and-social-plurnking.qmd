@@ -1,0 +1,8 @@
+# Multi-Agent Choreography and Social Plurnking {#sec-choreography-and-social}
+
+- Orchestrating multi-session topologies (`work`, `fork`, `send`, `wait`, `done`, `fail`) with typed `outputSchema` contracts for fan-out research, adversarial code review, and staged pipelines
+- Exposing a Plurnk workspace *itself* as an `/mcp` server so external agents, editors, or peer Plurnk daemons can collaborate across trust boundaries
+- Social and multiplayer plurnking with **`plurnkbot`**: bringing persistent workspaces, exterior actor attribution (`ExteriorActor`), media handling, and shared memory into Telegram and group chat channels
+- Scheduled sentinels and standing maintenance jobs (`@plurnk/plurnk-schedule`) driven by `_plurnk` without external cron glue
+- Headless CI, conformance gates, and automated triage pipelines using `plurnk` one-shot JSON modes, `bare` schema-validated completions, and hermetic capability scopes
+- Knowing when *not* to add another agent: keeping topologies as flat and deterministic as the problem permits

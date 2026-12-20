@@ -1,0 +1,49 @@
+# Practicing Plurnk Specification
+
+Normative contract for `plurnk-book`: ***Practicing Plurnk: Building Agentic Solutions with Plurnk***.
+
+## 1. Purpose and Voice
+
+- **Title:** *Practicing Plurnk: Building Agentic Solutions with Plurnk*
+- **Posture:** Opinionated, technically exact craft book in the O'Reilly / Larry Wall (*Programming Perl*) tradition—philosophical conviction backed by canonical virtual-machine semantics.
+- **Authorial ownership:** Chapter files begin as skeletal checklists of topics to cover so structure, terminology, and progression stay coherent across the manuscript. Agents must not replace skeletal topic checklists with synthetic book prose unless explicitly directed for a specific section.
+
+## 2. Licensing (`{§licensing}`)
+
+The repository is dual-licensed:
+
+- [`LICENSE`](./LICENSE) — Dual-license summary and contributor notice.
+- [`LICENSE-PROSE`](./LICENSE-PROSE) — **CC BY-NC-ND 4.0** governing manuscript prose, figures, and illustrations (reserving commercial print/digital edition rights).
+- [`LICENSE-CODE`](./LICENSE-CODE) — **MIT** governing code listings, configuration snippets, themes, and verification tooling.
+
+## 3. Structural Arc (`{§structure}`)
+
+The book comprises a Preface (`index.qmd`), four alliterative Parts (16 chapters), and three Appendices:
+
+| Division | Scope | Running Example Plane (*Funishments*) |
+| :--- | :--- | :--- |
+| **Front Matter** | Preface (`index.qmd`) | Reader orientation, conventions, licensing, *how to plurnk* |
+| **Part I: Plurnky Principles** | Chapters 1–3: Overview tour, Perpetual Context vs. compaction, VM lineage & open boundary standards | 10,000-ft introduction to **Funishments** and **Scoutmaster Gookie (`🐹`)** |
+| **Part II: Plurnky Paradigms** | Chapters 4–7: Lexicon & three principals (`model`, `client`, `_plurnk`), URI namespaces & 14-verb / 6-pattern ISA, universal `mcp` wire tool + RENO + ACPv2, session graphs / proposals / obligations | Tracing workspace state, addressing, and protocol seams |
+| **Part III: Plurnky Practices** | Chapters 8–12: CLI & Plurnk Term, `plurnk-web` & remote auth, environment cascade & model routing, `AGENTS.md` / `SKILL.md` / `persona://` / `mcp.json`, contract-driven development | **Dev-time workbench:** evolving, refactoring, and verifying the *Funishments* codebase with Plurnk |
+| **Part IV: Plurnky Patterns** | Chapters 13–16: Embedded agent workspaces, narrow domain `/mcp` tool surfaces, obligation-driven wakeups & `/notifications` SSE UX, session-graph concurrency & `plurnkbot` | **Runtime substrate:** embedding Plurnk inside *Funishments* to power Scoutmaster Gookie safely in production |
+| **Appendices** | Appendices A–C: ISA / CLI / slash-command reference, `.env` cascade catalog, Glossary of Plurnkisms | Desk and e-reader lookup |
+
+## 4. Terminology and Hygiene Invariants (`{§hygiene}`)
+
+- **Canonical VM alignment:** All verbs, matcher sigils, URI schemes, capability tokens, and protocol surfaces must match `@plurnk/plurnk-contracts`, `@plurnk/plurnk-service`, `@plurnk/plurnk`, `@plurnk/plurnk-web`, and `plurnkbot`.
+- **Total rename on *Funishments*:** The running example application is named **Funishments** everywhere. Retired working names must never appear in manuscript sources, examples, or metadata.
+- **Standards symmetry:** Do not teach or endorse single-vendor lock-in configuration conventions (`CLAUDE.md`, `.claude/`, `.cursor/`); reference open standards (`AGENTS.md`, `SKILL.md`, `mcp.json`, ACPv2, MCP, OAuth 2.1) exclusively, except when explicitly contrasting why Plurnk rejects single-vendor conventions in Chapter 3.
+- **Source-only repository:** Generated outputs (`_book/`, `.quarto/`, rendered `.pdf`/`.epub`) are never tracked in Git.
+
+## 5. Toolchain, Publishing, and Verification (`{§verification}`)
+
+- **Single-source engine:** Quarto (`_quarto.yml`, `project.type: book`) rendering Markdown (`.qmd`) into three outputs:
+  1. `html` — Searchable responsive web book (`theme/plurnk-web.scss`) deployed to GitHub Pages via `.github/workflows/publish.yml` (`actions/upload-pages-artifact` + `actions/deploy-pages`, with no `gh-pages` branch).
+  2. `typst` — Trade-trim (`7in × 9.1875in`) print-edition PDF (`theme/plurnk-print.typ`).
+  3. `epub` — Valid EPUB3 e-book linked alongside the PDF from the web edition navbar.
+- **Verification gate (`npm test`):** Executes `scripts/verify.mjs`, asserting:
+  1. Presence and non-emptiness of `SPEC.md`, `LICENSE`, `LICENSE-PROSE`, `LICENSE-CODE`, `_quarto.yml`, and `.github/workflows/publish.yml`.
+  2. Exact bidirectional parity between chapters/appendices declared in `_quarto.yml` and `.qmd` files on disk, each carrying an explicit `{#sec-...}` anchor.
+  3. Zero retired example names, zero tracked build artifacts, and clean fenced-block closure across all `.qmd` files.
+  4. Successful `quarto render` producing `_book/index.html`, the Typst `.pdf`, and the `.epub` artifact without cross-reference failures.

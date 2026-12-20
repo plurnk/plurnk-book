@@ -1,0 +1,9 @@
+meta:
+  name: Practicing Plurnk
+
+color:
+  palette:
+    crimson: "#7a1632"
+    ink: "#1c1e21"
+    paper: "#fcfbf8"
+  primary: crimson

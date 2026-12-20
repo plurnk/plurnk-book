@@ -1,0 +1,10 @@
+# ISA, CLI, and Slash-Command Quick Reference {#sec-appendix-isa}
+
+- Summary table of the universal `mcp({ server, tool, aside, arguments })` wire envelope and `<server>.<tool>({ ... }) // aside` statement syntax
+- Complete reference for the 14 core `plurnk` verbs (`read`, `find`, `edit`, `copy`, `move`, `kill`, `note`, `work`, `fork`, `bare`, `send`, `done`, `fail`, `wait`) with required/optional fields and turn dispositions
+- Host runtime executors (`sh`, `js`, `python3`) and Functionality/administrative tools (`env`, `mcp`, `members`, `personas`, `schedule`, `skills`, `question`, `storage`)
+- Text range grammar (`"N"`, `"0"`, `"-1"`, `"N,M"`, `"SL,SC,EL,EC"`, `@<5 Base62>` line anchors) and 1-based Unicode code-point `TextRegion` rules
+- Bulk matcher sigil reference (`//` `xpath`, `/` or `^` `regex`, `$` `jsonpath`, `~` `fulltext` FTS5, `&` `graph` symbol relations, and fallback `glob`)
+- Built-in URI schemes (`file://`, `workspace:///`, `session://`, `mcp:///`, `ops://`, `skill://`, `persona://`, `reasoning://`, `exec:///`, `http(s)://`, `ws(s)://`)
+- Principal and session capability semilattice tokens (`acp`, `session`, `files:read`, `files:write`, `exec`, `mcp`, `net`, `net:read`)
+- `plurnk` CLI flags, standard stream descriptors (`stdout`, `stderr`, `fd 3` NDJSON events, `fd 4` reasoning), exit codes, and interactive slash commands (`/review`, `/loops`, `/loop <n>`, etc.)

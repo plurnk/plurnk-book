@@ -1,6 +1,29 @@
-# plurnk-book
+# Practicing Plurnk
 
-A book on how to plurnk.
+> *Building Agentic Solutions with Plurnk*
+
+Open-source manuscript for the book on how to plurnk, featuring **Funishments** and **Scoutmaster Gookie (`🐹`)** as the running application and embedded agentic runtime throughout.
+
+See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and build specification.
+
+## Structure
+
+- **Part I — Plurnky Principles:** Overview tour, Perpetual Context vs. compaction, and defending the VM while standardizing boundaries.
+- **Part II — Plurnky Paradigms:** The three principals (`model`, `client`, `_plurnk`), URI namespaces, the 14-verb / 6-pattern ISA, universal `mcp` + RENO + ACPv2, and session graphs.
+- **Part III — Plurnky Practices:** Wielding the CLI, Plurnk Term, `plurnk-web`, cascading `.env` configuration, `AGENTS.md` / `SKILL.md` / `persona://`, and contract-driven engineering on *Funishments*.
+- **Part IV — Plurnky Patterns:** Embedding Plurnk as an application runtime, narrow domain `/mcp` surfaces, obligation-driven wakeups & `/notifications` SSE UX, and multi-agent / social plurnking (`plurnkbot`).
+- **Appendices:** ISA / CLI / Slash-Command Reference, Configuration Catalog, and the Glossary of Plurnkisms.
+
+## Build & Verify
+
+Requires [Quarto](https://quarto.org/) (bundles Pandoc and Typst) and Node.js 26+:
+
+```sh
+npm test          # contract lint + full HTML, Typst PDF, and EPUB3 render
+npm run preview   # live-reloading local web preview
+```
+
+Rendered outputs land in `_book/` (untracked) and deploy automatically to GitHub Pages via GitHub Actions on pushes mirrored to `github/main`.
 
 ## Remotes
 
@@ -9,4 +32,7 @@ A book on how to plurnk.
 
 ## License
 
-[MIT](LICENSE)
+Dual-licensed ([`LICENSE`](./LICENSE)):
+
+- **Prose, diagrams, and illustrations:** [CC BY-NC-ND 4.0](./LICENSE-PROSE)
+- **Code examples, scripts, and build tooling:** [MIT](./LICENSE-CODE)

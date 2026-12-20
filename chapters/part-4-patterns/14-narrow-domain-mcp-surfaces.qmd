@@ -1,0 +1,8 @@
+# Narrow Domain /mcp Surfaces {#sec-narrow-domain-mcp}
+
+- Why giving an embedded application agent raw SQL access or generic shell tools guarantees broken domain invariants and security holes
+- Designing a narrow, high-leverage `/mcp` server inside the host application that speaks domain nouns and enforces business rules at the tool boundary
+- Case study in *Funishments*: why human assigners remain the sole humans authorized to verify/edit their items while Gookie operates strictly through *Funishments*' administrative `/mcp` surface
+- Structured artifact authoring over `/mcp`: how Gookie authors and updates Magic Markdown Play decks (`item_play_artifacts` rendered at `/play/:itemId` with `reading`, `choices`, `exact_input`, and `open_input` cards) without exposing raw brittle markup in the human item editor
+- Preserving state invariants across mutations: reading and updating item notes (`items.note`) via `/mcp` without clearing active submissions, completions, streaks, or Play decks
+- Writing crisp tool schemas and RFC 9457 / MCP error diagnostics that guide the model toward valid domain actions in one turn without bloating prompt prefixes (leveraging Plurnk's `mcp:///` pull-on-demand schema loading)

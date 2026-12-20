@@ -1,0 +1,9 @@
+# Configuration and Environment Cascade Catalog {#sec-appendix-config}
+
+- Precedence order across the environment cascade (`default` → `host` / XDG `~/.config/plurnk/.env` → `service` → `workspace` → `session`) and ACP session admission overrides
+- Listener, socket, and origin variables (`PLURNK_PORT` / `:1066`, `PLURNK_SOCKET`, `PLURNK_ACP_URL`, `PLURNK_WEB_ENABLED`, public origin and reverse-proxy forwarding headers)
+- Authentication and authorization knobs (`PLURNK_AUTH_ISSUER`, `PLURNK_AUTH_CLIENT_ID`, capability scopes, `PLURNK_WEB_AUTH_LOGIN_URL`, `PLURNK_WEB_AUTH_LOGOUT_URL`)
+- Provider credential conventions, model routing defaults, `Effort` selectors, and `models.dev` catalog variables
+- Client rendering and history knobs (`PLURNK_CLIENT_HISTORY_ENTRIES`, `NO_COLOR`, `--color`)
+- Storage, SQLite persistence, quiescence/hibernation, and OpenTelemetry (`OTEL_*`) environment variables
+- Standard workspace files ingested without mutation (`AGENTS.md`, `AGENTS.local.md`, `SKILL.md`, `mcp.json`, `mcp.d/*.json`)
