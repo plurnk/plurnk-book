@@ -2,12 +2,25 @@
 
 ## Against Compaction {#sec-against-compaction}
 
-- The orthodox industry assumption: append-only chat transcripts periodically crushed down by harness-side "compaction" once the context window fills
-- Why external summarization is quiet brain damage for serious work: telephone-game distortion of invariants, dropped edge cases, forgotten dead ends, and lost line-level precision
-- The hidden systems penalty: how rewriting the conversation prefix behind the model's back invalidates provider prompt/KV caches in a single stroke
-- Why "bigger context windows" alone don't rescue append-only hoarding (attention dilution, latency, cost, and eventual cliff-edge compaction anyway)
+At bottom, an LLM is a simple machine: context goes in, tokens come out.
+The output is only ever as good as the input.
+An agentic runtime's first priority, then, is protecting the quality of that context—which boils down to three cardinal rules:
 
-## Model-Owned Curation {#sec-model-owned-curation}
+1. **Model Ownership.** Deterministic tooling shouldn't hold final authority over the context window.
+   The model is in the best position to judge what it needs, what has served its purpose, and what is still missing.
+   Writing harness heuristics to guess what belongs in the model's memory inverts how LLM technology actually works.
+
+2. **Addressability.** Model ownership only works if every piece of context has a stable address, giving the model a way to inspect, revisit, and curate its working memory at scale with patterns.
+
+3. **Lazy Previews.** The model needs to know what it can know.
+   Addressable preview receipts solve this: when an operation produces five hundred lines of output, the model receives a compact preview with an address and total extent, paging in deeper slices only at its own discretion.
+
+Measured against those three rules, compaction—even the "smart" variety that hands a bloated transcript off to a summarizer model to decide what still warrants attention—is an expensive, lossy disaster.
+Even a capable summarizer destroys addressability, leaving no underlying receipt to recover when a seemingly minor detail on line 340 turns out to be load-bearing twenty turns later.
+Categorically, no bystander model or deterministic filter can substitute for the principal model itself in judging what matters to the task in front of it.
+Worse still, rewriting the transcript prefix behind the model's back blows away the provider's KV cache—forcing you to pay full prefill latency and cost all over again right after paying for the compaction pass—while bigger context windows merely let append-only noise pile higher before falling off a more expensive cliff.
+
+## Simmering the Stew {#sec-simmering-the-stew}
 
 - The Perpetual Stew metaphor (a pot kept simmering continuously—fresh ingredients go in, spent bones come out, reduced stock stays rich) paired with Smalltalk's persistent live image
 - Plurnk's prime memory invariant: `plurnk-service` never compacts behind the model's back
