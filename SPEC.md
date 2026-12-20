@@ -33,7 +33,7 @@ The book comprises a Preface (`index.qmd`), four alliterative Parts (16 chapters
 ## 4. Terminology and Hygiene Invariants (`{§hygiene}`)
 
 - **Canonical VM alignment:** All verbs, matcher sigils, URI schemes, capability tokens, and protocol surfaces must match `@plurnk/plurnk-contracts`, `@plurnk/plurnk-service`, `@plurnk/plurnk`, `@plurnk/plurnk-web`, and `plurnkbot`.
-- **Total rename on *Funishments*:** The running example application is named **Funishments** everywhere. Retired working names must never appear in manuscript sources, examples, or metadata.
+- **Total rename & thematic motif on *Funishments*:** The running example application is named **Funishments** (featuring **Scoutmaster Gookie**) everywhere; favor subtle Scouting-aligned domain examples over generic `foo`/`bar` placeholders. Retired working names must never appear in manuscript sources, examples, or metadata.
 - **Standards symmetry:** Do not teach or endorse single-vendor lock-in configuration conventions (`CLAUDE.md`, `.claude/`, `.cursor/`); reference open standards (`AGENTS.md`, `SKILL.md`, `mcp.json`, ACPv2, MCP, OAuth 2.1) exclusively, except when explicitly contrasting why Plurnk rejects single-vendor conventions in Chapter 3.
 - **Source-only repository:** Generated outputs (`_book/`, `.quarto/`, rendered `.pdf`/`.epub`) are never tracked in Git.
 
