@@ -21,15 +21,15 @@ The repository is dual-licensed:
 
 ## 3. Structural Arc (`{§structure}`)
 
-The book comprises a Preface (`index.qmd`), four alliterative Parts (16 chapters), and three Appendices:
+The book comprises a Preface (`index.qmd`), four alliterative Parts (21 chapters), and three Appendices:
 
 | Division | Scope | Running Example Plane (*Funishments*) |
 | :--- | :--- | :--- |
 | **Front Matter** | Preface (`index.qmd`) | Reader orientation, conventions, licensing, *how to plurnk* |
-| **Part I: Plurnky Principles** | Chapters 1–3: Overview tour, Perpetual Context vs. compaction, VM lineage & open boundary standards | 10,000-ft introduction to **Funishments** and **Scoutmaster Gookie (`🐹`)** |
+| **Part I: Plurnky Principles** | Chapters 1–3: Overview tour, Perpetual Context vs. compaction, VM lineage & open boundary standards | 10,000-ft introduction to **Funishments** and **Scoutmaster Gookie** |
 | **Part II: Plurnky Paradigms** | Chapters 4–7: The Plurnk Environment (three principals, workspace/session/loops/turns/log, constant `mcp` wire tool + RENO), The Plurnk Primitives (URI namespaces, 7 resource/curation verbs, ranges, 6 pattern dialects), The Plurnk Subsystems (host runtimes, workspace subsystems, proposals & scopes), and The Plurnk Messaging Model (Open Messages, `send`/`wait`/`done`/`fail`, `work`/`fork`/`bare`, wire projections) | Tracing workspace state, addressing, subsystems, and messaging seams |
-| **Part III: Plurnky Practices** | Chapters 8–12: CLI & Plurnk Term, `plurnk-web` & remote auth, environment cascade & model routing, `AGENTS.md` / `SKILL.md` / `persona://` / `mcp.json`, contract-driven development | **Dev-time workbench:** evolving, refactoring, and verifying the *Funishments* codebase with Plurnk |
-| **Part IV: Plurnky Patterns** | Chapters 13–16: Multi-actor tenancy & embedded workspaces, operating-environment vs. narrow domain `/mcp` boundaries, native `schedule:///` obligations & event-driven `/notifications` SSE UX, session-graph concurrency & `plurnkbot` | **Operating-environment substrate:** building *Funishments* on Plurnk's native actors, obligations, event triggers, and entries |
+| **Part III: Plurnky Practices** | Chapters 8–17: Installing Plurnk (`systemd`/`plurnk.socket` scale-to-zero, containers, privilege boundaries), Configuring Plurnk (5-tier `.env` cascade, secrets, `models.dev`, `Effort`, OAuth 2.1), Command-Line Plurnk (Unix filters, `fd 3`/`fd 4`, CI), Terminal Plurnk (Plurnk Term, `: ` statements, `/loops`), Web & Desktop Plurnk (`plurnk-web`, collaborative rooms, `plurnk-omarchy`), Skills/Personas/Policy (`AGENTS.md`, `SKILL.md`, `PERSONA.md`), Application Runtime Plurnk (`/acp` Node SDKs, tenancy tokens, entries), Plurnk Notifications/Streams/Schedules (`/notifications` SSE, `stream.append`, `schedule:///`, `OTEL_*`), Plurnk Integrations (outbound/inbound `MCP`, editors, `plurnkbot`), and Plurnk Plugins & Extensions (`mimetype`, `exec`, `scheme`, `provider`, `module`) | Mastering every operational, interactive, and programmable Plurnk surface |
+| **Part IV: Plurnky Patterns** | Chapters 18–21: Contract-driven software engineering, Multi-actor domain architecture (three-role tenancy, actors, confined `PERSONA.md`), Narrow domain `/mcp` surfaces vs. operating-environment primitives, and Calm obligation-driven UX & multi-agent choreography (`work`/`fork`/`bare`, `plurnkbot`) | **Full-stack recipes & tutorials:** engineering *Funishments* *with* Plurnk and building *Funishments* *on* Plurnk |
 | **Appendices** | Appendices A–C: ISA / CLI / slash-command reference, `.env` cascade catalog, Glossary of Plurnkisms | Desk and e-reader lookup |
 
 ## 4. Terminology and Hygiene Invariants (`{§hygiene}`)

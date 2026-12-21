@@ -1,0 +1,8 @@
+# Installing Plurnk {#sec-installing-plurnk}
+
+- Choosing your deployment topology: automatic first-launch user daemon vs. persistent supervised workstation or server daemon
+- Installing `@plurnk/plurnk` and `plurnk-service` across Linux (`install.sh` and native packages), macOS (`brew install plurnk/tap/plurnk` and `brew services`), Node.js 26+ (`npm install -g --ignore-scripts @plurnk/plurnk`), Docker, and Dev Containers
+- Scale-to-zero process supervision with `systemd` (`plurnk.service` + `plurnk.socket`) and `launchd` (`plurnk.plist`): socket-activated cold starts, automatic idle hibernation (`PLURNK_SERVICE_IDLE_EXIT_SEC`), graceful proposal/question suspension across restarts, and clean SQLite WAL truncation on exit
+- Network and privilege boundaries: local loopback (`http://localhost:1066`) vs. Unix domain sockets (`PLURNK_SOCKET`), subprocess execution account isolation (`PLURNK_EXECS_SPAWN_USER`), and omitting optional web or telemetry packages on headless hosts (`--omit=optional`, `PLURNK_WEB_ENABLED=0`)
+- Reverse-proxy TLS termination, WebSocket/SSE forwarding headers, and `plurnk.nginx.conf` templates for shared or tailnet hosts
+- Verifying daemon health, active quiescence blockers, and storage posture (`/health`, `/quiescence`, `plurnk daemon status`, `plurnk-service config check`)

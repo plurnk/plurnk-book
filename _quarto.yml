@@ -32,17 +32,22 @@ book:
         - chapters/part-2-paradigms/07-the-plurnk-messaging-model.qmd
     - part: "Plurnky Practices"
       chapters:
-        - chapters/part-3-practices/08-unix-pipe-and-term.qmd
-        - chapters/part-3-practices/09-browser-workbench.qmd
-        - chapters/part-3-practices/10-environment-cascade-and-models.qmd
-        - chapters/part-3-practices/11-teaching-the-workspace.qmd
-        - chapters/part-3-practices/12-contract-driven-plurnking.qmd
+        - chapters/part-3-practices/08-installing-plurnk.qmd
+        - chapters/part-3-practices/09-configuring-plurnk.qmd
+        - chapters/part-3-practices/10-command-line-plurnk.qmd
+        - chapters/part-3-practices/11-terminal-plurnk.qmd
+        - chapters/part-3-practices/12-web-and-desktop-plurnk.qmd
+        - chapters/part-3-practices/13-skills-personas-and-policy.qmd
+        - chapters/part-3-practices/14-runtime-plurnk.qmd
+        - chapters/part-3-practices/15-plurnk-notifications.qmd
+        - chapters/part-3-practices/16-plurnk-integrations.qmd
+        - chapters/part-3-practices/17-plurnk-plugins.qmd
     - part: "Plurnky Patterns"
       chapters:
-        - chapters/part-4-patterns/13-embedding-plurnk-runtime.qmd
-        - chapters/part-4-patterns/14-narrow-domain-mcp-surfaces.qmd
-        - chapters/part-4-patterns/15-obligation-wakeups-and-live-ux.qmd
-        - chapters/part-4-patterns/16-choreography-and-social-plurnking.qmd
+        - chapters/part-4-patterns/18-contract-driven-plurnking.qmd
+        - chapters/part-4-patterns/19-multi-actor-domain-architecture.qmd
+        - chapters/part-4-patterns/20-narrow-domain-mcp-surfaces.qmd
+        - chapters/part-4-patterns/21-obligation-ux-and-choreography.qmd
 
   appendices:
     - appendices/a-isa-cli-slash-reference.qmd

@@ -29,7 +29,7 @@ Plurnk runs as a background service, `plurnk-service`, that clients connect to (
 It is designed to stay up as a persistent daemon, though the `plurnk` client will quietly spin up its own local daemon if it can't find one running.
 Type `plurnk` in a project directory and you land at a straightforward interactive prompt—without any fanfare announcing that you are actually attached to a durable *session* inside a *workspace* inside a persistent agentic operating environment.
 
-Once Plurnk is installed (@sec-unix-pipe-and-term), the `plurnk` client behaves like a standard shell filter when invoked with arguments or standard input, and opens interactive Plurnk Term otherwise:
+Once Plurnk is installed (@sec-installing-plurnk), the `plurnk` client behaves like a standard shell filter (@sec-command-line-plurnk) when invoked with arguments or standard input, and opens interactive Plurnk Term (@sec-terminal-plurnk) otherwise:
 
 ```bash
 plurnk "What is the Scout Oath?"
@@ -99,5 +99,5 @@ Unlike most weekend to-do apps, Funishments kept compounding instead of collapsi
 Today it is an agentic web application that tracks daily responsibilities, runs my consulting practice, homeschools our children, and delivers high-level household reporting to my wife.
 Inside it lives **Scoutmaster Gookie**, an embedded Plurnk persona running inside a shared household workspace—leaning on Plurnk's native workspace actors, recurring obligation schedules, and `/acp` streams while wielding narrow domain tools over `/mcp` to author interactive lessons and reward progress without ever touching raw database state.
 
-Funishments is free and open source, and it serves as our running example throughout this book because it was both built *with* Plurnk (Part III, @sec-contract-driven-plurnking) and built *on* Plurnk (Part IV, @sec-embedding-plurnk).
+Funishments is free and open source, and it serves as our running example throughout this book because it was both built *with* Plurnk (@sec-contract-driven-plurnking) and built *on* Plurnk (@sec-embedding-plurnk).
 It shows what happens when an operating environment solves the hardest headaches of agentic software at the root: discovery, orientation, and memory become stochastic considerations, not plumbing problems.

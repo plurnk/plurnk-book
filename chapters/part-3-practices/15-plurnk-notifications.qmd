@@ -1,0 +1,8 @@
+# Plurnk Notifications, Streams, and Schedules {#sec-plurnk-notifications}
+
+- The reactive event plane of `plurnk-service`: observing live transitions, ingesting continuous external data, and running scheduled or event-triggered obligations without polling loops
+- Consuming the Watch SSE feed (`GET /notifications[/<workspace>[/<session>]]`): `notifications/snapshot` cold starts, `Last-Event-ID` cursor resume and `notifications/resync`, `?since=now` tailing, event filtering, CORS configuration, and capability- or actor-isolated feeds
+- Preserving scale-to-zero idle hibernation while watching (`?passive=1` observer streams and reacting cleanly to `service/hibernating`)
+- Pushing external webhooks, build logs, and sensor or business events *into* workspaces via durable, head-rotating **Passive Streams** (`stream.append` / `stream.close` into `<scheme>:///<path>#<channel>`) without waking idle sessions
+- Automating deterministic and stochastic work with `schedule:///`: wall-clock and calendar schedules, bilateral `open -> review -> done` obligations, scripted macros, and event triggers over `<mcp>:///events/*` and `workspace:///*`
+- Exporting structured traces and operational metrics via OpenTelemetry (`OTEL_*`)

@@ -1,0 +1,8 @@
+# Configuring Plurnk {#sec-environment-cascade}
+
+- Why Plurnk routes every operational choice through a single five-tier environment cascade (`default` -> `host` / XDG `~/.config/plurnk/.env` & `conf.d/*.conf` -> `service` -> `workspace` -> `session`) instead of mutating tracked repository files
+- Keeping secrets out of client processes and model context: encrypted daemon secret custody (`plurnk daemon config set`), environment redaction boundaries, and subprocess inheritance ceilings
+- Inspecting, validating, and live-reloading effective configuration (`plurnk daemon config`, `show`, `defaults`, `check`, and `SIGHUP` reload)
+- Model discovery and routing via `models.dev` (`plurnk models`): provider routes, multimodal failover chains, ergonomic model aliases, local and tailnet inference endpoints, and comparing capability, context limits, and token pricing
+- Tuning durable reasoning `Effort` levels (`off`, `adaptive`, `low`, `medium`, `high`, `xhigh`, `max`) per session or delegated child route
+- Authentication, consent, and resource governance: zero-prompt loopback vs. OIDC / OAuth 2.1 (`PLURNK_AUTH_ISSUER`, `PLURNK_AUTH_CLIENT_ID`), proposal defaults (`PLURNK_SERVICE_PROPOSALS`) and host-effect burst circuit breakers, physical storage quotas (`PLURNK_SERVICE_STORAGE_QUOTA_BYTES`), and usage/spend accounting (`plurnk-service usage`)

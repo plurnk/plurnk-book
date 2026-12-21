@@ -10,8 +10,8 @@ See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and
 
 - **Part I — Plurnky Principles:** Overview tour, Perpetual Context vs. compaction, and defending the VM while standardizing boundaries.
 - **Part II — Plurnky Paradigms:** The Plurnk Environment (`model` / `client` / `_plurnk`, workspaces, sessions, turns, loops, log, single `mcp` envelope + RENO), The Plurnk Primitives (URI namespaces, resource/curation verbs, ranges, 6 pattern dialects), The Plurnk Subsystems (executors, workspace subsystems, proposals & scopes), and The Plurnk Messaging Model (Open Messages, `send`/`wait`/`done`/`fail`, `work`/`fork`/`bare`).
-- **Part III — Plurnky Practices:** Wielding the CLI, Plurnk Term, `plurnk-web`, cascading `.env` configuration, `AGENTS.md` / `SKILL.md` / `persona://`, and contract-driven engineering on *Funishments*.
-- **Part IV — Plurnky Patterns:** Embedding the operating environment (three-role tenancy & workspace actors), narrow domain `/mcp` surfaces, native `schedule:///` obligation wakeups & `/notifications` SSE UX, and multi-agent / social plurnking (`plurnkbot`).
+- **Part III — Plurnky Practices:** Installing, supervising, and configuring Plurnk; wielding Command-Line Plurnk, Plurnk Term, Web & Desktop (`plurnk-web`, `plurnk-omarchy`), and `AGENTS.md` / `SKILL.md` / `PERSONA.md`; plus programmable Application Runtime (`/acp`), Notifications/Streams/Schedules, Integrations (`MCP`, editors, `plurnkbot`), and Plugins & Extensions (`mimetype`, `exec`, `scheme`, `provider`, `module`).
+- **Part IV — Plurnky Patterns:** Architectural recipes and end-to-end tutorials built around *Funishments*: contract-driven software engineering, multi-actor domain architecture (three-role tenancy & workspace actors), narrow domain `/mcp` surfaces, calm obligation-driven UX, and multi-agent / multiplayer choreography.
 - **Appendices:** ISA / CLI / Slash-Command Reference, Configuration Catalog, and the Glossary of Plurnkisms.
 
 ## Build & Verify

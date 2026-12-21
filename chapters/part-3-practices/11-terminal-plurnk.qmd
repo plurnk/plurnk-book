@@ -1,0 +1,7 @@
+# Terminal Plurnk {#sec-terminal-plurnk}
+
+- Launching interactive **Plurnk Term** (`plurnk` with no arguments): why staying in the terminal's main screen buffer preserves native scrollback, search, copy-paste, and `tmux`/multiplexer ergonomics instead of hijacking the alternate screen
+- Attaching to project and folderless workspaces, switching across parallel named sessions, and detaching or reconnecting mid-turn without interrupting active loops
+- Inline human-in-the-loop governance: reviewing stopped-world Proposals (`accept`, `reject`, standing workspace rules, `Escape` vs. `/review`) and answering schema-driven `question` elicitations
+- Inspecting loop and turn forensics (`/loops`, `/loop <n>`), reading immutable turn sources (`ops://`, `reasoning://`, `note://`), checking live context gauges, and rewinding sessions cleanly
+- Running direct virtual-machine statements from the prompt (`: <statement>`) for zero-token reads, six-dialect pattern searches, manual context curation, and live subsystem adjustments

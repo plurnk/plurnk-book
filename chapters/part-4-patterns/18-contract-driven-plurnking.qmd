@@ -1,0 +1,8 @@
+# Contract-Driven Software Engineering {#sec-contract-driven-plurnking}
+
+- End-to-end engineering pattern: evolving a production codebase (**Funishments**) with `SPEC.md`-first contracts, SQLite migrations, server-rendered progressive enhancement, and automated Playwright suites
+- Driving multi-file architectural exploration and surgical refactoring across the six pattern dialects (`&` symbol graphs, `$` JSONPath, `//` XPath, `~` full-text, `/` regex, and globs) and `@hash` content-anchored edits
+- Keeping `SPEC.md`, schemas, documentation, and test coverage continuously aligned with implementation
+- Coordinating parallel verification, no-JS browser audits, and Scouting curriculum checks across persistent specialist sessions (`work` and `fork`) without cluttering the lead architectural session
+- Diagnosing misbehaving prompts or comparing frontier vs. local models with forensic `share` digests and turn archives
+- Enforcing deterministic release gates (`npm run verify`) before landing signed commits

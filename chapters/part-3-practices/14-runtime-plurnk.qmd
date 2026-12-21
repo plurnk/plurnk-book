@@ -1,0 +1,8 @@
+# Application Runtime Plurnk {#sec-runtime-plurnk}
+
+- Treating `plurnk-service` as the programmable agentic runtime inside your own Node.js or web application—introducing the clean SDK and wire primitives that Part IV later assembles into **Funishments**
+- Connecting a Node.js / TypeScript backend to `/acp` over WebSocket or Streamable HTTP with `@agentclientprotocol/sdk`, `@plurnk/plurnk-acp`, and `@plurnk/plurnk-client-kit`
+- Programmatic workspace and session lifecycle: creating or resuming named workspaces, submitting loops with verified causal `actor` profiles (`acp://<id>`) and `openPaths`, streaming turn updates, and handling Proposal and elicitation callbacks
+- Issuing and enforcing tenancy- and capability-scoped bearer tokens (`acp`, `session`, `actor`, `files:read`, `files:write`, qualified by symbolic workspace name) between your application backend, browser clients, and `plurnk-service`
+- Reading, writing, and serving workspace files and virtual Extended Storage entries directly over `/acp/<workspace>/entries` rather than duplicating artifact storage in your application database
+- Choosing between sidecar / socket-activated `plurnk-service` deployment and in-process Node composition (`new Daemon(...)` from `@plurnk/plurnk-service`)

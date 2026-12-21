@@ -1,0 +1,8 @@
+# Command-Line Plurnk {#sec-command-line-plurnk}
+
+- How the thin `plurnk` CLI acts as a stateless `ACPv2` Unix filter over `plurnk-service` without holding provider keys, MCP processes, or conversation transcripts locally
+- Non-interactive invocation modes: one-shot prompts (`plurnk "..."`), piped standard input, structured `--json` output, and raw JSON-RPC 2.0 `stdio` passthrough (`plurnk acp`)
+- Multi-descriptor Unix pipeline plumbing: settled deliverable on `stdout`, diagnostics on `stderr`, structured NDJSON session events on `fd 3`, and live model reasoning stream on `fd 4`
+- Targeting workspaces, named sessions, models, effort, and personas from shell commands (`--workspace`, `--session`, `--model`, `--effort`, `--persona`, `NO_COLOR` / `--color`)
+- Composing `plurnk` with classic Unix utilities (`git diff`, `jq`, `xargs`, shell pipelines), honest exit codes, and `Ctrl-C` cancellation vs. background continuation
+- Scripting headless CI conformance checks, automated triage jobs, and offline forensic session digests (`plurnk-service share` and `--requiem`)

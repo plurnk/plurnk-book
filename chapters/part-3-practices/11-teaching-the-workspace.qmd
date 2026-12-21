@@ -1,8 +1,0 @@
-# Teaching the Workspace {#sec-teaching-the-workspace}
-
-- Separating what belongs in `SPEC.md` (system invariants), `AGENTS.md` (engineering boundaries and verification rules), `AGENTS.local.md` (untracked host/operator specifics), `SKILL.md` (on-demand procedural playbooks), and `persona://` (role, voice, and output contracts)
-- Authoring portable Agent Skills (`SKILL.md` trees with supporting references and assets) and managing workspace skills (`list`, `discover`, `add`, `replace`, `enable`, `disable`, `remove`)
-- Defining workspace personas (`persona://`), default model and effort preferences, and optional JSON Schema `outputSchema` constraints
-- Attaching external MCP servers (`mcp.json`, `mcp.d/*.json`, and session-scoped servers) across `stdio` and `streamable-http` transports, including OAuth 2.1 authentication flows
-- Understanding how capabilities resolve across `host`, `service`, `workspace`, and `session` scopes
-- Examining how **Funishments** teaches both its development workspace (`AGENTS.md`) and **Scoutmaster Gookie**'s coaching workspace (Scouting rank, merit-badge, and lesson-deck skills)

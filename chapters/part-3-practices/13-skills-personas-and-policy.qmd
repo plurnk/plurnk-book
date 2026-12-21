@@ -1,0 +1,7 @@
+# Skills, Personas, and Workspace Policy {#sec-skills-personas-policy}
+
+- Teaching workspaces through open plain-text standards: separating what belongs in `SPEC.md` (system invariants), `AGENTS.md` (shared workspace policy), `AGENTS.local.md` (untracked host/operator rules), and `session://<name>/AGENTS.md` (per-session standing instructions)
+- Authoring portable Agent Skills (`SKILL.md` directories with progressive-disclosure reference guides, scripts, and assets under `.agents/skills/`) without bloating Turn-0 prompt prefixes
+- Managing skills live across `host`, `service`, and `workspace` scopes (`list`, `discover`, `add`, `replace`, `enable`, `disable`, `remove`) and understanding service-provided `skill://plurnk/` self-documentation
+- Defining workspace Personas (`PERSONA.md` / `persona://`): reusable role identity, default model and `Effort` routes, actor visibility (`workspace` vs. `actor`), monotonic capability-scope ceilings, required skill/MCP preflight, and JSON Schema `outputSchema` contracts
+- Governing project file membership (`members:///`) and workspace actors (`acp://<id>`) so sessions and participants see only the files and perspectives that belong to them

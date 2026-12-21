@@ -1,8 +1,0 @@
-# Obligation-Driven Wakeups and Live Agentic UX {#sec-obligation-wakeups}
-
-- The anti-pattern of chatty ambient agents—and the opposite anti-pattern of writing fragile backend-for-frontend (BFF) polling and webhook glue just to wake an agent at the right moment
-- Obligation-driven wakeups ("silence by default") powered natively by Plurnk's unified obligation and trigger engine (`schedule:///`)
-- How calendar-date and wall-clock schedules combine with built-in `open → review` agent-owner transitions so **Scoutmaster Gookie** wakes automatically when a Scout submits a Gookie-assigned obligation or finishes a merit-badge Play deck—at zero custom BFF wakeup glue—while human-assigned chore checkoffs stay quietly on the board
-- Durable event triggers over `<mcp>:///events/<topic>` and `workspace:///<glob>` changes when external systems or shared artifacts demand attention
-- Projecting `/acp` and `/notifications` SSE (`schedule/changed`, `workspace/entry-changed`, actor-targeted `question` elicitations, `Last-Event-ID` resume, and snapshot resync) into calm, progressive-enhancement web UIs: the breathing chat indicator while a turn runs, automatic board refresh, and smooth transition to `/chat` without breaking no-JS navigation
-- Rendering rich agent deliverables safely in the browser: GFM prose, inline Mermaid SVGs, authenticated `/acp/<workspace>/entries` media, and Scouting reference links while stripping unsafe HTML
