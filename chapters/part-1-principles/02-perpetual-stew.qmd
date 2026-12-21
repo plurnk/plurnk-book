@@ -4,7 +4,7 @@
 
 At bottom, an LLM is a simple machine: context goes in, tokens come out.
 The output is only ever as good as the input.
-An agentic runtime's first priority, then, is protecting the quality of that context—which boils down to three cardinal rules:
+An agentic operating environment's first priority, then, is protecting the quality of that context—which boils down to three cardinal rules:
 
 1. **Model Ownership.** Deterministic tooling shouldn't hold final authority over the context window.
    The model is in the best position to judge what it needs, what has served its purpose, and what is still missing.

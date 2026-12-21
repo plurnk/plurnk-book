@@ -1,8 +1,7 @@
 # Narrow Domain /mcp Surfaces {#sec-narrow-domain-mcp}
 
-- Why giving an embedded application agent raw SQL access or generic shell tools guarantees broken domain invariants and security holes
-- Designing a narrow, high-leverage `/mcp` server inside the host application that speaks domain nouns and enforces business rules at the tool boundary
-- Case study in *Funishments*: why human assigners remain the sole humans authorized to verify/edit their items while Gookie operates strictly through *Funishments*' administrative `/mcp` surface
-- Structured artifact authoring over `/mcp`: how Gookie authors and updates Magic Markdown Play decks (`item_play_artifacts` rendered at `/play/:itemId` with `reading`, `choices`, `exact_input`, and `open_input` cards) without exposing raw brittle markup in the human item editor
-- Preserving state invariants across mutations: reading and updating item notes (`items.note`) via `/mcp` without clearing active submissions, completions, streaks, or Play decks
-- Writing crisp tool schemas and RFC 9457 / MCP error diagnostics that guide the model toward valid domain actions in one turn without bloating prompt prefixes (leveraging Plurnk's `mcp:///` pull-on-demand schema loading)
+- Drawing the boundary between the **agentic operating environment** and your **application domain**: why everything undifferentiated belongs in Plurnk while everything uniquely yours belongs behind a narrow `/mcp` surface
+- What *Funishments* refuses to re-implement because Plurnk already owns it natively: workspace actors (`acp://<id>`), recurring daily and sticky obligation schedules, bilateral `open → review → done` task accountability (`schedule:///`), unforgeable actor attribution on outbound MCP calls, and declarative MCP skill activation
+- Why giving an embedded persona raw SQL access or generic shell tools still guarantees broken domain invariants
+- Designing *Funishments*'s razor-thin domain `/mcp` server around genuine Scouting and household rules: authoring and updating interactive Magic Markdown `Play` decks (`reading`, `choices`, `exact_input`, and `open_input` cards rendered at `/play/:itemId`), reopening individual study cards, and issuing bounded Scouting rewards against an auditable ledger
+- Writing crisp tool schemas and RFC 9457 / MCP error diagnostics that guide **Scoutmaster Gookie** toward valid domain actions in one turn without bloating prompt prefixes (leveraging Plurnk's `mcp:///` pull-on-demand schema loading)

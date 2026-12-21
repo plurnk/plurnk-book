@@ -13,7 +13,7 @@ That first-generation recipe works surprisingly well—not because the chat wrap
 Plurnk rests on several strong convictions, chief among them this: models deserve an operating environment built around stochastic intelligence, not one inherited from human operators typing at 1970s Unix teletypes and minicomputers.
 For the first principles of the Unix philosophy to survive the agentic era, they have to be refactored into a radically different substrate.
 
-To the untrained eye, Linux looks like a bare command prompt rather than an IDE; Plurnk looks like another agentic chat harness rather than an agentic runtime, virtual machine, and operating environment.
+To the untrained eye, Linux looks like a bare command prompt rather than an IDE; Plurnk looks like another agentic chat harness rather than an agentic operating environment and virtual machine.
 Give a model the right principles, paradigms, practices, and patterns, and its work begins to compound in ways first-generation harnesses simply cannot reach.
 
 What does that look like in practice?
@@ -27,7 +27,7 @@ The rest of the Plurnk ecosystem bridges that opinionated engine to the two worl
 
 Plurnk runs as a background service, `plurnk-service`, that clients connect to (conventionally on port `1066`).
 It is designed to stay up as a persistent daemon, though the `plurnk` client will quietly spin up its own local daemon if it can't find one running.
-Type `plurnk` in a project directory and you land at a straightforward interactive prompt—without any fanfare announcing that you are actually attached to a durable *session* inside a *workspace* inside a persistent agentic environment.
+Type `plurnk` in a project directory and you land at a straightforward interactive prompt—without any fanfare announcing that you are actually attached to a durable *session* inside a *workspace* inside a persistent agentic operating environment.
 
 Once Plurnk is installed (@sec-unix-pipe-and-term), the `plurnk` client behaves like a standard shell filter when invoked with arguments or standard input, and opens interactive Plurnk Term otherwise:
 
@@ -97,7 +97,7 @@ The first thing I started building with Plurnk was a family to-do list—**Funis
 
 Unlike most weekend to-do apps, Funishments kept compounding instead of collapsing under its own context.
 Today it is an agentic web application that tracks daily responsibilities, runs my consulting practice, homeschools our children, and delivers high-level household reporting to my wife.
-Inside it lives **Scoutmaster Gookie**, an embedded Plurnk persona connected to `plurnk-service` over `/acp` and equipped with narrow domain tools over `/mcp` to author interactive lessons, verify completed work, and coach each member of the troop without ever touching raw database state.
+Inside it lives **Scoutmaster Gookie**, an embedded Plurnk persona running inside a shared household workspace—leaning on Plurnk's native workspace actors, recurring obligation schedules, and `/acp` streams while wielding narrow domain tools over `/mcp` to author interactive lessons and reward progress without ever touching raw database state.
 
 Funishments is free and open source, and it serves as our running example throughout this book because it was both built *with* Plurnk (Part III, @sec-contract-driven-plurnking) and built *on* Plurnk (Part IV, @sec-embedding-plurnk).
-It shows what happens when an environment solves the hardest headaches of agentic development at the root: discovery, orientation, and memory become stochastic considerations, not plumbing problems.
+It shows what happens when an operating environment solves the hardest headaches of agentic software at the root: discovery, orientation, and memory become stochastic considerations, not plumbing problems.

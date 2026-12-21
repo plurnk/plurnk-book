@@ -10,12 +10,12 @@
 - Built-in capabilities on the `plurnk` server that adapt a workspace to its job through the exact same `mcp` call shape:
   - `env` — inspecting and tuning the cascading configuration plane without exposing secret values
   - `mcp` — discovering, attaching, authenticating, and toggling external `stdio` and `streamable-http` MCP servers
-  - `skills` and `personas` — managing portable `SKILL.md` playbooks (`skill://`) and role/voice/schema definitions (`persona://`)
-  - `members` and `storage` — controlling workspace file membership rules and inspecting or reclaiming physical storage quotas
-  - `schedule` and `question` — registering durable `_plurnk` schedules/triggers and posing structured interactive elicitations back to human users
+  - `skills` and `personas` — managing portable `SKILL.md` playbooks (`skill://`), declarative MCP skill activation, and `PERSONA.md` role, actor-visibility, capability-ceiling, and schema definitions (`persona://`)
+  - `members` and `storage` — controlling workspace actors (`acp://<id>`), file membership rules, and physical storage quotas
+  - `schedule` and `question` — registering durable `schedule:///` daily/sticky obligations, bilateral `open → review → done` accountability, and event triggers, plus posing actor-targeted interactive elicitations back to human users
 
 ## Proposals and Capability Scopes {#sec-proposals-and-scopes}
 
 - Why consent in Plurnk attaches to target URIs and effect classes rather than crude static tool-name allowlists
 - Stopped-world Proposals (`202` proposed; `review`, `accept`, `reject`) and standing approval rules
-- Attenuating authority cleanly with capability scopes (`acp`, `session`, `files:read`, `files:write`, `exec`, `mcp:<server>:<tool>`, `net`, `net:read`, down to hermetic zero-I/O reasoning sessions) so embedded personas like **Scoutmaster Gookie** hold only the exact surface they need
+- Three-role workspace tenancy (`acp` Steward · `session` Driver · `actor` Participant, addressable by symbolic workspace name) paired with fine-grained capability scopes (`files:read`, `files:write`, `exec`, `mcp:<server>:<tool>`, `net`, `net:read`, down to hermetic zero-I/O reasoning sessions) so embedded personas like **Scoutmaster Gookie** hold only the exact surface they need

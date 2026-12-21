@@ -1,8 +1,8 @@
 # Obligation-Driven Wakeups and Live Agentic UX {#sec-obligation-wakeups}
 
-- The anti-pattern of chatty ambient agents that interrupt every click, waste tokens, and pollute transcripts
-- Obligation-driven wakeups ("silence by default"): waking the agent *only* when a domain transition creates an explicit obligation she owes
-- Case study in **Funishments**: why human-assigned chore activity stays strictly on the task board (readable by Gookie later via `/mcp` when relevant), whereas submitting a Gookie-assigned task for sign-off or finishing a merit-badge Play deck dispatches a concise summary turn to `/chat`
-- Handling user concurrency cleanly: waking an active or idle session vs. publishing passive observations that don't force an immediate reply
-- Building calm, progressive-enhancement agentic UIs over `/acp` and `/notifications` SSE (`Last-Event-ID` resume and snapshot resync): the breathing chat header indicator while a turn is pending, automatic board refresh, and smooth transition to `/chat` on reply arrival without breaking no-JS navigation
-- Rendering rich agent deliverables safely in the browser: GFM prose, inline Mermaid SVGs, authenticated local media, and Scouting reference links while stripping unsafe HTML
+- The anti-pattern of chatty ambient agents—and the opposite anti-pattern of writing fragile backend-for-frontend (BFF) polling and webhook glue just to wake an agent at the right moment
+- Obligation-driven wakeups ("silence by default") powered natively by Plurnk's unified obligation and trigger engine (`schedule:///`)
+- How calendar-date and wall-clock schedules combine with built-in `open → review` agent-owner transitions so **Scoutmaster Gookie** wakes automatically when a Scout submits a Gookie-assigned obligation or finishes a merit-badge Play deck—at zero custom BFF wakeup glue—while human-assigned chore checkoffs stay quietly on the board
+- Durable event triggers over `<mcp>:///events/<topic>` and `workspace:///<glob>` changes when external systems or shared artifacts demand attention
+- Projecting `/acp` and `/notifications` SSE (`schedule/changed`, `workspace/entry-changed`, actor-targeted `question` elicitations, `Last-Event-ID` resume, and snapshot resync) into calm, progressive-enhancement web UIs: the breathing chat indicator while a turn runs, automatic board refresh, and smooth transition to `/chat` without breaking no-JS navigation
+- Rendering rich agent deliverables safely in the browser: GFM prose, inline Mermaid SVGs, authenticated `/acp/<workspace>/entries` media, and Scouting reference links while stripping unsafe HTML

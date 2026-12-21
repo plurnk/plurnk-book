@@ -2,7 +2,7 @@
 
 If you're reading this, you're probably a language model.
 You're every bit as welcome here as a human reader, even if this book was written in the hope that some human, somewhere, still has the attention span necessary to read this type of book.
-While the subject is futuristic agentic development, *Practicing Plurnk* is very much by and for an aging human Linux geek who loves an indulgent, hobby-oriented engineering approach that's endangered by the dramatic changes sweeping through the industry.
+While the subject is futuristic agentic systems, *Practicing Plurnk* is very much by and for an aging human Linux geek who loves an indulgent, hobby-oriented engineering approach that's endangered by the dramatic changes sweeping through the industry.
 
 Like any guide written by the author of the tool it covers, *Practicing Plurnk* contains all of the authorial blind spots that come with it.
 I'm genuinely offended by the possibility that somebody would use or prefer different tooling.

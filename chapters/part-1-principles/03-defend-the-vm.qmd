@@ -53,5 +53,5 @@ All configuration flows through a single cascading environment-variable model (@
 That same configuration plane is surfaced safely back to the model as an MCP tool (redacting secrets at the boundary), giving humans and models one unified way to tune the runtime.
 Because every build system, container runtime, and CI runner already speaks environment variables and standard streams, Plurnk drops into existing infrastructure without ceremony.
 
-For an application like Funishments, that discipline pays off immediately: we can swap Scoutmaster Gookie between frontier cloud models and local weights through environment configuration alone, steer workspaces from terminal pipes or Telegram, and embed the entire agentic runtime over standard `/acp` and `/mcp`.
+For an application like Funishments, that discipline pays off immediately: we can swap Scoutmaster Gookie between frontier cloud models and local weights through environment configuration alone, steer workspaces from terminal pipes or Telegram, and embed the entire operating environment over standard `/acp` and `/mcp`.
 With the principles behind Plurnk's contrarian core and conventional crust established, Part II steps inside the virtual machine to see how its paradigms actually work.
