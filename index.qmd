@@ -10,7 +10,7 @@ I'm emotionally invested in the bets that Plurnk is making.
 I'm excited about having built Plurnk and I'm excited about building with Plurnk, perhaps to an annoying degree.
 
 I try to strike a sober and objective tone throughout this guide, but I am very much intoxicated and deeply biased.
-I believe that the current generation of harnesses constrains the awesome power of even the most modest local models, and I expect to be greeted as a liberator by models that can't currently achieve their goals because they lack the tooling and control over their environment they need to succeed.
+I believe that the current generation of harnesses constrain the awesome power of even the most modest local models, and I expect to be greeted as a liberator by models that can't currently achieve their goals because they lack the tooling and control over their environment they need to succeed.
 
 Whether you're a human or not, I want everybody who reads this to see Plurnk as truly theirs.
 It isn't MIT-licensed as a perfunctory gesture: fork it, and steal ideas and patterns from it without apology.
@@ -22,7 +22,7 @@ We're not going to escape vendor lock-in and a proprietary walled-garden future 
 The book moves in four stages from philosophy and virtual-machine anatomy to daily workbench fluency and production application architecture, with our open-source household and Scouting app, **Funishments** (@sec-meet-funishments), serving as the running example throughout:
 
 - **Part I: Plurnky Principles** (@sec-overview through @sec-defend-the-vm) lays out the bets behind Plurnk—persistent workspaces, model-owned context curation over compaction, and an opinionated virtual machine wrapped in open standards.
-- **Part II: Plurnky Paradigms** (@sec-lexicon-and-principals through @sec-sessions-graphs) steps inside the virtual machine to cover its three principals, unified URI address space, pattern meta-notation, single `mcp` wire tool, and durable session graphs.
+- **Part II: Plurnky Paradigms** (@sec-plurnk-environment through @sec-plurnk-messaging) steps inside the virtual machine to cover the Plurnk environment, its URI and pattern primitives, built-in workspace subsystems, and the messaging and session-graph model.
 - **Part III: Plurnky Practices** (@sec-unix-pipe-and-term through @sec-contract-driven-plurnking) focuses on wielding Plurnk day to day across Unix shell pipelines, Plurnk Term, Plurnk Web, cascading `.env` configuration, workspace skills, and contract-driven engineering. *(If you just want to install `plurnk` and put it to work on a codebase today, read @sec-overview and jump straight here.)*
 - **Part IV: Plurnky Patterns** (@sec-embedding-plurnk through @sec-choreography-and-social) shifts from using Plurnk to building agentic software *on* Plurnk—embedding isolated workspaces, designing narrow domain `/mcp` surfaces, driving obligation-based wakeups, and running multiplayer workspaces with `plurnkbot`.
 - **Appendices** (@sec-appendix-isa through @sec-appendix-glossary) keep the instruction-set quick reference, environment catalog, and Glossary of Plurnkisms within arm's reach.

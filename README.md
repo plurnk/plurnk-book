@@ -9,7 +9,7 @@ See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and
 ## Structure
 
 - **Part I — Plurnky Principles:** Overview tour, Perpetual Context vs. compaction, and defending the VM while standardizing boundaries.
-- **Part II — Plurnky Paradigms:** The three principals (`model`, `client`, `_plurnk`), URI namespaces, the 14-verb / 6-pattern ISA, universal `mcp` + RENO + ACPv2, and session graphs.
+- **Part II — Plurnky Paradigms:** The Plurnk Environment (`model` / `client` / `_plurnk`, workspaces, sessions, turns, loops, log, single `mcp` envelope + RENO), The Plurnk Primitives (URI namespaces, resource/curation verbs, ranges, 6 pattern dialects), The Plurnk Subsystems (executors, workspace subsystems, proposals & scopes), and The Plurnk Messaging Model (Open Messages, `send`/`wait`/`done`/`fail`, `work`/`fork`/`bare`).
 - **Part III — Plurnky Practices:** Wielding the CLI, Plurnk Term, `plurnk-web`, cascading `.env` configuration, `AGENTS.md` / `SKILL.md` / `persona://`, and contract-driven engineering on *Funishments*.
 - **Part IV — Plurnky Patterns:** Embedding Plurnk as an application runtime, narrow domain `/mcp` surfaces, obligation-driven wakeups & `/notifications` SSE UX, and multi-agent / social plurnking (`plurnkbot`).
 - **Appendices:** ISA / CLI / Slash-Command Reference, Configuration Catalog, and the Glossary of Plurnkisms.

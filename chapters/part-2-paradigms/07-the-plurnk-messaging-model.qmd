@@ -1,0 +1,18 @@
+# The Plurnk Messaging Model {#sec-plurnk-messaging}
+
+## Open Messages and Turn Settlement {#sec-open-messages}
+
+- Why every unit of obliged work in Plurnk—whether from a human prompt, a peer session, or a `_plurnk` schedule—arrives as an addressable **Open Message** (`message://<session>/<key>`)
+- Communicating and settling obligations cleanly: `send` (with `reply` and `wake` control), `wait` (parking a loop at zero token cost until work or timers settle), `done` (delivering the final text or structured result), and `fail` (explicit cancellation or failure report)
+- Enforcing machine-checked deliverables with JSON Schema `outputSchema` contracts on messages and personas
+
+## The Durable Session Graph {#sec-session-graph}
+
+- Why opaque one-shot subagents fall short when delegated engineering or domain workflows require follow-up questions, inspection, or long-lived ownership
+- First-class session choreography without external orchestration frameworks: `work` (spawning or driving a named child session), `fork` (cloning a quiescent donor session's curated state), and `bare` (isolated single-call inference with zero session overhead)
+- How parent and child sessions observe conclusions (`ops://<child>/<loop>`) and share `workspace:///` commons without stepping on each other
+
+## Projecting Outward to Open Wire Standards {#sec-wire-projection}
+
+- How Plurnk's internal messaging, proposals, and session graphs project without loss onto standard `ACPv2` (`/acp`), symmetrical `MCP` (`/mcp`), and the resumable `/notifications` SSE Watch stream
+- Bridging Part II into Parts III and IV: why a shell pipeline, an interactive browser tab, a `plurnkbot` Telegram group, and **Funishments** all drive the exact same messaging model

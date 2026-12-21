@@ -1,0 +1,20 @@
+# The Plurnk Primitives {#sec-plurnk-primitives}
+
+## Everything Is a URI {#sec-everything-is-a-uri}
+
+- Plan 9 style uniform URI addressing across project files and virtual namespaces (`file://`, `workspace:///`, `session://`, `log:///`, `mcp:///`, `ops://`, `skill://`, `persona://`, `schedule:///`, `reasoning://`, `exec:///`, `http(s)://`)
+- Relative project paths vs. `scheme://` URIs, `#channel` stream/fragment selectors, and glob targets
+- Why random-access URI addressability across files, past tool receipts, and streams is the precondition for real model agency
+
+## The Seven Resource and Curation Verbs {#sec-resource-and-curation-verbs}
+
+- Exploring and paging without flooding memory: `find` and `read` (and how retrieve-and-annotate flows pair naturally with `note`)
+- Mutating, archiving, and curating across schemes: `edit`, `copy`, `move`, `kill`, and `note`—using the exact same verbs on `log:///` history and `workspace:///` scratch storage as on source files
+- Uniform range and anchor algebra: whole-line `"N"`, prepend `"0"`, append `"-1"`, line span `"N,M"`, exact character regions, and `@<anchor>` content-anchored edits that refuse stale-line overwrites (`409`)
+
+## Bulk Pattern Matching at Scale {#sec-bulk-pattern-matching}
+
+- Automatic workspace indexing on entry and why structured VM queries beat shelling out to `grep`, `sed`, `jq`, or `curl`
+- The six pattern dialects classified by leading sigil across `find`, `read`, `edit`, and `kill`: `//` (`xpath`), `/` or `^` (`regex`), `$` (`jsonpath`), `~` (`fulltext`), `&` (`graph` symbol relation queries `&symbol`, `&<symbol`, `&>symbol`), and fallback `glob`
+- Fault isolation within a turn: how one unreadable matcher fails only its own call (`400`) with a working recovery hint while sibling operations in the turn still settle
+- Bulk symbol and content queries across **Funishments** migrations, SQLite handlers, and Scouting merit-badge materials

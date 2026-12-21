@@ -26,10 +26,10 @@ book:
         - chapters/part-1-principles/03-defend-the-vm.qmd
     - part: "Plurnky Paradigms"
       chapters:
-        - chapters/part-2-paradigms/04-lexicon-and-principals.qmd
-        - chapters/part-2-paradigms/05-everything-is-a-uri.qmd
-        - chapters/part-2-paradigms/06-one-wire-tool.qmd
-        - chapters/part-2-paradigms/07-sessions-graphs-proposals-obligations.qmd
+        - chapters/part-2-paradigms/04-the-plurnk-environment.qmd
+        - chapters/part-2-paradigms/05-the-plurnk-primitives.qmd
+        - chapters/part-2-paradigms/06-the-plurnk-subsystems.qmd
+        - chapters/part-2-paradigms/07-the-plurnk-messaging-model.qmd
     - part: "Plurnky Practices"
       chapters:
         - chapters/part-3-practices/08-unix-pipe-and-term.qmd

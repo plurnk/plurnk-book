@@ -1,9 +1,0 @@
-# Sessions, Graphs, Proposals, and Obligations {#sec-sessions-graphs}
-
-- Why opaque one-shot subagents fall short when delegated engineering or domain workflows need follow-up questions, auditability, or strict output contracts
-- First-class durable session graphs instead of external orchestration frameworks: `work` (fresh child session), `fork` (branched from an existing session), `bare` (stateless single-call inference), `send`, `wait`, `done`, and `fail`
-- Open Messages, `reply` / `wake` semantics, and JSON Schema `outputSchema` enforcement when you need machine-checked structured deliverables from a session
-- Attribution when multiple humans, chat members, or application users talk to workspaces and sessions
-- Stopped-world Proposals (`review`, `accept`, `reject`), standing permission grants, and structured interactive questions/forms posed back to the user
-- Least-privilege capability scopes (`acp`, `session`, `files:read`, `files:write`, `exec`, `mcp:<server>:<tool>`, `net`, `net:read`, down to hermetic zero-I/O reasoning sessions)
-- Built-in durable schedules and obligations driven by `_plurnk` without external cron wrappers

@@ -37,7 +37,7 @@ That contrarian core wrapped in a conventional crust means building with Plurnk 
 
 | Contrarian Core *(Inside the VM)* | Conventional Crust *(At the Boundary)* |
 | :--- | :--- |
-| Unified URI namespace across files, logs, notes, and tools (@sec-everything-is-a-uri) | `ACPv2` (`/acp`) for CLI, Term, Web, editors, and host apps |
+| Unified URI namespace across files, logs, notes, and tools (@sec-plurnk-primitives) | `ACPv2` (`/acp`) for CLI, Term, Web, editors, and host apps |
 | Model-owned context curation with zero compaction (@sec-perpetual-stew) | Symmetrical `MCP` (outbound tool host and inbound `/mcp` server) |
 | Six-dialect bulk pattern and symbol engine | Portable workspace files (`AGENTS.md`, `SKILL.md`, `mcp.json`) |
 | Constant single-tool wire envelope and forgiving parser (@sec-one-wire-tool) | OAuth 2.1, `/notifications` SSE, POSIX `stdio`, and XDG `.env` cascade (@sec-environment-cascade) |

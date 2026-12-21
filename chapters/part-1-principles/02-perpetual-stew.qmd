@@ -54,7 +54,7 @@ In Plurnk, any conclusions, findings, or plans the model fails to `note` evapora
 A `note` becomes a first-class, addressable artifact in regular context rather than an unfiltered monologue trapped in a shadow realm of raw reasoning.
 The obvious risk is that a model won't take enough notes—hence the aggressively worded singular commandment sitting at the very top of every packet.
 
-Under this discipline, the model decides for itself what stays in the pot: reading wide, boiling durable insights down into `note` entries, and retiring spent receipts and stale notes once their value has been extracted (@sec-lexicon-and-principals):
+Under this discipline, the model decides for itself what stays in the pot: reading wide, boiling durable insights down into `note` entries, and retiring spent receipts and stale notes once their value has been extracted (@sec-plurnk-primitives):
 
 ```{.js code-line-numbers="true"}
 plurnk.read({ path: "merit-badges/camping.md" }) // <1>

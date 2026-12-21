@@ -1,0 +1,21 @@
+# The Plurnk Environment {#sec-plurnk-environment}
+
+## Three Principals, One Machine {#sec-three-principals}
+
+- Why Plurnk organizes every workspace around three peer principals sharing one address space, consent gate, and causal journal: `model` (stochastic reasoning), `client` (humans and external applications), and `_plurnk` (deterministic schedules, sentinels, and environment updates executing at zero inference cost)
+- Daemon (`plurnk-service`) vs. stateless clients (`plurnk` CLI/Term, `plurnk-web`, `plurnkbot`, editors, and custom `/acp` applications)
+- Mapping the three principals onto **Funishments**: household members (`client`), **Scoutmaster Gookie** (`model`), and scheduled or event-driven obligations (`_plurnk`)
+
+## Workspaces, Sessions, Loops, and Turns {#sec-workspaces-sessions-loops}
+
+- `workspace` vs. `session` (`<workspaceId>#<sessionName>`): why a workspace need not wrap a Git checkout on disk, and what belongs to the shared workspace vs. an individual session
+- Execution anatomy: how an inbound prompt or obligation drives a **loop** across one or more ordered, declarative **turns** (queued, running, parked waiting on work or replies, completed, cancelled, or failed)
+- Entries, channels (`#stdout`, `#stderr`, etc.), and live vs. settled stream states
+- Inside the session packet: addressable `log:///` receipts, bounded preview pages, live curation gauges, refusal notices instead of hidden compaction, and factual RFC 9457 Problem Details diagnostics
+
+## One Wire Tool and Forgiving Normalization {#sec-one-wire-tool}
+
+- Why conventional MCP hosts inject every connected server's tool schemas straight into `tools[]`—bloating prompt prefixes, thrashing KV caches when servers connect mid-session, and taxing local constrained-decoding engines
+- Plurnk's constant single-tool wire envelope: `mcp({ server, tool, aside, arguments })` across every built-in verb, subsystem, and external MCP server alike (with `aside` preceding `arguments` so intent commits before payload)
+- Pull-on-demand tool schemas via `mcp:///` resources and statement reflection (`<server>.<tool>({ ... }) // aside`) in `ops://`
+- Reflective Emission Normalization (RENO): absorbing deterministic post-training syntax near-misses silently into canonical reflected calls while reserving `400` recovery examples strictly for genuinely ambiguous intent
