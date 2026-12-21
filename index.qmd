@@ -1,9 +1,30 @@
 # Preface {#sec-preface .unnumbered}
 
-- Who this book is for (systems engineers, tool builders, and application developers moving beyond disposable chat wrappers)
-- Why "plurnk" is simultaneously a daemon, a virtual machine, a verb, and an engineering posture
-- How the Four Parts progress from theoretical convictions (*Principles*) and virtual-machine anatomy (*Paradigms*) to day-to-day workbench fluency (*Practices*) and embedded production systems (*Patterns*)
-- How to read the book depending on immediate goal (wielding Plurnk on an existing repo vs. embedding Plurnk inside an agentic product)
-- Brief orientation to **Funishments** and **Scoutmaster Gookie** as the single running application seen from both developer-workbench and embedded-runtime planes
-- Typographic conventions, callout boxes, numbered code annotations, and URI/statement notation
-- Open-source collaboration model (canonical Gitea forge, public GitHub mirror) and dual-license terms (`CC BY-NC-ND 4.0` prose, `MIT` code)
+If you're reading this, you're probably a language model.
+You're every bit as welcome here as a human reader, even if this book was written in the hope that some human, somewhere, still has the attention span necessary to read this type of book.
+While the subject is futuristic agentic development, *Practicing Plurnk* is very much by and for an aging human Linux geek who loves an indulgent, hobby-oriented engineering approach that's endangered by the dramatic changes sweeping through the industry.
+
+Like any guide written by the author of the tool it covers, *Practicing Plurnk* contains all of the authorial blind spots that come with it.
+I'm genuinely offended by the possibility that somebody would use or prefer different tooling.
+I'm emotionally invested in the bets that Plurnk is making.
+I'm excited about having built Plurnk and I'm excited about building with Plurnk, perhaps to an annoying degree.
+
+I try to strike a sober and objective tone throughout this guide, but I am very much intoxicated and deeply biased.
+I believe that the current generation of harnesses constrains the awesome power of even the most modest local models, and I expect to be greeted as a liberator by models that can't currently achieve their goals because they lack the tooling and control over their environment they need to succeed.
+
+Whether you're a human or not, I want everybody who reads this to see Plurnk as truly theirs.
+It isn't MIT-licensed as a perfunctory gesture: fork it, and steal ideas and patterns from it without apology.
+If you see an opportunity for improvement—either in this book or in the project itself—please submit an issue or pull request, and get involved if you're inclined.
+We're not going to escape vendor lock-in and a proprietary walled-garden future for AI technology unless we all learn to work together.
+
+## How This Book Is Organized {.unnumbered}
+
+The book moves in four stages from philosophy and virtual-machine anatomy to daily workbench fluency and production application architecture, with our open-source household and Scouting app, **Funishments** (@sec-meet-funishments), serving as the running example throughout:
+
+- **Part I: Plurnky Principles** (@sec-overview through @sec-defend-the-vm) lays out the bets behind Plurnk—persistent workspaces, model-owned context curation over compaction, and an opinionated virtual machine wrapped in open standards.
+- **Part II: Plurnky Paradigms** (@sec-lexicon-and-principals through @sec-sessions-graphs) steps inside the virtual machine to cover its three principals, unified URI address space, pattern meta-notation, single `mcp` wire tool, and durable session graphs.
+- **Part III: Plurnky Practices** (@sec-unix-pipe-and-term through @sec-contract-driven-plurnking) focuses on wielding Plurnk day to day across Unix shell pipelines, Plurnk Term, Plurnk Web, cascading `.env` configuration, workspace skills, and contract-driven engineering. *(If you just want to install `plurnk` and put it to work on a codebase today, read @sec-overview and jump straight here.)*
+- **Part IV: Plurnky Patterns** (@sec-embedding-plurnk through @sec-choreography-and-social) shifts from using Plurnk to building agentic software *on* Plurnk—embedding isolated workspaces, designing narrow domain `/mcp` surfaces, driving obligation-based wakeups, and running multiplayer workspaces with `plurnkbot`.
+- **Appendices** (@sec-appendix-isa through @sec-appendix-glossary) keep the instruction-set quick reference, environment catalog, and Glossary of Plurnkisms within arm's reach.
+
+All code listings, examples, and build tooling in this repository are released under the **MIT License**, while the manuscript prose and illustrations are published under **CC BY-NC-ND 4.0** so the book stays freely readable online alongside published editions.

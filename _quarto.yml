@@ -15,7 +15,7 @@ book:
   page-navigation: true
   page-footer:
     left: "Practicing Plurnk — Prose: CC BY-NC-ND 4.0 · Code: MIT"
-    right: "Canonical source: repo.possumtech.com/plurnk/plurnk-book"
+    right: "Source & issues: github.com/plurnk/plurnk-book"
 
   chapters:
     - index.qmd
