@@ -2,20 +2,80 @@
 
 ## Host Runtimes and Streams {#sec-host-runtimes}
 
-- When to drop from declarative VM primitives into Turing-complete execution: built-in host executors (`sh`, `js`, `python3`)
-- Durable `exec:///<runtime>/<id>` output streams, `#stdout` / `#stderr` channels, background processes, and copying or filtering large command outputs straight to files or notes without flooding context
+Earlier, we discussed how Plurnk delivers a model-optimized agentic operating environment instead of lazily falling back to the shell.
+That was a lie.
+I am a dishonest person with a toxic relationship with the truth.
+Plurnk absolutely can and will run shell commands—it simply does so on Plurnk's terms, exposing host execution as MCP tool operations that produce addressable streams the model handles with standard Plurnk patterns and paradigms:
+
+```json
+{
+  "server": "plurnk",
+  "tool": "sh",
+  "aside": "run troop badge-audit suite and record outcome",
+  "arguments": {
+    "text": "npm test && echo LAST_AUDIT=pass >> \"$PLURNK_ENV\""
+  }
+}
+```
+
+While plenty of workflows rely exclusively on structured MCP servers without ever touching a host interpreter, plenty of real agentic work requires engaging directly with the host's native shell, Node.js scripts, or even—if available, and strictly against my advice—Python.
+Unlike conventional harnesses that block the turn synchronously on every subprocess, Plurnk backgrounds spawned processes by default and moves right on to the next turn.
+Waiting is a *choice*—one the model makes explicitly through the built-in `wait` tool.
+
+The only thing more infuriating to me than people still using Python is waking up in the morning after kicking off a major overnight batch, only to discover that a shell command unexpectedly hung and nothing at all got done.
+That failure mode should never sit on the easy path.
+Even when a model chooses to wait on active work, Plurnk bounds the pause to a finite deadline rather than an unbounded hang, waking the session back up if the stream hasn't settled so the model can inspect error output, intervene, or kill the wedged process—stalling overnight only if it stubbornly demands a marathon timeout or keeps choosing to re-park.
+
+As anyone who has spent five minutes in a Unix shell environment knows, most scripted output is boring noise—and it is boring, expensive noise for a model's precious attention budget too.
+Because background streams can be scanned directly with Plurnk's pattern dialects, a confusing dump of raw build chatter collapses into a clean pass/fail one-liner:
+
+```js
+// Scan stream output for failures without flooding active context:
+plurnk.read({
+  path: "exec:///sh/ab3d5678#stdout",
+  pattern: "/FAIL|Error:/"
+})
+```
+
+Addressable channels serve different roles across schemes and media types, and they shine on scripted Unix pipelines.
+Models adept at plurnking use separate channels to script bespoke typed output planes alongside standard output and standard error without dirtying the project tree, treat Plurnk's environment subsystem as a lightweight key-value store from inside running scripts, and—with the right permissions—engage in reflective scripting back against Plurnk's own interface.
 
 ## Workspace Subsystems {#sec-workspace-subsystems}
 
-- Built-in capabilities on the `plurnk` server that adapt a workspace to its job through the exact same `mcp` call shape:
-  - `env` — inspecting and tuning the cascading configuration plane without exposing secret values
-  - `mcp` — discovering, attaching, authenticating, and toggling external `stdio` and `streamable-http` MCP servers
-  - `skills` and `personas` — managing portable `SKILL.md` playbooks (`skill://`), declarative MCP skill activation, and `PERSONA.md` role, actor-visibility, capability-ceiling, and schema definitions (`persona://`)
-  - `members` and `storage` — controlling workspace actors (`acp://<id>`), file membership rules, and physical storage quotas
-  - `schedule` and `question` — registering durable `schedule:///` daily/sticky obligations, bilateral `open → review → done` accountability, and event triggers, plus posing actor-targeted interactive elicitations back to human users
+Plurnk is more than a harness; it is an agentic operating environment.
+Alongside its core primitives and host runtimes, Plurnk provides a set of workspace subsystems that the model, external clients, and Plurnk itself can engage to compose behavioral topologies with tailored personas, permissions, tools, skills, and scheduled or event-driven automations (@tbl-workspace-subsystems).
+
+| Subsystem | Role in the Workspace |
+| :--- | :--- |
+| `env` | Inspect and tune the cascading configuration and key-value environment plane without exposing secret values |
+| `mcp` | Discover, attach, authenticate, and toggle external `stdio` and `streamable-http` MCP servers |
+| `skills` | Manage portable `SKILL.md` playbooks (`skill://`) and declarative MCP skill activation |
+| `personas` | Manage `PERSONA.md` role definitions, actor-visibility rules, capability ceilings, and output schemas (`persona://`) |
+| `members` & `storage` | Govern workspace actors (`acp://<id>`), project file membership rules, and physical storage quotas |
+| `schedule` | Register durable `schedule:///` timers, daily/sticky obligations (`open` $\to$ `review` $\to$ `done`), and event triggers |
+| `question` | Pose structured, actor-targeted questions back to human participants without wedging unrelated work |
+
+: Built-in workspace subsystems exposed on the `plurnk` server {#tbl-workspace-subsystems tbl-colwidths="[24,76]"}
+
+Expressive power only matters if you can guarantee what *won't* happen unless authorized.
+Plurnk pairs those composition subsystems with first-class authentication, permission, and visibility controls; while Plurnk does not promise hermetic OS sandboxing on its own, it delivers the exact primitives needed to cooperate cleanly with structured and sandboxed execution environments.
+
+In fact, sophisticated workflows and topologies inside Plurnk's operating environment need not interface with a language model at all.
+Through a client endpoint, an application can register a schedule that triggers a script whose output lands in a durable stream that a model may—or may never—be bothered to read.
+That separation is philosophically load-bearing: most agentic environments force the model into the middle of every workflow in an expensive, high-latency loop, burning stochastic intelligence on deterministic problems.
 
 ## Proposals and Capability Scopes {#sec-proposals-and-scopes}
 
-- Why consent in Plurnk attaches to target URIs and effect classes rather than crude static tool-name allowlists
-- Stopped-world Proposals (`202` proposed; `review`, `accept`, `reject`) and standing approval rules
-- Three-role workspace tenancy (`acp` Steward · `session` Driver · `actor` Participant, addressable by symbolic workspace name) paired with fine-grained capability scopes (`files:read`, `files:write`, `exec`, `mcp:<server>:<tool>`, `net`, `net:read`, down to hermetic zero-I/O reasoning sessions) so embedded personas like **Scoutmaster Gookie** hold only the exact surface they need
+The ACPv2 protocol that Plurnk builds upon includes a first-class system for gating permissions, typically prompting a user through the client to approve or deny a sensitive operation.
+Plurnk embraces and extends this pattern into stopped-world **Proposals**: rather than leaning on crude static tool-name allowlists, consent attaches to target resources and effect classes, aligning with Plurnk's broader permission and perspective controls (@tbl-tenancy-and-scopes) so every session sees only what it needs to see and does only what it is authorized to do.
+
+| Control Plane | Surface | What It Governs |
+| :--- | :--- | :--- |
+| **Tenancy roles** | `acp` (Steward), `session` (Driver), `actor` (Participant) | Whether a caller administers workspace configuration, drives session loops, or interacts strictly within their own actor perspective |
+| **Capability scopes** | `files:read`, `files:write`, `exec`, `mcp:<server>:<tool>`, `net`, `net:read` | Monotonically narrowed ceiling on what a session—or any child it spawns—can touch, down to zero-I/O reasoning |
+| **Proposal policy** | `review`, `accept`, `reject` | Stopped-world human or policy consent on host-effecting operations before execution proceeds |
+
+: Tenancy roles, capability ceilings, and proposal gates {#tbl-tenancy-and-scopes tbl-colwidths="[22,33,45]"}
+
+In **Funishments**, parent-child and instructor-student relationships have to be structurally enforced rather than left to fallible prompt instructions begging a model to respect a boundary.
+Those boundaries are deterministically designed and deployed in Plurnk, ensuring that **Scoutmaster Gookie** has every skill and tool she needs to design and deliver merit badge lessons without being vulnerable to my ill-behaved kids asking her if she'll reformat the system's root partition.

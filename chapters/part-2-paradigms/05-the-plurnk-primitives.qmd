@@ -76,3 +76,7 @@ plurnk.edit({
 })
 plurnk.kill({ path: "log:///1/[2-5]/*/read" })
 ```
+
+We walk through these primitives so you understand why a Plurnk session behaves the way it does—not because your application has to micromanage them.
+If anything, the cardinal takeaway from this chapter should be how many headaches it removes from your plate.
+Because Plurnk's virtual machine handles orientation, discovery, tool presentation, and context curation natively, your client or agentic application carries far less bespoke machinery of its own.
