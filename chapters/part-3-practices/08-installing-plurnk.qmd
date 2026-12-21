@@ -1,8 +1,123 @@
 # Installing Plurnk {#sec-installing-plurnk}
 
-- Choosing your deployment topology: automatic first-launch user daemon vs. persistent supervised workstation or server daemon
-- Installing `@plurnk/plurnk` and `plurnk-service` across Linux (`install.sh` and native packages), macOS (`brew install plurnk/tap/plurnk` and `brew services`), Node.js 26+ (`npm install -g --ignore-scripts @plurnk/plurnk`), Docker, and Dev Containers
-- Scale-to-zero process supervision with `systemd` (`plurnk.service` + `plurnk.socket`) and `launchd` (`plurnk.plist`): socket-activated cold starts, automatic idle hibernation (`PLURNK_SERVICE_IDLE_EXIT_SEC`), graceful proposal/question suspension across restarts, and clean SQLite WAL truncation on exit
-- Network and privilege boundaries: local loopback (`http://localhost:1066`) vs. Unix domain sockets (`PLURNK_SOCKET`), subprocess execution account isolation (`PLURNK_EXECS_SPAWN_USER`), and omitting optional web or telemetry packages on headless hosts (`--omit=optional`, `PLURNK_WEB_ENABLED=0`)
-- Reverse-proxy TLS termination, WebSocket/SSE forwarding headers, and `plurnk.nginx.conf` templates for shared or tailnet hosts
-- Verifying daemon health, active quiescence blockers, and storage posture (`/health`, `/quiescence`, `plurnk daemon status`, `plurnk-service config check`)
+## Workstation and Headless Installs {#sec-workstation-and-headless}
+
+Most developers meet Plurnk on a laptop or workstation by installing a single bundle that includes the command-line client, Plurnk Term, the `plurnk-service` daemon, and the built-in browser workbench.
+When you are deploying onto a headless server or container that never needs a local terminal UI, you can install the standalone daemon package on its own—omitting optional browser and telemetry dependencies to keep the footprint lean.
+
+On a workstation running Linux, macOS, or Windows under WSL2, pick whichever installation path matches how you manage the rest of your machine:
+
+```bash
+# Linux (POSIX installer with isolated SHA-256-verified Node.js 26 fallback):
+curl -fsSL https://raw.githubusercontent.com/plurnk/plurnk/main/install.sh | sh
+
+# macOS (Homebrew tap):
+brew install plurnk/tap/plurnk
+
+# Any platform with Node.js 26+ already installed:
+npm install -g --ignore-scripts @plurnk/plurnk
+
+# Lean headless daemon only (omits Plurnk Web and OpenTelemetry SDK):
+npm install -g --ignore-scripts --omit=optional @plurnk/plurnk-service
+```
+
+Seasoned Unix operators are rightly suspicious of mystery installers and global `npm` commands, so two details here are worth calling out explicitly.
+First, passing `--ignore-scripts` guarantees that `npm` never executes arbitrary `postinstall` hooks from transitive dependencies during installation.
+Second, the POSIX `install.sh` script requires no root privileges: by default it installs cleanly under your user home (`~/.local/share/plurnk` and `~/.local/bin`), fetches an isolated, checksum-verified Node.js 26 runtime only if your host lacks one, wires up manual pages, shell completions (`bash`, `zsh`, and `fish`), desktop launcher entries, and `systemd` user units, and honors standard `PREFIX` and `DESTDIR` variables for native distro packaging (such as Arch/AUR and Omarchy's `omarchy install ai cli plurnk`).
+If you work inside ephemeral cloud sandboxes or GitHub Codespaces, adding the `devcontainer/plurnk` feature drops the exact same environment into any Dev Container specification.
+
+Once installed, Plurnk keeps every file it owns strictly inside standard XDG directories rather than scattering hidden dotfiles across your home folder (@tbl-xdg-layout).
+
+| Plane | Default Location | What Lives There |
+| :--- | :--- | :--- |
+| **Configuration** | `~/.config/plurnk/` | `.env`, `.env.local`, `conf.d/*.conf`, global `AGENTS.md`, `skills/`, `personas/`, `mcp.json` |
+| **Durable data** | `~/.local/share/plurnk/` | `plurnk.db` (workspaces, sessions, curated logs, FTS5 and symbol indexes) |
+| **State & secrets** | `~/.local/state/plurnk/` | `config-secrets.enc` (AES-256-GCM encrypted API keys), MCP OAuth grants, `service.log` |
+| **Cache** | `~/.cache/plurnk/` | `models.dev` catalog (`models.db`) and shared read-only host cache (`host.db`) |
+
+: Plurnk's XDG directory layout on Linux and macOS (when XDG paths are unset, standard `~/.config`, `~/.local`, and `~/.cache` fallbacks apply) {#tbl-xdg-layout tbl-colwidths="[20,32,48]"}
+
+Notice that `plurnk.db` and `config-secrets.enc` live in separate directories on purpose: your conversation history, workspace state, and search indexes never hold raw provider API keys or OAuth tokens.
+
+Plurnk deliberately ships with zero active default model and zero embedded vendor credentials.
+Before running your first prompt, store at least one provider API key in the daemon's encrypted secret store and verify that the local service answers cleanly:
+
+```bash
+# Prompts hidden on stdin so the key never lands in your shell history:
+plurnk daemon config set DEEPSEEK_API_KEY
+
+# Auto-starts plurnk-service on 127.0.0.1:1066 if nothing is listening yet:
+plurnk "What is the Scout Oath?"
+curl -fsS http://127.0.0.1:1066/health
+```
+
+::: {.callout-important title="The Daemon Owns the Keys"}
+Provider API keys belong to `plurnk-service`, never to stateless terminal or browser clients.
+Storing credentials through `plurnk daemon config set` (or `plurnk-service config set` on a headless host) encrypts them at rest on the daemon and applies them live—avoiding the classic trap where an exported shell variable works in one terminal tab and mysteriously vanishes inside a background service, editor integration, or macOS `launchd` agent.
+:::
+
+Once that smoke test returns `{"status":"pass"}`, your environment is live; @sec-environment-cascade covers multi-provider model discovery, local inference routes, and the full configuration cascade.
+
+## Daemon Supervision and Scale-to-Zero Hibernation {#sec-supervision-and-hibernation}
+
+Out of the box, you don't have to touch an init system at all: whenever you run `plurnk` and nothing is listening on port `1066`, the client quietly launches `plurnk-service` in the background and attaches to it.
+As soon as Plurnk becomes permanent infrastructure on a workstation or server, however, handing lifecycle ownership to the operating system unlocks cleaner logging, crash recovery, and scale-to-zero memory discipline (@tbl-supervision-postures).
+
+| Posture | Mechanism | Best Fit |
+| :--- | :--- | :--- |
+| **Client autostart** | Automatic first-launch spawn from `plurnk` | Zero-ceremony laptop trial and ad-hoc local work |
+| **Always-on service** | `systemd --user` (`plurnk.service`), `brew services` / `launchd`, or Docker | Hosts running background schedules, `plurnkbot`, or remote Web/IDE clients |
+| **Scale-to-zero socket** | `plurnk.socket` activation + timed idle hibernation | Laptops and multi-service homelabs where an idle daemon should burn `0 MB` of RAM |
+
+: The three daemon lifecycle postures {#tbl-supervision-postures tbl-colwidths="[24,36,40]"}
+
+Every installation ships ready-to-use supervision templates (`plurnk daemon status` prints their exact paths on your machine).
+On macOS, `brew services start plurnk` (or bootstrapping `plurnk.plist` into `~/Library/LaunchAgents/` with `launchctl`) keeps the daemon resident across logins.
+On Linux and WSL2, `systemd --user` gives you a choice between keeping `plurnk.service` warm full-time or letting `systemd` socket-activate it on demand:
+
+```bash
+# Inspect installed template paths and current supervision posture:
+plurnk daemon status
+
+# Enable socket-activated scale-to-zero supervision on Linux:
+systemctl --user disable --now plurnk.service
+systemctl --user enable --now plurnk.socket
+loginctl enable-linger "$USER"
+```
+
+Pair `plurnk.socket` with two lines in `~/.config/plurnk/.env` and you get one of Plurnk's cleanest Unix tricks:
+
+```ini
+PLURNK_CLIENT_AUTOSTART=0
+PLURNK_SERVICE_IDLE_EXIT_SEC=300
+```
+
+With socket activation enabled, the Linux kernel holds `127.0.0.1:1066` open while `plurnk-service` itself isn't even running.
+The moment a shell pipeline, editor, or browser connects, `systemd` hands the open socket straight to a fresh daemon process without dropping a packet.
+Once all active loops, background streams, and live watchers go quiet for five minutes, `plurnk-service` initiates listener closure synchronously—so any simultaneous incoming connection queues safely in the kernel socket backlog rather than hitting a `503` race—suspends any undecided human Proposals or `question` prompts durably into SQLite so they replay seamlessly on next wake, checkpoints and truncates the SQLite write-ahead log, and exits `0` back to zero megabytes of resident memory.
+
+Armed recurring schedules cooperate cleanly with hibernation: by default, an armed schedule keeps the daemon resident so obligations fire on time, while advanced supervisors can switch schedule posture to `delegate` so the daemon hibernates between distant runs and publishes its next wake timestamp for an external timer.
+
+## Trust Boundaries, Containers, and Day-2 Hygiene {#sec-trust-containers-hygiene}
+
+Before exposing `plurnk-service` beyond local loopback, internalize Plurnk's core operational boundary: **one daemon equals one POSIX user account (or one container)**.
+Workspace tenancy, capability scopes, and stopped-world Proposals (@sec-proposals-and-scopes) strictly govern which files, MCP servers, and host runtimes a principal or session is allowed to invoke, yet Plurnk does not pretend to be an OS kernel hypervisor.
+Once an admitted `sh`, `js`, or `python3` command—or a local `stdio` MCP server—spawns, it executes with the OS filesystem and network privileges of the account running it.
+
+Match your deployment boundary to who and what will touch the daemon:
+
+- **Solo workstation:** Stick with the default `127.0.0.1:1066` loopback listener (which admits local connections with zero password friction) or bind a filesystem-permissioned Unix domain socket (`PLURNK_SOCKET=/run/user/1000/plurnk.sock`) when you want no TCP listener on the host at all.
+- **Privilege-separated or tool-only hosts:** Isolate child execution under a dedicated unprivileged OS user with `PLURNK_EXECS_SPAWN_USER`, or disable local host executors altogether (`PLURNK_EXECS_ONLY=`) on daemons meant strictly to coordinate remote HTTP MCP tools and reasoning sessions.
+- **Containers and homelab servers:** Run the official OCI setup (`docker compose up -d` from `plurnk-service`), which binds `127.0.0.1:1066` by default, persists state under `/var/lib/plurnk`, mounts workspace trees under `/workspaces`, reads immutable vendor drop-ins from `/etc/xdg/plurnk/{conf.d,mcp.d}`, and accepts file-mounted container secrets (`*_API_KEY_FILE=/run/secrets/...`).
+- **Shared networks, tailnets, and remote access:** Never bind an unauthenticated daemon directly to `0.0.0.0` on an untrusted network. Terminate TLS through an authenticating reverse proxy (using the bundled `plurnk.nginx.conf` template, Caddy, or Tailscale Serve, taking care to forward WebSocket upgrades on `/acp` and disable proxy buffering on `/notifications` SSE) and enable OIDC / OAuth 2.1 bearer verification (@sec-environment-cascade).
+
+Once a daemon is in service, three lightweight HTTP endpoints let scripts, orchestrators, and load balancers monitor it without disturbing its idle-hibernation clock:
+
+- `/health` — Unauthenticated readiness probe returning `200` (`{"status":"pass"}`) once migrations and modules are ready (or `503` during startup and drain).
+- `/quiescence` — Authenticated JSON snapshot reporting whether the daemon is currently `idle`, what active blockers (`http:watch`, `mcp:active`, `schedule:armed`, and so on) are holding it awake, and its `nextWakeAt` timestamp.
+- `/storage` — Authenticated breakdown of physical SQLite, WAL, and workspace quota consumption.
+
+Day-to-day maintenance stays equally predictable.
+Upgrading `@plurnk/plurnk` or `@plurnk/plurnk-service` migrates `plurnk.db` forward automatically on startup (and refuses accidental downgrades cleanly rather than risking silent corruption).
+When backing up a live daemon, never run a raw `cp` against `plurnk.db` while SQLite's `-wal` and `-shm` files are active; take an online WAL-consistent `VACUUM INTO` snapshot (and archive `~/.config/plurnk/` plus `~/.local/state/plurnk/config-secrets.enc` separately, remembering that `plurnk-service share` exports unredacted diagnostic digests rather than restorable database backups).
+And should you ever need to wipe a machine clean, stopping the service and removing those four XDG directories leaves zero trace behind.
