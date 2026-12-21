@@ -4,4 +4,4 @@
 - How external MCP tools, resources, prompts, and declarative MCP-backed skills project lazily into `mcp:///<server>.md` and `<server>://` without crowding active context
 - Symmetrical inbound `/mcp`: exposing a Plurnk workspace—or an individual persona-bound session (`/mcp/<workspace>/<session>`)—as a standard Streamable HTTP MCP server for external IDEs, meta-harnesses, and peer Plurnk daemons
 - Wiring `ACPv2`-native editors and developer tools (Neovim, Zed, IDE extensions) directly into persistent workspaces
-- Messaging and multiplayer chat integrations with **`plurnkbot`**: bridging Telegram DMs, group rooms, and Forum Topics to workspaces over outbound long-polling or webhooks, passive ambient room indexing, owner-DM Proposal approvals, proactive loopback `/mcp` chat tools, and custom `ChatAdapter` bridges
+- Running ready-made chat and team integrations out of the box—such as spinning up **`@plurnk/plurnkbot`** (`npx @plurnk/plurnkbot`, whose runtime bridge architecture is examined in @sec-runtime-plurnk) alongside loopback `/mcp` tools and CI/webhook connectors

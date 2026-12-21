@@ -1,8 +1,12 @@
 # Application Runtime Plurnk {#sec-runtime-plurnk}
 
-- Treating `plurnk-service` as the programmable agentic runtime inside your own Node.js or web application—introducing the clean SDK and wire primitives that Part IV later assembles into **Funishments**
-- Connecting a Node.js / TypeScript backend to `/acp` over WebSocket or Streamable HTTP with `@agentclientprotocol/sdk`, `@plurnk/plurnk-acp`, and `@plurnk/plurnk-client-kit`
-- Programmatic workspace and session lifecycle: creating or resuming named workspaces, submitting loops with verified causal `actor` profiles (`acp://<id>`) and `openPaths`, streaming turn updates, and handling Proposal and elicitation callbacks
-- Issuing and enforcing tenancy- and capability-scoped bearer tokens (`acp`, `session`, `actor`, `files:read`, `files:write`, qualified by symbolic workspace name) between your application backend, browser clients, and `plurnk-service`
-- Reading, writing, and serving workspace files and virtual Extended Storage entries directly over `/acp/<workspace>/entries` rather than duplicating artifact storage in your application database
+- Treating `plurnk-service` as the programmable agentic runtime beneath an external Node.js or TypeScript application—covering the SDK and wire seams here while saving the end-to-end custom web-app tutorial (**Funishments**) for Part IV (@sec-embedding-plurnk)
+- Connecting a Node.js backend to `/acp` over WebSocket, Streamable HTTP, or `AF_UNIX` domain sockets with `@agentclientprotocol/sdk`, `@plurnk/plurnk-acp`, and `@plurnk/plurnk-client-kit`
+- Programmatic workspace and session lifecycle: creating or resuming named workspaces, submitting loops with verified causal `actor` profiles (`acp://<id>`), `openPaths`, and per-loop proposal policy overrides, streaming turn updates, and handling Proposal and elicitation callbacks
+- Issuing and enforcing tenancy- and capability-scoped bearer tokens (`acp`, `session`, `actor`, `files:read`, `files:write`, qualified by symbolic workspace name) and serving workspace files or Extended Storage entries directly over `/acp/<workspace>/entries`
+- Real-world open-source runtime architecture with **`@plurnk/plurnkbot`**:
+  - Separating transport adapters (`ChatAdapter`, shipping with Telegram long-polling and webhooks) from `plurnk-service` coordination (`PlurnkBackend` and `ChatBridge`)
+  - Mapping DMs, private rooms, and Forum Topics 1:1 onto durable workspaces and sessions
+  - Micro-batching ambient room chatter and multimodal media into Passive Streams (`stream.append`) without waking inference until `@mentioned` or replied to, and debouncing bursts into clean `session/prompt` wakes
+  - Enforcing per-loop room Proposal policies and routing interactive approval cards strictly to the workspace owner's private DM (with optional `plurnk-web` deep-link / Mini App handoff)
 - Choosing between sidecar / socket-activated `plurnk-service` deployment and in-process Node composition (`new Daemon(...)` from `@plurnk/plurnk-service`)
