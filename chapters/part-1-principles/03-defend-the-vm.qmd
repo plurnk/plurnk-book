@@ -21,7 +21,7 @@ The bet Plurnk is making here is that a completely new and unfamiliar notation t
 
 ::: {.callout-note title="Paying Down the Unfamiliarity Tax"}
 Frontier models arrive with billions of tokens of `grep`, `git`, and `python` in pretraining and zero pretraining on Plurnk's virtual machine.
-Plurnk pays down that unfamiliarity tax in two ways: every built-in verb presents as a standard MCP tool call whose schema loads on demand, and the parser absorbs harmless model syntax near-misses automatically rather than burning retry turns on pedantic formatting errors (@sec-one-wire-tool).
+Plurnk pays down that unfamiliarity tax in two ways: every built-in verb presents as a standard MCP tool call whose schema loads on demand, and the parser absorbs harmless model syntax near-misses automatically rather than burning retry turns on pedantic formatting errors (@sec-laziness-and-forgiveness).
 :::
 
 ## Open Standards at the Surface {#sec-open-standards-surface}
@@ -40,7 +40,7 @@ That contrarian core wrapped in a conventional crust means building with Plurnk 
 | Unified URI namespace across files, logs, notes, and tools (@sec-plurnk-primitives) | `ACPv2` (`/acp`) for CLI, Term, Web, editors, and host apps |
 | Model-owned context curation with zero compaction (@sec-perpetual-stew) | Symmetrical `MCP` (outbound tool host and inbound `/mcp` server) |
 | Six-dialect bulk pattern and symbol engine | Portable workspace files (`AGENTS.md`, `SKILL.md`, `mcp.json`) |
-| Constant single-tool wire envelope and forgiving parser (@sec-one-wire-tool) | OAuth 2.1, `/notifications` SSE, POSIX `stdio`, and XDG `.env` cascade (@sec-environment-cascade) |
+| Constant single-tool wire envelope and forgiving parser (@sec-laziness-and-forgiveness) | OAuth 2.1, `/notifications` SSE, POSIX `stdio`, and XDG `.env` cascade (@sec-environment-cascade) |
 
 : Plurnk's opinionated virtual machine versus its standards-compliant boundary {#tbl-core-and-crust}
 
