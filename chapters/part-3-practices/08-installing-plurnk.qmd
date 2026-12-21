@@ -85,6 +85,12 @@ systemctl --user enable --now plurnk.socket
 loginctl enable-linger "$USER"
 ```
 
+::: {.callout-warning title="Use `systemctl --user` + Linger, Never a Root System Unit"}
+Resist the reflex to install `plurnk.service` under `/etc/systemd/system/` with `sudo systemctl`.
+A system-scope unit runs under PID 1 rather than your `systemd --user` manager: it never inherits `~/.config/environment.d/*.conf` or `XDG_RUNTIME_DIR` (and without an explicit `User=`, resolves `HOME` to `/root`—silently splitting `.env`, `plurnk.db`, and `config-secrets.enc` away from your user CLI while running shell executors as `root`).
+Always supervise Plurnk in `--user` scope and run `loginctl enable-linger "$USER"` so your user unit starts at boot and survives logouts; if something ever feels haunted, `plurnk daemon status` checks both user and system units and reports which one actually owns the running PID.
+:::
+
 Pair `plurnk.socket` with two lines in `~/.config/plurnk/.env` and you get one of Plurnk's cleanest Unix tricks:
 
 ```ini
