@@ -8,16 +8,16 @@ Every non-binary file in the workspace, every log receipt, and every virtual ent
 All of that indexing happens quietly in the background so the model's pattern operations work across the entire workspace at interactive speed.
 Instead of shelling out to mismatched external utilities, the model can query and transform resources by glob, regular expression, JSONPath, XPath, symbol graph, or full-text search—delivering all six dialects through one consistent pattern slot (@tbl-pattern-dialects).
 
-| Leading Sigil | Dialect | Example Pattern | What It Selects |
+| Sigil | Dialect | Example Pattern | What It Selects |
 | :--- | :--- | :--- | :--- |
 | *(none)* | Literal or glob | `*Tenderfoot*` | Literal substrings or matching lines/paths |
 | `/` or `^` | Regular expression | `/Req\s+\d+[a-z]/` | ECMAScript regex matches |
 | `~` | Full-text search | `~"patrol cooking"` | Indexed FTS5 token and phrase matches |
-| `//` | XPath 1.0 | `//deck/card[@kind='choices']` | XML or HTML elements, attributes, and text nodes |
-| `$` | JSONPath (RFC 9535) | `$.badges[?(@.eagleRequired)]` | Structured JSON values and filtered members |
-| `&` | Symbol graph | `&<verifySubmission` | Symbol definitions (`&`), callers (`&<`), or callees (`&>`) |
+| `//` | XPath 1.0 | `//card[@kind='quiz']` | XML or HTML elements, attributes, and text |
+| `$` | JSONPath (RFC 9535) | `$.badges[?(@.eagle)]` | Structured JSON values and filtered members |
+| `&` | Symbol graph | `&<verifyDeck` | Symbol definitions (`&`), callers (`&<`), or callees (`&>`) |
 
-: The six pattern dialects unified across Plurnk operations {#tbl-pattern-dialects}
+: The six pattern dialects unified across Plurnk operations {#tbl-pattern-dialects tbl-colwidths="[13,24,29,34]"}
 
 Because every one of those notations is ubiquitous and baked deeply into model pretraining, even modest local models wield them comfortably at scale—fundamentally changing how a model explores and reshapes both its project tree and its own working memory.
 
