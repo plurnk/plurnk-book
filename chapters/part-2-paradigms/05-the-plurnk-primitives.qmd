@@ -1,20 +1,78 @@
 # The Plurnk Primitives {#sec-plurnk-primitives}
 
-## Everything Is a URI {#sec-everything-is-a-uri}
-
-- Plan 9 style uniform URI addressing across project files and virtual namespaces (`file://`, `workspace:///`, `session://`, `log:///`, `mcp:///`, `ops://`, `skill://`, `persona://`, `schedule:///`, `reasoning://`, `exec:///`, `http(s)://`)
-- Relative project paths vs. `scheme://` URIs, `#channel` stream/fragment selectors, and glob targets
-- Why random-access URI addressability across files, past tool receipts, and streams is the precondition for real model agency
-
-## The Seven Resource and Curation Verbs {#sec-resource-and-curation-verbs}
-
-- Exploring and paging without flooding memory: `find` and `read` (and how retrieve-and-annotate flows pair naturally with `note`)
-- Mutating, archiving, and curating across schemes: `edit`, `copy`, `move`, `kill`, and `note`—using the exact same verbs on `log:///` history and `workspace:///` scratch storage as on source files
-- Uniform range and anchor algebra: whole-line `"N"`, prepend `"0"`, append `"-1"`, line span `"N,M"`, exact character regions, and `@<anchor>` content-anchored edits that refuse stale-line overwrites (`409`)
-
 ## Bulk Pattern Matching at Scale {#sec-bulk-pattern-matching}
 
-- Automatic workspace indexing on entry and why structured VM queries beat shelling out to `grep`, `sed`, `jq`, or `curl`
-- The six pattern dialects classified by leading sigil across `find`, `read`, `edit`, and `kill`: `//` (`xpath`), `/` or `^` (`regex`), `$` (`jsonpath`), `~` (`fulltext`), `&` (`graph` symbol relation queries `&symbol`, `&<symbol`, `&>symbol`), and fallback `glob`
-- Fault isolation within a turn: how one unreadable matcher fails only its own call (`400`) with a working recovery hint while sibling operations in the turn still settle
-- Bulk symbol and content queries across **Funishments** migrations, SQLite handlers, and Scouting merit-badge materials
+Plurnk is relentlessly lazy about what it pushes into the model's context, and equally eager about what it ingests behind the scenes.
+Every non-binary file in the workspace, every log receipt, and every virtual entry is indexed automatically as it enters the database: Plurnk runs Tree-sitter across code files to extract a structural symbol graph, feeds text through SQLite's full-text search (FTS5) engine, and parses structured documents as JSON and XML/HTML trees.
+
+All of that indexing happens quietly in the background so the model's pattern operations work across the entire workspace at interactive speed.
+Instead of shelling out to mismatched external utilities, the model can query and transform resources by glob, regular expression, JSONPath, XPath, symbol graph, or full-text search—delivering all six dialects through one consistent pattern slot (@tbl-pattern-dialects).
+
+| Leading Sigil | Dialect | Example Pattern | What It Selects |
+| :--- | :--- | :--- | :--- |
+| *(none)* | Literal or glob | `*Tenderfoot*` | Literal substrings or matching lines/paths |
+| `/` or `^` | Regular expression | `/Req\s+\d+[a-z]/` | ECMAScript regex matches |
+| `~` | Full-text search | `~"patrol cooking"` | Indexed FTS5 token and phrase matches |
+| `//` | XPath 1.0 | `//deck/card[@kind='choices']` | XML or HTML elements, attributes, and text nodes |
+| `$` | JSONPath (RFC 9535) | `$.badges[?(@.eagleRequired)]` | Structured JSON values and filtered members |
+| `&` | Symbol graph | `&<verifySubmission` | Symbol definitions (`&`), callers (`&<`), or callees (`&>`) |
+
+: The six pattern dialects unified across Plurnk operations {#tbl-pattern-dialects}
+
+Because every one of those notations is ubiquitous and baked deeply into model pretraining, even modest local models wield them comfortably at scale—fundamentally changing how a model explores and reshapes both its project tree and its own working memory.
+
+## Everything Is a URI {#sec-everything-is-a-uri}
+
+To give those patterns universal reach, Plurnk enforces a strict, Plan 9-inspired URI addressing scheme across the entire operating environment.
+While uniform addressing is clean software architecture in its own right, here it is what makes model-owned context curation practical: combined with bulk patterns, sophisticated filtering of the model's own attention collapses into a single short expression.
+
+Every log receipt, project file, virtual scratch entry, MCP resource, background stream, and sibling session has a URI composed of a scheme, an optional authority, and a path.
+Resources with multiple data planes expose named channel fragments as well—a running shell command, for instance, has one base stream address with separate addressable channels for standard output and standard error that the model can inspect, copy, or discard independently.
+
+## The Plurnk Server {#sec-plurnk-server}
+
+Inside a turn, the model acts exclusively through MCP servers, and the one MCP server every session is guaranteed to have is `plurnk` itself.
+When a session boots, Plurnk materializes a compact tool catalog for that built-in server (leaving full per-tool JSON Schemas one pull deeper on demand):
+
+```markdown
+# plurnk (mcp:///plurnk.md)
+`note` `{"text": ""}` — Distill and persist conclusions, findings, and plans across turns.
+`find` `{"path": ""}` — List matching paths, or match pattern locations inside a path.
+`read` `{"path": ""}` — Read files, entries, streams, or only the lines a pattern selects.
+`edit` `{"path": ""}` — Create an entry, or replace pattern matches or a line/@hash range.
+`copy` `{"from": "", "to": ""}` — Copy files, entries, streams, or selected text regions.
+`move` `{"from": "", "to": ""}` — Move files, entries, curatable log items, or text regions.
+`kill` `{"path": ""}` — Delete an entry, stop a stream/session, or retire log:/// items.
+`work` `{"text": ""}` — Delegate a task to a persistent child session ("session://<name>").
+`fork` `{"text": ""}` — Branch a session with a copy of the donor's log and scratch storage.
+`bare` `{"text": ""}` — Run a single stateless, toolless model call.
+`wait` `{}` — Yield the turn until open streams, timers, or child sessions settle.
+`send` `{"text": ""}` — Deliver a progress update or message another session or stream.
+`done` `{"text": ""}` — Deliver the final response resolving an Open Message.
+`fail` `{"text": ""}` — Resolve an Open Message as failed.
+```
+
+Coordination verbs like `work`, `fork`, `bare`, `wait`, `send`, `done`, and `fail` govern messaging and multi-session choreography (@sec-plurnk-messaging), while day-to-day discovery, editing, and memory curation revolve around seven core primitives:
+
+- `note` — Record a distilled conclusion, finding, or plan in active context.
+- `find` — Search paths or locate pattern matches across files, logs, and virtual storage.
+- `read` — Pull full contents, line slices, or pattern-matched regions from any resource.
+- `edit` — Create a resource or surgically transform existing content by range, anchor, or pattern.
+- `copy` and `move` — Transfer files, stream slices, or log excerpts across addresses (such as archiving a raw receipt into shared extended storage).
+- `kill` — Delete a resource, stop a running stream, or evict spent receipts from active memory.
+
+Whenever the model uses `find` and `read` to inspect a modifiable text resource, each returned line is prefixed in the gutter with a short content hash alongside its line number.
+That makes `edit` remarkably resilient: in addition to bulk pattern replacements across structured and plain-text files, the model can target those hash handles so references stay pinned to the intended lines even when several `edit` calls reshape the same document in a single turn:
+
+```js
+// Read gutter excerpt from merit-badges/camping.md:
+//   @k9m2p 14: - Complete one overnight campout.
+//   @r4t8v 15: - Pitch a tent you helped select.
+
+plurnk.edit({
+  path: "merit-badges/camping.md",
+  range: "@k9m2p",
+  text: "- Complete two overnight campouts under troop auspices."
+})
+plurnk.kill({ path: "log:///1/[2-5]/*/read" })
+```
