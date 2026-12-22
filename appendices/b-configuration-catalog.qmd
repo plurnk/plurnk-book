@@ -1,6 +1,9 @@
 # Configuration and Environment Cascade Catalog {#sec-appendix-config}
 
-- Precedence order across the environment cascade (`default` → `host` / XDG `~/.config/plurnk/.env` → `service` → `workspace` → `session`) and ACP session admission overrides
+- Complete two-stage precedence order across the environment cascade:
+  - **Stage 1 (Host baseline, low → high):** package `.env.defaults` → `$XDG_CONFIG_DIRS` / `$XDG_CONFIG_HOME` `plurnk/conf.d/*.{conf,env}` → `~/.config/plurnk/.env` → `.env.local` → `--config=<path>` → repeatable `--env-file` / `--env-file-if-exists` → initial shell environment → derived CLI flags (`--host`, `--port`, `--socket`, `--service-*`)
+  - **Stage 2 (In-service persisted cascade):** `service` (`service_config` + encrypted `config-secrets.enc`, bounded by host-only ceilings and `PLURNK_SERVICE_CLIENT_CONFIG`) → `workspace` → `session` → ACP loop/session admission overrides
+  - **Client CLI cascade (`PLURNK_CLIENT_*`):** `.env.defaults` → `~/.config/plurnk/.env` → `.env.local` → repeatable `--env-file` / `--env-file-if-exists` → shell exports → CLI flags
 - Listener, socket, and origin variables (`PLURNK_PORT` / `:1066`, `PLURNK_SOCKET`, `PLURNK_ACP_URL`, `PLURNK_WEB_ENABLED`, public origin and reverse-proxy forwarding headers)
 - Authentication and authorization knobs (`PLURNK_AUTH_ISSUER`, `PLURNK_AUTH_CLIENT_ID`, capability scopes, `PLURNK_WEB_AUTH_LOGIN_URL`, `PLURNK_WEB_AUTH_LOGOUT_URL`)
 - Provider credential conventions, model routing defaults, `Effort` selectors, and `models.dev` catalog variables

@@ -1,6 +1,9 @@
 # Configuring Plurnk {#sec-environment-cascade}
 
-- Why Plurnk routes every operational choice through a single five-tier environment cascade (`default` -> `host` / XDG `~/.config/plurnk/.env` & `conf.d/*.conf` -> `service` -> `workspace` -> `session`) instead of mutating tracked repository files
+- Why Plurnk routes every operational choice through a two-stage, nine-layer environment cascade instead of mutating tracked repository files (and why a working directory's `.env` never configures the daemon):
+  - **Stage 1 (Host baseline, low -> high):** assembled `@plurnk/*` `.env.defaults` floor -> optional vendor `$XDG_CONFIG_DIRS/plurnk/conf.d/*.{conf,env}` and user `~/.config/plurnk/conf.d/*.{conf,env}` -> `~/.config/plurnk/.env` -> `.env.local` -> `--config=<path>` -> repeatable `--env-file=<path>` / `--env-file-if-exists=<path>` -> initial shell environment -> derived CLI flags (`--host`, `--port`, `--socket`, `--service-*`)
+  - **Stage 2 (In-service persisted cascade, bounded by host-only ceilings and `PLURNK_SERVICE_CLIENT_CONFIG`):** `service` (`service_config` + encrypted `config-secrets.enc`, with loud shadow notices when overriding explicit Stage 1 host keys) -> `workspace` -> `session` (the six session-ring knobs) -> per-loop admission overrides
+  - Parallel `PLURNK_CLIENT_*` cascade on the `plurnk` CLI (`.env.defaults` -> `~/.config/plurnk/.env` -> `.env.local` -> repeatable `--env-file` / `--env-file-if-exists` -> shell exports -> CLI flags), plus how project runtime variables stay cleanly separated inside the `env` subsystem (`env://` and `/env import .env`)
 - Keeping secrets out of client processes and model context: encrypted daemon secret custody (`plurnk daemon config set`), environment redaction boundaries, and subprocess inheritance ceilings
 - Inspecting, validating, and live-reloading effective configuration (`plurnk daemon config`, `show`, `defaults`, `check`, and `SIGHUP` reload)
 - Model discovery and routing via `models.dev` (`plurnk models`): provider routes, multimodal failover chains, ergonomic model aliases, local and tailnet inference endpoints, and comparing capability, context limits, and token pricing
