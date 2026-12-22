@@ -104,7 +104,7 @@ Once all active loops, background streams, and live watchers go quiet for five m
 
 Armed recurring schedules cooperate cleanly with hibernation: by default, an armed schedule keeps the daemon resident so obligations fire on time, while advanced supervisors can switch schedule posture to `delegate` so the daemon hibernates between distant runs and publishes its next wake timestamp for an external timer.
 
-## Trust Boundaries, Containers, and Day-2 Hygiene {#sec-trust-containers-hygiene}
+## Trust Boundaries and Network Exposure {#sec-trust-boundaries}
 
 Before exposing `plurnk-service` beyond local loopback, internalize Plurnk's core operational boundary: **one daemon equals one POSIX user account (or one container)**.
 Workspace tenancy, capability scopes, and stopped-world Proposals (@sec-proposals-and-scopes) strictly govern which files, MCP servers, and host runtimes a principal or session is allowed to invoke, yet Plurnk does not pretend to be an OS kernel hypervisor.
@@ -114,16 +114,53 @@ Match your deployment boundary to who and what will touch the daemon:
 
 - **Solo workstation:** Stick with the default `127.0.0.1:1066` loopback listener (which admits local connections with zero password friction) or bind a filesystem-permissioned Unix domain socket (`PLURNK_SOCKET=/run/user/1000/plurnk.sock`) when you want no TCP listener on the host at all.
 - **Privilege-separated or tool-only hosts:** Isolate child execution under a dedicated unprivileged OS user with `PLURNK_EXECS_SPAWN_USER`, or disable local host executors altogether (`PLURNK_EXECS_ONLY=`) on daemons meant strictly to coordinate remote HTTP MCP tools and reasoning sessions.
-- **Containers and homelab servers:** Run the official OCI setup (`docker compose up -d` from `plurnk-service`), which binds `127.0.0.1:1066` by default, persists state under `/var/lib/plurnk`, mounts workspace trees under `/workspaces`, reads immutable vendor drop-ins from `/etc/xdg/plurnk/{conf.d,mcp.d}`, and accepts file-mounted container secrets (`*_API_KEY_FILE=/run/secrets/...`).
 - **Shared networks, tailnets, and remote access:** Never bind an unauthenticated daemon directly to `0.0.0.0` on an untrusted network. Terminate TLS through an authenticating reverse proxy (using the bundled `plurnk.nginx.conf` template, Caddy, or Tailscale Serve, taking care to forward WebSocket upgrades on `/acp` and disable proxy buffering on `/notifications` SSE) and enable OIDC / OAuth 2.1 bearer verification (@sec-environment-cascade).
 
-Once a daemon is in service, three lightweight HTTP endpoints let scripts, orchestrators, and load balancers monitor it without disturbing its idle-hibernation clock:
+## Containers, Orchestrators, and CI/CD {#sec-containers-orchestrators-ci}
+
+Plurnk deliberately refuses to ship sprawling Helm templating engines, custom Kubernetes operators, or single-vendor CI plugins.
+Consistent with @sec-defend-the-vm, the daemon stays lean and exposes standard OCI, HTTP, and POSIX surfaces so your existing container runtime, cluster scheduler, or CI/CD pipeline slots straight into it without bespoke middleware.
+
+For Docker, Podman, and homelab servers, the official OCI image runs unprivileged as `node`, roots all four XDG directories under `/var/lib/plurnk`, disables in-place self-updates (`PLURNK_SERVICE_UPDATEABLE=0`) so the image stays immutable, and pairs with `init: true` and a thirty-second stop grace window so child processes reap and the SQLite WAL checkpoints cleanly on shutdown:
+
+```yaml
+services:
+  plurnk-service:
+    image: ghcr.io/plurnk/plurnk-service:14
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:1066:1066"
+    volumes:
+      - plurnk-data:/var/lib/plurnk
+      - ./workspaces:/workspaces
+      - ./conf.d:/etc/xdg/plurnk/conf.d:ro
+    environment:
+      PLURNK_PROVIDERS_PROVIDER_DEEPSEEK_API_KEY_FILE: /run/secrets/deepseek_key
+    secrets:
+      - deepseek_key
+
+volumes:
+  plurnk-data:
+```
+
+If you run that image under Kubernetes or another cluster orchestrator, respect one non-negotiable physical law: **one `plurnk.db` belongs to one exclusive SQLite WAL writer**.
+Never deploy `plurnk-service` as a multi-replica `Deployment` sharing a `ReadWriteMany` NFS or SMB volume, and never use a `RollingUpdate` strategy that briefly overlaps old and new writer pods against the same persistent volume.
+Run each daemon as a `StatefulSet` with `replicas: 1` (or a single-pod `Deployment` with `strategy: Recreate`) backed by a `ReadWriteOnce` block or local NVMe volume, point `readinessProbe` at `/health`, and set `terminationGracePeriodSeconds: 30`.
+When you outgrow one pod across teams or customers, scale horizontally the Unix way—by sharding workspaces or tenants across independent daemon pods and federating them over standard `/acp` and `/mcp` rather than fighting SQLite's lock physics.
+
+That same lean-surface philosophy governs cloud sandboxes and CI/CD pipelines.
+Dev Containers and GitHub Codespaces pull Plurnk in declaratively through the `devcontainer/plurnk` feature, while ephemeral CI/CD runners—whether GitHub Actions, Gitea/Forgejo Actions, GitLab CI, or Buildkite—either consume the portable `plurnk` CI action, attach `plurnk-service` as a job service container, or run the zero-root `install.sh` script directly.
+In every CI runner topology, keep the discipline identical to a workstation: feed CI provider secrets strictly into the daemon so they never leak into untrusted child shell environments, drive non-interactive capability-scoped checks through standard `plurnk` exit codes and `--json` output (@sec-command-line-plurnk), and export a `--share` forensic digest as a CI build artifact when a check fails so humans (or a triage session) can inspect the exact turn trace offline.
+
+Once any deployment—systemd unit, container, or cluster pod—is in service, three lightweight HTTP endpoints let scripts, orchestrators, and load balancers monitor it without resetting its idle-hibernation clock:
 
 - `/health` — Unauthenticated readiness probe returning `200` (`{"status":"pass"}`) once migrations and modules are ready (or `503` during startup and drain).
 - `/quiescence` — Authenticated JSON snapshot reporting whether the daemon is currently `idle`, what active blockers (`http:watch`, `mcp:active`, `schedule:armed`, and so on) are holding it awake, and its `nextWakeAt` timestamp.
 - `/storage` — Authenticated breakdown of physical SQLite, WAL, and workspace quota consumption.
 
 Day-to-day maintenance stays equally predictable.
-Upgrading `@plurnk/plurnk` or `@plurnk/plurnk-service` migrates `plurnk.db` forward automatically on startup (and refuses accidental downgrades cleanly rather than risking silent corruption).
+Upgrading `@plurnk/plurnk`, `@plurnk/plurnk-service`, or the container tag migrates `plurnk.db` forward automatically on startup (and refuses accidental downgrades cleanly rather than risking silent corruption).
 When backing up a live daemon, never run a raw `cp` against `plurnk.db` while SQLite's `-wal` and `-shm` files are active; take an online WAL-consistent `VACUUM INTO` snapshot (and archive `~/.config/plurnk/` plus `~/.local/state/plurnk/config-secrets.enc` separately, remembering that `plurnk-service share` exports unredacted diagnostic digests rather than restorable database backups).
-And should you ever need to wipe a machine clean, stopping the service and removing those four XDG directories leaves zero trace behind.
+And should you ever need to wipe a host clean, stopping the service and removing its XDG directories (or `/var/lib/plurnk` volume) leaves zero trace behind.
