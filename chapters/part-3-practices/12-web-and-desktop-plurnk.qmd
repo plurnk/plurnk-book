@@ -56,11 +56,6 @@ Click **Edit** (or **Split** on wide desktop screens for side-by-side Markdown a
 Even better, Plurnk Web reshapes its entire chrome around the connected user's permissions (@sec-proposals-and-scopes).
 If you issue a `files:read` or `files:write` link to a collaborator who has no session-driving authority—say, inviting a co-leader in **Funishments** to review and co-edit merit-badge lesson plans without giving them access to prompt sessions or daemon settings—`Search`, `Chat`, and `Settings` disappear completely, presenting `/files/<workspace>` as a clean, distraction-free document portal.
 
-::: {.callout-tip title="Test Restricted Roles Live with `View as…`"}
-You don't need a second browser profile to verify what a restricted participant can see or touch.
-When signed in as an operator on a bound workspace, use the top-bar **`View as…`** selector to attenuate your current browser tab down to `session`, `actor`, `files:write`, or `files:read` live—complete with a persistent preview banner and one-click **Exit preview** when you are satisfied.
-:::
-
 ## Visual Administration Across Service, Workspace, and Session {#sec-web-scoped-settings}
 
 Click **Settings** (or run a bare inspection command like `/models`, `/mcp`, or `/schedule` from the composer) and Plurnk Web opens `/settings/<section>`, replacing nested modal-dialog mazes with one centered containment bar at the top of the page:
