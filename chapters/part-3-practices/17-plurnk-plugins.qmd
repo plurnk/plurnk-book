@@ -1,8 +1,0 @@
-# Plurnk Plugins and Extensions {#sec-plurnk-plugins}
-
-- The Plurnk extensibility ladder: why almost every workflow, tool, UI, and webhook integration belongs outside the daemon on `/acp`, `/mcp`, `/notifications`, `SKILL.md`, and `PERSONA.md`—and when an in-daemon plugin is genuinely warranted
-- Installing and curating ecosystem plugin packs: adding Tree-sitter WASM and ANTLR `&` symbol-graph indexing plus `#readable` projections across 24+ programming languages, SQL dialects, and ML container headers (`gguf`, `safetensors`) with `plurnk-mimetypes-extra`
-- Anatomy of `package.json#plurnk` manifests, safe-by-default isolation and operator plugin admission, attribution tags, and failure containment
-- Authoring **Mimetype Handlers** (`@plurnk/plurnk-mimetypes` `BaseHandler`: structural extraction, symbol relations, and `#readable` markdown projections)
-- Authoring **Host Runtime Executors** (`@plurnk/plurnk-execs` `BaseExecutor` and `SubprocessExecutor`: invocation schemas, output channels, `effect()` proposal classification, `probe()` health checks, and process-group cancellation)
-- Extending URI **Schemes** (`@plurnk/plurnk-schemes`), **Model Providers** (`@plurnk/plurnk-providers`), and full **Daemon Modules** (`@plurnk/plurnk-modules` `DaemonModule` setup/start seams, HTTP mounts, and Functionality adapters)

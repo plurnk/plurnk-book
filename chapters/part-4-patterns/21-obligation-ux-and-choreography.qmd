@@ -1,7 +1,0 @@
-# Calm Agentic UX and Multi-Agent Choreography {#sec-choreography-and-social}
-
-- Designing calm, silence-by-default agentic applications on top of Part III's notification and scheduling primitives (@sec-plurnk-notifications)—avoiding both chatty ambient popups and fragile backend-for-frontend polling glue
-- Tutorial walkthrough of **Funishments**'s obligation-driven wakeups: how `open -> review` transitions on Gookie-assigned lessons and finished merit-badge Play decks wake **Scoutmaster Gookie** automatically while routine human chore checkoffs stay quietly on the board
-- Wiring `/acp` and `/notifications` SSE into progressive-enhancement web UIs: live board refreshes, the breathing coaching indicator, actor-targeted `question` cards, safe GFM/Mermaid/media rendering, and graceful no-JS fallback
-- Multi-agent choreography recipes (`work`, `fork`, `bare`, `send`, `wait`, `done` with `outputSchema` contracts): scout-then-fork fan-out, adversarial safety/spec review, and staged pipelines without external orchestration frameworks
-- Extending household and engineering workspaces into multiplayer social rooms with **`plurnkbot`** and cross-daemon `/mcp` federation—and knowing when *not* to add another agent
