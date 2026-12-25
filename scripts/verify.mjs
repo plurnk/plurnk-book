@@ -98,8 +98,8 @@ const declaredQmds = [...quartoYml.matchAll(/^\s*-\s+([^\s#]+\.qmd)\s*$/gm)].map
 );
 assert.equal(
   declaredQmds.length,
-  25,
-  `Expected 25 .qmd entries in _quarto.yml (Preface + 21 chapters + 3 appendices), found ${declaredQmds.length}`,
+  27,
+  `Expected 27 .qmd entries in _quarto.yml (Preface + 23 chapters + 3 appendices), found ${declaredQmds.length}`,
 );
 
 const diskQmds = walkFiles(ROOT, (f) => f.endsWith(".qmd")).sort();

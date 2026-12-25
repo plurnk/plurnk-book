@@ -1,0 +1,8 @@
+# Plurnk Integrations {#sec-plurnk-integrations}
+
+- Built-in web and multimodal URI integration without external "fetch" plugins: reading and streaming `http(s)://` and `ws(s)://` endpoints natively, automatic `#readable` Markdown projections across HTML, PDFs, notebooks, and EXIF-tagged media, and native image/audio/PDF attachment retention until curated with `kill`
+- Outbound MCP integrations: attaching `stdio` and `streamable-http` MCP servers via `.agents/mcp.json`, `mcp.d/*.json`, cascading environment definitions, and the `plurnk` `mcp` tool—including MCP Registry discovery and OAuth 2.1 authorization flows
+- How external MCP tools, resources, prompts, and declarative MCP-backed skills project lazily into `mcp:///<server>.md` and `<server>://` without crowding active context
+- Symmetrical inbound `/mcp`: exposing a Plurnk workspace—or an individual persona-bound session (`/mcp/<workspace>/<session>`)—as a standard Streamable HTTP MCP server for external IDEs, meta-harnesses, and peer Plurnk daemons
+- Wiring `ACPv2`-native editors and developer tools (Neovim, Zed, IDE extensions) directly into persistent workspaces
+- Running ready-made chat and team integrations out of the box—such as spinning up **`@plurnk/plurnkbot`** (`npx @plurnk/plurnkbot`, whose runtime bridge architecture is examined in @sec-runtime-plurnk) alongside loopback `/mcp` tools and CI/webhook connectors

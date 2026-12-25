@@ -40,14 +40,16 @@ book:
         - chapters/part-3-practices/13-skills-personas-and-policy.qmd
         - chapters/part-3-practices/14-runtime-plurnk.qmd
         - chapters/part-3-practices/15-plurnk-notifications.qmd
-        - chapters/part-3-practices/16-plurnk-integrations.qmd
-        - chapters/part-3-practices/17-plurnk-plugins.qmd
+        - chapters/part-3-practices/16-journaling-rollback-and-telemetry.qmd
+        - chapters/part-3-practices/17-securing-and-hardening-plurnk.qmd
+        - chapters/part-3-practices/18-plurnk-integrations.qmd
+        - chapters/part-3-practices/19-plurnk-plugins.qmd
     - part: "Plurnky Patterns"
       chapters:
-        - chapters/part-4-patterns/18-contract-driven-plurnking.qmd
-        - chapters/part-4-patterns/19-multi-actor-domain-architecture.qmd
-        - chapters/part-4-patterns/20-narrow-domain-mcp-surfaces.qmd
-        - chapters/part-4-patterns/21-obligation-ux-and-choreography.qmd
+        - chapters/part-4-patterns/20-contract-driven-plurnking.qmd
+        - chapters/part-4-patterns/21-multi-actor-domain-architecture.qmd
+        - chapters/part-4-patterns/22-narrow-domain-mcp-surfaces.qmd
+        - chapters/part-4-patterns/23-obligation-ux-and-choreography.qmd
 
   appendices:
     - appendices/a-isa-cli-slash-reference.qmd

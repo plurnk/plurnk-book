@@ -1,0 +1,7 @@
+# Multi-Actor Domain Architecture {#sec-embedding-plurnk}
+
+- Full-stack recipe: assembling Part III's runtime surface (@sec-runtime-plurnk) into **Funishments**—a multi-actor Node.js household accountability, merit-badge study, and coaching web application built *on* `plurnk-service`
+- Mapping household roles onto Plurnk's three-role workspace tenancy: parent **Steward** (`acp`), Express backend **Driver** (`session`), and per-member **Participant** (`actor`) scopes over symbolic workspace names
+- Provisioning durable household actors (`acp://<id>`) alongside OIDC sign-in and local workload credentials without building shadow user/session tables
+- Confining **Scoutmaster Gookie** declaratively in `PERSONA.md`: pinning her capability ceiling, required Scouting skills and domain MCP preflight, and per-Scout actor visibility so parent-child and instructor-student boundaries hold structurally
+- Serving Scouting figures, lesson assets, and workspace entries directly through `/acp/<workspace>/entries` instead of writing bespoke media-proxy plumbing

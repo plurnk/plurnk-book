@@ -1,0 +1,7 @@
+# Narrow Domain /mcp Surfaces {#sec-narrow-domain-mcp}
+
+- Architectural recipe for drawing the clean seam between the **agentic operating environment** and your **application domain**: letting Plurnk own everything undifferentiated while wrapping only genuine domain invariants behind a narrow `/mcp` server
+- What **Funishments** deletes from its own codebase because Plurnk already owns it natively: workspace actors (`acp://<id>`), recurring daily and sticky obligation schedules, bilateral `open -> review -> done` accountability (`schedule:///`), unforgeable actor attribution on outbound MCP calls, and declarative MCP skill activation
+- Why handing an embedded application persona raw SQL or generic shell access still guarantees broken domain invariants
+- Designing **Funishments**'s razor-thin domain `/mcp` server around Scouting and household rules: authoring Magic Markdown `Play` decks (`reading`, `choices`, `exact_input`, and `open_input` cards at `/play/:itemId`), reopening individual study cards with coaching feedback, and issuing daily-capped reward payouts against an auditable SQLite ledger
+- Writing self-correcting tool schemas and RFC 9457 / MCP diagnostics that guide **Scoutmaster Gookie** to valid domain calls in a single turn

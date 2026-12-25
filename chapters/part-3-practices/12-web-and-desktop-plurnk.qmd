@@ -6,4 +6,4 @@
 - Live workspace file browsing, previewing, and real-time collaborative `Y.Doc` editing rooms (`/acp/<workspace>/files/live`)—with automatic UI narrowing under capability-scoped tokens (`acp`, `files:write`, `files:read`, `actor`)
 - Scoped visual administration across `service`, `workspace`, and `session` tiers (models, MCP servers, skills, personas, environment knobs, schedules, spend/usage charts, and storage reclamation)
 - Native Linux desktop and shell integration (`plurnk-omarchy`): Quickshell top-bar widget and Proposal panel, IPC commands, live desktop theme and local/tailnet model sync, and socket-activated `.desktop` workflows
-- Remote browser authentication topologies: OAuth 2.1 PKCE sign-in, cross-tab single-flight token rotation, reverse-proxy cookie login, and split-origin hosting (`PLURNK_ACP_URL`)
+- Remote browser authentication and white-label hosting: OAuth 2.1 PKCE sign-in, cross-tab single-flight token rotation, reverse-proxy cookie login, split-origin hosting (`PLURNK_ACP_URL`), declarative app branding/theming (`PLURNK_WEB_APP_NAME`, `PLURNK_WEB_THEME_CSS_FILE`), and custom host Settings extension tabs (`PLURNK_WEB_SETTINGS_TABS`)

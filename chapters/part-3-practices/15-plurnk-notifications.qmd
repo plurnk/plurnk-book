@@ -5,4 +5,3 @@
 - Preserving scale-to-zero idle hibernation while watching (`?passive=1` observer streams and reacting cleanly to `service/hibernating`)
 - Pushing external webhooks, build logs, and sensor or business events *into* workspaces via durable, head-rotating **Passive Streams** (`stream.append` / `stream.close` into `<scheme>:///<path>#<channel>`) without waking idle sessions
 - Automating deterministic and stochastic work with `schedule:///`: wall-clock and calendar schedules, bilateral `open -> review -> done` obligations, scripted macros, and event triggers over `<mcp>:///events/*` and `workspace:///*`
-- Exporting structured traces and operational metrics via OpenTelemetry (`OTEL_*`)
