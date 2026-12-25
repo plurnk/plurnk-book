@@ -2,7 +2,8 @@
 
 ## A Thin Viewport onto a Living Daemon {#sec-thin-terminal-viewport}
 
-Run `plurnk` with no positional arguments inside an interactive terminal and you step into **Plurnk Term**.
+What separates one-shot CLI mode (@sec-command-line-plurnk) from interactive **Plurnk Term** is not a subcommand or a stripped-down flag set—it is simply whether you supply an opening prompt.
+Pass a prompt string or pipe `stdin`, and `plurnk` runs one loop to completion and exits; omit both on an interactive terminal—whether bare `plurnk` in a repository or `plurnk --workspace funishments --session badge-planner --model fast --bell`—and `plurnk` honors every client flag from the cascade (@sec-flags-as-cascade) and opens Plurnk Term.
 On the surface it looks familiar—a composer at the bottom, an operation waterfall above, and a compact telemetry line keeping score—but the architectural boundary underneath is completely different from a standalone terminal agent.
 
 Plurnk Term owns zero session state.

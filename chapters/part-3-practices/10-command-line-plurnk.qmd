@@ -189,4 +189,4 @@ plurnk render --width 78 < README.md
 
 Finally, whenever you want to wire a custom Unix tool, editor plugin, or supervisor script directly to `plurnk-service` without writing HTTP, WebSocket, or OAuth client plumbing of your own, `plurnk acp` bridges newline-delimited JSON-RPC 2.0 over `stdin` and `stdout` straight to `/acp`—handling daemon autostart, `AF_UNIX` sockets, and bearer token refresh transparently under the hood.
 
-One-shot pipelines and cron sentinels shine when you know the question up front; when an investigation turns exploratory and interactive, drop the arguments, type `plurnk`, and step into **Plurnk Term** (@sec-terminal-plurnk).
+One-shot pipelines and cron sentinels shine when you know the question up front; when an investigation turns exploratory and interactive, leave off the opening prompt—keeping any `--workspace`, `--session`, `--model`, or `--env-file` flags you want—and `plurnk` opens **Plurnk Term** (@sec-terminal-plurnk).
