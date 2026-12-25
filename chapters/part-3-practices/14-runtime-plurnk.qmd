@@ -9,6 +9,11 @@ Plurnk was built so your application never has to reinvent any of that plumbing.
 Instead of embedding raw provider SDKs and bespoke harness loops inside your web tier, you run `plurnk-service` as a **language-agnostic agentic runtime** beneath your application—keeping full ownership of your product's UI, relational domain tables, and login flow in whatever language and stack your team prefers, while delegating durable workspaces, Perpetual Context curation, scheduled obligations, MCP tool execution, and human-in-the-loop gates to `/acp` and `/notifications`.
 (In this chapter we tour the wire and SDK seams—and examine our open-source **`@plurnk/plurnkbot`** bridge in action—saving the end-to-end multi-actor web-application blueprint around **Funishments** for @sec-embedding-plurnk.)
 
+Just as important, Plurnk refuses the inversion of control that makes most agent frameworks miserable in production.
+Eager frameworks want a language model sitting in the middle of your application's main loop, waking up on every webhook, checkbox toggle, or room message to "decide" what happens next—injecting multi-second latency, token burn, and stochastic failure modes into deterministic CRUD.
+Plurnk is **ruthlessly lazy by design**: workspaces stay cold on disk until touched, model providers and MCP servers initialize only on first use, and passive clients let `plurnk.socket` hibernate at zero megabytes of RAM between bursts.
+Your deterministic application stays firmly in the driver's seat—updating actors, checking off human obligations, serving files and `skill://` assets, running scripted macros, and streaming thousands of ambient events at zero token cost—treating inference strictly as an on-demand coprocessor summoned only when real judgment is required.
+
 Because `plurnk-service` runs in its own daemon process boundary and speaks exclusively open wire protocols (@sec-defend-the-vm), **any language with standard HTTP, WebSocket, and SSE support is a first-class host**:
 
 - **`/acp`** speaks standard `ACPv2` JSON-RPC 2.0 over Streamable HTTP, WebSocket, `AF_UNIX` domain sockets, or `plurnk acp` `stdio` pipes—usable directly from official ACP SDKs across ecosystems or plain JSON-RPC clients (recall from @sec-desktop-and-omarchy that `plurnk-omarchy` drives this exact surface using nothing beyond standard-library HTTP and SSE).
