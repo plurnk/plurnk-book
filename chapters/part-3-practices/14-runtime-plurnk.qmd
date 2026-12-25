@@ -3,23 +3,29 @@
 ## Plurnk Beneath Your Application {#sec-plurnk-beneath-your-app}
 
 Watch how most teams build an "agentic application" today and you will recognize an exhausting pattern.
-What begins as one innocent model SDK call inside an Express or Next.js route handler quickly mutates into a fragile homemade runtime: a custom tool-dispatch loop, ad-hoc Markdown transcript tables, brittle context-compaction cron jobs, orphaned child processes when an HTTP request times out, and zero visibility into why a user's turn burned forty thousand tokens at two in the morning.
+What begins as one innocent model SDK call inside a web route handler or background worker—whether in Go, Rust, Rails, C#, Python, or TypeScript—quickly mutates into a fragile homemade runtime: a custom tool-dispatch loop, ad-hoc Markdown transcript tables, brittle context-compaction cron jobs, orphaned child processes when an HTTP request times out, and zero visibility into why a user's turn burned forty thousand tokens at two in the morning.
 
 Plurnk was built so your application never has to reinvent any of that plumbing.
-Instead of embedding raw provider SDKs and bespoke harness loops inside your web tier, you run `plurnk-service` as the **agentic runtime** beneath your Node.js or TypeScript application—keeping full ownership of your product's UI, relational domain tables, and login flow while delegating durable workspaces, Perpetual Context curation, scheduled obligations, MCP tool execution, and human-in-the-loop gates to `/acp` and `/notifications`.
-(In this chapter we tour the runtime SDK and wire seams—and examine our open-source **`@plurnk/plurnkbot`** bridge in action—saving the end-to-end multi-actor web-application blueprint around **Funishments** for @sec-embedding-plurnk.)
+Instead of embedding raw provider SDKs and bespoke harness loops inside your web tier, you run `plurnk-service` as a **language-agnostic agentic runtime** beneath your application—keeping full ownership of your product's UI, relational domain tables, and login flow in whatever language and stack your team prefers, while delegating durable workspaces, Perpetual Context curation, scheduled obligations, MCP tool execution, and human-in-the-loop gates to `/acp` and `/notifications`.
+(In this chapter we tour the wire and SDK seams—and examine our open-source **`@plurnk/plurnkbot`** bridge in action—saving the end-to-end multi-actor web-application blueprint around **Funishments** for @sec-embedding-plurnk.)
 
-Even when your application is written in Node.js, Plurnk deliberately keeps `plurnk-service` in its own process boundary rather than running SQLite WAL writers and child executors inside your HTTP server's event loop (@tbl-runtime-topologies).
+Because `plurnk-service` runs in its own daemon process boundary and speaks exclusively open wire protocols (@sec-defend-the-vm), **any language with standard HTTP, WebSocket, and SSE support is a first-class host**:
+
+- **`/acp`** speaks standard `ACPv2` JSON-RPC 2.0 over Streamable HTTP, WebSocket, `AF_UNIX` domain sockets, or `plurnk acp` `stdio` pipes—usable directly from official ACP SDKs across ecosystems or plain JSON-RPC clients (recall from @sec-desktop-and-omarchy that `plurnk-omarchy` drives this exact surface using nothing beyond standard-library HTTP and SSE).
+- **`GET /notifications`** streams live workspace, session, and gate transitions over standard W3C Server-Sent Events (@sec-plurnk-notifications).
+- **`GET` / `PUT /acp/<workspace>/entries`** reads and writes workspace files, `skill://` assets, and `workspace:///` Extended Storage blobs over ordinary HTTP with `ETag` concurrency and caching, returning RFC 9457 `application/problem+json` on errors.
+
+Keeping `plurnk-service` in its own process boundary also isolates SQLite WAL writers and child executors from your application server's request threads or event loop (@tbl-runtime-topologies).
 
 | Topology | How Your App Connects | Best Fit |
 | :--- | :--- | :--- |
-| **Socket or loopback sidecar** | `http://127.0.0.1:1066/acp` or `PLURNK_SOCKET` Unix domain socket | Production web apps and bots on a single host (pairs with `plurnk.socket` scale-to-zero) |
-| **Programmatic child launch** | `Launch.start(...)` from `@plurnk/plurnk-service/launch` | Self-contained desktop appliances, CLI wrappers, and hermetic integration tests |
-| **Authenticated remote service** | `https://` / `wss://` with OIDC or Workload Authorization Grants | Containerized microservices and multi-node deployments |
+| **Socket or loopback sidecar** | `http://127.0.0.1:1066/acp`, `PLURNK_SOCKET`, or `plurnk acp` `stdio` | Production web apps and bots in any language on a single host (pairs with `plurnk.socket`) |
+| **Supervised child process** | Spawn `plurnk-service start` and await its `stdout` readiness line (or `Launch.start(...)` in JS/TS) | Self-contained desktop appliances, CLI wrappers, and hermetic integration tests |
+| **Authenticated remote service** | `https://` / `wss://` with OIDC or Workload Authorization Grants | Containerized microservices and polyglot multi-node deployments |
 
 : Deployment topologies for applications built on `plurnk-service` {#tbl-runtime-topologies tbl-colwidths="[26,34,40]"}
 
-When an application or test harness wants to supervise a private daemon process directly—waiting deterministically for database migrations and listener readiness, and draining cleanly on shutdown—`@plurnk/plurnk-service/launch` handles the entire lifecycle in a few lines:
+Any host language can supervise a private child daemon by spawning `plurnk-service start`, waiting for its single structured `plurnk-service acp=<url> db="..." route="..."` readiness line on `stdout`, and sending `SIGTERM` on shutdown; for TypeScript and JavaScript hosts, `@plurnk/plurnk-service/launch` wraps that handshake into one call:
 
 ```ts
 import Launch from "@plurnk/plurnk-service/launch";
@@ -38,14 +44,16 @@ const daemon = await Launch.start({
 await daemon.stop();
 ```
 
-## Driving Workspaces and Actor Sessions from Node.js {#sec-acp-client-sdk}
+## Driving Workspaces and Actor Sessions over `/acp` {#sec-acp-client-sdk}
 
-For day-to-day application code, `@plurnk/plurnk-acp/client` provides two main building blocks:
+Whether you call `/acp` from Go, Rust, Ruby, or TypeScript, the runtime workflow follows the same three operations: bind or resume a `<workspace>#<session>` handle, dispatch prompts stamped with verified causal participant profiles (`{ id, handle, name }`), and stream entries or handle Proposal gates as turns progress.
+
+When your backend happens to be written in TypeScript or JavaScript—as both `plurnkbot` and **Funishments** are—`@plurnk/plurnk-acp/client` packages those wire conventions into two high-level building blocks:
 
 - **`PlurnkAcpClient`** manages a resilient WebSocket, Streamable HTTP, or Unix-socket `ACPv2` connection to `/acp`—automatically resuming from the last observed cursor across transient disconnects (`replayOnReconnect: "cursor"`), yielding cleanly when a socket-activated daemon hibernates (`passive: true`), routing Proposal and structured-question gates to typed callbacks, and exposing first-class helpers for workspaces, actors, schedules, files, and URI entries.
-- **`createActorSession`** layers a high-level **multi-user thread multiplexer** on top of a single session (`<workspace>#<session>`), stamping verified causal participant profiles (`{ id, handle, name }`) onto outbound prompts, paginating per-user message history, and streaming live deltas back to each human user's thread.
+- **`createActorSession`** layers a **multi-user thread multiplexer** on top of a single session (`<workspace>#<session>`), stamping verified causal participant profiles onto outbound prompts, paginating per-user message history, and streaming live deltas back to each human user's thread.
 
-Here is how a Node.js backend wires up both—synchronizing an application user into the workspace's actor roster, sending a turn on their behalf to **Scoutmaster Gookie**, and streaming a workspace or skill asset directly to an authenticated HTTP route with ETag support:
+Here is how an application backend wires up both—synchronizing a logged-in user into the workspace's actor roster, sending a turn on their behalf to **Scoutmaster Gookie**, and streaming a skill diagram directly to an authenticated HTTP route with ETag support:
 
 ```ts
 import {

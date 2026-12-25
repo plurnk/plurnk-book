@@ -152,4 +152,4 @@ plurnk actors list
 ```
 
 Notice how cleanly every piece of **Funishments** now locks together without custom glue code: `closed` actor policy defines the family roster, `gookie`'s `PERSONA.md` enforces `visibility: actor` and `scopes: [files:read, mcp:funishments]`, and the `$play` `SKILL.md` teaches her how to author and coach interactive study decks.
-In @sec-runtime-plurnk, we step behind the scenes to see how a Node.js application—and our open-source **`plurnkbot`** chat bridge—drives those workspaces, sessions, and actors programmatically as an application runtime.
+In @sec-runtime-plurnk, we step behind the scenes to see how any external application—illustrated alongside our open-source **`plurnkbot`** chat bridge—drives those workspaces, sessions, and actors programmatically as an application runtime.
