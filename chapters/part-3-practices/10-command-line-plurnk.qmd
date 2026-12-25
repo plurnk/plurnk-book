@@ -133,6 +133,37 @@ case "$rc" in
 esac
 ```
 
+## Flags Are the Cascade Spelled Once {#sec-flags-as-cascade}
+
+Looking at that seven-flag gate invocation, a seasoned sysadmin immediately wonders how to reuse those safety rails across twenty cron jobs and CI pipelines without copy-pasting flag walls or learning yet another bespoke "profile" file format.
+
+You already know the format, because `plurnk` does not have a separate flag model.
+Every standing command-line option on `plurnk` is simply the one-invocation `--kebab-case` spelling of a `PLURNK_CLIENT_*` key in the Stage 1 environment cascade (@sec-two-stage-cascade), resolved from low to high across packaged `.env.defaults` $\to$ `~/.config/plurnk/.env` $\to$ `.env.local` $\to$ repeatable `--env-file` / `--env-file-if-exists` $\to$ shell exports $\to$ explicit CLI flags:
+
+- **Value knobs** strip `PLURNK_CLIENT_` and turn underscores into hyphens: `PLURNK_CLIENT_WORKSPACE` becomes `--workspace`, `PLURNK_CLIENT_SCOPES` becomes `--scopes`, `PLURNK_CLIENT_MAX_TURNS` becomes `--max-turns`, and `PLURNK_CLIENT_TIMEOUT_MS` becomes `--timeout-ms`.
+- **Boolean switch knobs** take `0` or `1` in environment layers (rejecting ambiguous strings with exit `64`): `PLURNK_CLIENT_AUTO=1` becomes `--auto`, `PLURNK_CLIENT_NO_GIT=1` becomes `--no-git`, and `PLURNK_CLIENT_JSON=1` becomes `--json`.
+- **Session environment forwarding** follows the same rule (`PLURNK_CLIENT_ENV_<NAME>` $\leftrightarrow$ `--env <NAME>=<value>`, `PLURNK_CLIENT_ENV_INHERIT` $\leftrightarrow$ `--env-inherit`, `PLURNK_CLIENT_ENV_EXCLUDE` $\leftrightarrow$ `--env-exclude`), while shared daemon-endpoint variables (`PLURNK_HOST`, `PLURNK_PORT`, `PLURNK_SOCKET`, `PLURNK_ACP_URL`) resolve through the exact same file and shell tiers. *(Only strictly per-call inputs like `--output-schema` or subcommand query filters like `--days` and `--since` are flag-only.)*
+
+Because `--env-file` is repeatable (later files win) and explicit flags sit one rung higher than both `--env-file` and shell exports, any flag stack you dial in interactively promotes straight into a reusable dotenv profile—with clean per-call overrides whenever one job needs extra headroom:
+
+```ini
+# /etc/plurnk/profiles/readonly-gate.env
+PLURNK_CLIENT_AUTO=1
+PLURNK_CLIENT_SCOPES=files:read
+PLURNK_CLIENT_MAX_TURNS=8
+PLURNK_CLIENT_TIMEOUT_MS=60000
+```
+
+```bash
+# Apply the shared profile, overriding --max-turns for one large diff:
+git diff origin/main...HEAD \
+  | plurnk \
+      --env-file /etc/plurnk/profiles/readonly-gate.env \
+      --max-turns 12 \
+      --output-schema @scripts/gate.schema.json \
+      "Audit diff against @SPEC.md and caller symbol graph"
+```
+
 ## Zero-Token Scripts, Subcommands, and ACP Passthrough {#sec-scripts-subcommands-acp}
 
 Remember our rule from @sec-workspace-subsystems: never burn stochastic tokens on deterministic chores.

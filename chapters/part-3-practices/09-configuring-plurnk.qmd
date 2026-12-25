@@ -34,19 +34,21 @@ Plurnk reconciles both needs by splitting configuration into **Stage 1 (the host
 | **1.3** | `--config=<path>` | Singular explicit daemon configuration file |
 | **1.4** | `--env-file` / `--env-file-if-exists` | Repeatable explicit dotenv files (later files win) |
 | **1.5** | Initial shell environment | Process environment captured at daemon startup |
-| **1.6** | Derived daemon CLI flags | `--host`, `--port`, `--socket`, and kebab-cased `--service-*` flags |
+| **1.6** | Derived daemon CLI flags | `--host`, `--port`, `--socket`, `--acp-url`, and `--service-*` flags |
 | **2.1** | **Service tier** (`config set`) | Daemon-wide SQLite overrides + AES-256-GCM `config-secrets.enc` |
-| **2.2** | **Workspace tier** | Per-workspace settings in SQLite (secrets refused) |
+| **2.2** | **Workspace tier** | Per-workspace settings + workspace partition in `config-secrets.enc` |
 | **2.3** | **Session tier** *(+ loop overrides)* | Six per-session knobs: model, child model, persona, effort, proposals, visibility |
 
 : The two-stage, nine-layer Plurnk configuration cascade {#tbl-env-cascade tbl-colwidths="[11,43,46]"}
 
-*(The `plurnk` CLI client resolves its own `PLURNK_CLIENT_*` flags through a matching Stage 1 stack: packaged defaults $\to$ `~/.config/plurnk/.env` $\to$ `.env.local` $\to$ repeatable `--env-file` / `--env-file-if-exists` $\to$ shell exports $\to$ explicit CLI arguments.)*
+Notice Layer `1.6`: in Plurnk, a command-line flag is never a separate configuration language—it is simply an environment knob's spelling for a single invocation.
+`plurnk-service` mechanically derives its `--host`, `--port`, `--socket`, `--acp-url`, and `--service-*` flags (along with their `-h` help descriptions) directly from `.env.defaults` by stripping `PLURNK_` and converting underscores to kebab-case.
+The `plurnk` client runs a matching Stage 1 cascade (`packaged .env.defaults` $\to$ `~/.config/plurnk/.env` $\to$ `.env.local` $\to$ repeatable `--env-file` / `--env-file-if-exists` $\to$ shell exports $\to$ explicit CLI arguments), mapping every standing client flag one-for-one onto `PLURNK_CLIENT_*` (@sec-flags-as-cascade).
 
 Three structural guardrails keep Stage 2 from ever subverting Stage 1:
 
 1. **Host-only ceilings:** Bind addresses, database paths, authentication knobs, executor policies, and security ceilings belong strictly to Stage 1; attempts to mutate them over `/acp` or `config set` fail closed. Furthermore, remote clients can modify only keys permitted by the Stage 1 client-configuration allowlist.
-2. **Encrypted secret isolation:** Secrets stored at the Service tier never enter `plurnk.db` or diagnostic `share` digests; they live exclusively in `~/.local/state/plurnk/config-secrets.enc` and are rejected at Workspace and Session tiers. Better still, if a client overrides a model provider's base URL at Stage 2, Plurnk automatically withholds Stage 1 host API keys from that route so a custom endpoint cannot harvest operator credentials.
+2. **Encrypted secret isolation:** Secrets stored at the Service or Workspace tiers never enter `plurnk.db` or diagnostic `share` digests; they live exclusively in partitioned envelopes inside `~/.local/state/plurnk/config-secrets.enc` and are rejected at the Session tier. Better still, if a client overrides a model provider's base URL at Stage 2, Plurnk automatically withholds Stage 1 host API keys from that route so a custom endpoint cannot harvest operator credentials.
 3. **Live hot-reload with bind-time safety:** Editing `~/.config/plurnk/.env`, `.env.local`, `conf.d/*.conf`, `--config`, or `--env-file` targets hot-reloads automatically at turn boundaries (or immediately via `plurnk daemon reload` / `SIGHUP`), while changes to bind-time keys keep the daemon running safely and emit an explicit restart-required notice.
 
 ::: {.callout-tip title="When `.env` Edits Seem Ignored: Check Stage-2 Shadows"}
