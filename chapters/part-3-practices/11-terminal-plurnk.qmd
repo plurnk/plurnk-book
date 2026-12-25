@@ -1,7 +1,141 @@
 # Terminal Plurnk {#sec-terminal-plurnk}
 
-- Launching interactive **Plurnk Term** (`plurnk` with no arguments): why staying in the terminal's main screen buffer preserves native scrollback, search, copy-paste, and `tmux`/multiplexer ergonomics instead of hijacking the alternate screen
-- Attaching to project and folderless workspaces, switching across parallel named sessions, and detaching or reconnecting mid-turn without interrupting active loops
-- Inline human-in-the-loop governance: reviewing stopped-world Proposals (`accept`, `reject`, standing workspace rules, `Escape` vs. `/review`) and answering schema-driven `question` elicitations
-- Inspecting loop and turn forensics (`/loops`, `/loop <n>`), reading immutable turn sources (`ops://`, `reasoning://`, `note://`), checking live context gauges, and rewinding sessions cleanly
-- Running direct virtual-machine statements from the prompt (`: <statement>`) for zero-token reads, six-dialect pattern searches, manual context curation, and live subsystem adjustments
+## A Thin Viewport onto a Living Daemon {#sec-thin-terminal-viewport}
+
+Run `plurnk` with no positional arguments inside an interactive terminal and you step into **Plurnk Term**.
+On the surface it looks familiar—a composer at the bottom, an operation waterfall above, and a compact telemetry line keeping score—but the architectural boundary underneath is completely different from a standalone terminal agent.
+
+Plurnk Term owns zero session state.
+Your workspace, session log, active model loops, delegated `work` and `fork` child trees, background execution streams, and pending review gates all live inside `plurnk-service`.
+The terminal process in front of you is just a thin `ACPv2` viewport attached over loopback HTTP, a local `AF_UNIX` socket, or a remote TLS endpoint.
+
+That thinness changes your daily relationship with terminal sessions:
+
+- **Detaching is harmless:** Close the terminal tab, lose a train-tunnel SSH connection, or type `/quit` (or press `Ctrl-C` while idle), and nothing running in the daemon slows down by a millisecond. On exit, Plurnk Term prints a shell-safe `plurnk --workspace … --session …` command so you can pick right back up later.
+- **Reconnecting is idempotent:** When you reattach, Plurnk Term calls `session/resume`, replays the recent transcript tail (`PLURNK_CLIENT_HISTORY_ENTRIES`, default `50`) alongside `Up`-arrow prompt recall, deduplicates any turns completed while you were away, and latches onto live streaming mid-turn without double-counting tokens or spend.
+- **Cancellation is explicit:** Pressing `Ctrl-C` (or running `/stop`) during an active loop sends `session/cancel` to the daemon and waits briefly for the settled `499` terminal record; only a second `Ctrl-C` detaches the client immediately.
+
+You will also notice that Plurnk Term renders in your terminal's **main screen buffer** (via `pi-tui`) rather than switching into the alternate screen.
+Full-screen alternate-buffer TUIs have plenty of real strengths—split panes, custom scrollbars, and pixel-tight modal chrome among them—so treat this choice as pragmatic focus rather than dogma.
+Because the daemon is the product, Plurnk Term leaves scrollback, text search, mouse selection, and `tmux` copy-mode to the terminal emulator you already tuned, keeping ownership of just two dynamic lines directly above the multiline composer:
+
+1. **The collapsible `#live` strip** (present only while a loop is active, collapsing to zero lines when idle), showing up to three rolling lines of dim model reasoning above a 1 Hz ticker of background runtime streams and active child sessions.
+2. **The single-line `#status` gauge**, tracking your canonical place, lifecycle state (`queued`, `running`, `parked`, `complete`, `cancelled`, `failed`), active model and effort, wall-clock timer, cumulative session-tree token and USD spend, active child-session counts, pending gates, unread inbox arrivals, and background indexing progress:
+
+```text
+[/~/funishments#main(4/2)] running · fast[low] · 12s · ↓48k ↑2k · $0.0112
+```
+
+Plurnk Term queries terminal background luminance (`OSC 11` / `COLORFGBG`, overridable via `--theme` or `/theme`) so standard 16-color ANSI roles stay legible across light and dark themes, and honors `--bell` and `--notify` when you want a terminal `BEL` or native desktop notification the moment a background loop settles or parks on a review gate.
+
+::: {.callout-tip title="One Power-User Grammar Across Terminal and Web"}
+Learning Plurnk Term is never throwaway muscle memory.
+**Plurnk Web** (@sec-web-and-desktop-plurnk) is built over the exact same `/acp` protocol and shared `@plurnk/plurnk-client-kit` command engine: it uses the same `/~/<workspace>#<session>` addresses, composer sigils, slash commands, direct `<server>.<tool>(...)` expressions, and subsystem controls.
+Run `plurnk web` (or `plurnk web --app`) at any point to open the exact same live session in a browser window—both clients can even observe and govern the same running loop side by side.
+:::
+
+## Navigating Workspaces, Session Trees, and Time {#sec-term-topology-and-time}
+
+Because one daemon routinely hosts dozens of project-backed and folderless workspaces, Plurnk Term lets you pivot across workspaces and parallel sessions without leaving the composer:
+
+```text
+/workspaces                   # list daemon workspaces and project roots
+/workspace funishments        # attach or create a named workspace
+/rename household-coach       # rename the current workspace handle
+/session badge-planner        # switch to (or create) a named session
+/fork experiment-rubric       # branch current history into a child session
+```
+
+Once a session starts delegating subtasks through `work` and `fork` (@sec-session-graph), `/sessions` renders the workspace's live parent-child forest—marking your currently bound session (`●`), sibling and descendant lifecycles (`○`), and any pending gate counts waiting on human consent down in the tree.
+Rather than opening four terminal windows to babysit four workers, you can hop straight through the session tree with keyboard chords or slash commands:
+
+- `Alt-h` (or `/parent`) climbs up to the bound session's parent.
+- `Alt-l` (or `/enter`) steps into the newest child session.
+- `Alt-j` and `Alt-k` (or `/older` and `/newer`) cycle across sibling sessions.
+
+Inspecting *what* happened across earlier turns—and undoing a bad turn cleanly—never requires waking a model or burning tokens:
+
+```text
+/loops                                    # list loops with opening lines
+/loop 3                                   # replay loop 3's waterfall
+/read ops://session1/4/2                  # read turn 4/2's raw VM program
+/read reasoning://session1/4/2            # read turn 4/2's full reasoning
+/read exec:///sh/ab3d5678#stderr          # read a background stream channel
+/find "file:///src/**" "/Scoutmaster/"    # zero-token regex search
+/rewind 4/1/3                             # roll back memory + disk files
+```
+
+Notice `/read`, `/find`, and `/rewind`.
+`/read` and `/find` talk directly to the daemon's `entry.read` and `entry.find` actions across every workspace URI scheme (`ops://`, `reasoning://`, `note://`, `mcp:///`, `skill://`, `persona://`, `exec:///`, `log:///`, and rooted `file:///` paths).
+And when an exploratory branch edits three source files down a dead end, `/rewind <L>/<T>/<S>` (or `before:<L>/<T>/<S>`) rewinds both the model's curated memory projection *and* the workspace's on-disk file mutations back to that exact coordinate in one atomic operation (@sec-journaling-rollback-telemetry).
+
+## Composer Sigils, Inline Proposals, and Questions {#sec-term-sigils-and-gates}
+
+The multiline composer (`Enter` or `Ctrl+Enter` submits; `Shift+Enter` or `Ctrl+J` inserts a newline; `/import <path>` stages a local file; `/editor` opens `$VISUAL` or `$EDITOR`) recognizes a small set of leading sigils and inline tokens shared identically with `plurnk-web` (@tbl-composer-sigils).
+
+| Input Form | Behavior |
+| :--- | :--- |
+| `@<path>` | Attaches an existing workspace file to the loop's opening read list (with filesystem `Tab` completion) |
+| `$<skill>` | Binds an advertised workspace skill inline as an `ACPv2` skill block (leaving unmatched `$VARS` as text) |
+| `? <prompt>` | Forces manual proposal review (`review` mode) for this loop, even if session YOLO mode is on |
+| `... <text>` | Injects a follow-up message into an already-running loop without cancelling active work |
+| `! <command>` | Executes `<command>` directly in the workspace's host `sh` environment at zero tokens |
+| `<srv>.<tool>(…)` | Executes a direct VM or attached MCP call via `op.exec` at zero tokens (also via ```` ```mcp ```` fences) |
+| `: <message>` | Literal-prompt escape: sends `<message>` to the model verbatim without `/`, `!`, or `<srv>.` dispatch |
+| `/learn [focus]` | Expands a structured prompt that distills reusable session workflow into a verified `SKILL.md` |
+
+: Interactive composer tokens and leading sigils in Plurnk Term and Plurnk Web {#tbl-composer-sigils tbl-colwidths="[24,76]"}
+
+Whenever a session proposes a host-effecting operation under `review` policy—editing a file outside auto-accepted bounds, running a shell command, or mutating external state—the virtual machine parks the loop and queues an inline **Proposal** card directly in the composer slot, naming the asking session (if delegated by a child worker), any expiry deadline, and a colored unified diff or command preview:
+
+- Press `y` (or `a`) to **Accept**, `e` to **Edit** the proposed file patch or command body before execution proceeds, `n` (or `r`) to **Reject** with feedback to the model, or `c` to **Cancel**—confirming with `Enter` (or targeting specific queued gates by 8-character `@<id>` hash via `/approve`, `/edit`, `/reject`, `/cancel`).
+- Need to inspect a file or finish typing a thought before deciding? Press `Escape` to stash the review card without losing a character of your composer draft, run `/read` or `/find`, and type `/review` to bring the pending gate right back.
+- Want fast iteration on a trusted branch? Press `Shift+Tab` (or `/yolo`, or `/mode accept`) to toggle durable session `accept` mode—visibly flagged at the leading edge of the status line—while keeping `? <prompt>` ready whenever you want manual review on one sensitive prompt.
+- Because gates belong to the daemon rather than the terminal, settling a proposal in `plurnk-web` (or `plurnk-omarchy` on your desktop bar) immediately withdraws the card in Plurnk Term as `settled elsewhere` and resumes the waterfall.
+
+When a model or MCP server needs structured human input rather than permission (`question` or `elicitation/create`), Plurnk Term renders sequential single-select, multi-select (including **Free response**), scalar, or JSON editors directly in the same slot and validates your answer against the exact JSON Schema contract before returning it to the paused turn.
+
+## Driving Workspace Subsystems Without a Model {#sec-term-subsystems}
+
+A recurring trap in agentic tooling is building rich internal subsystems and then presenting them *only* as model tools—forcing a human operator to spend twenty seconds and five thousand tokens asking an LLM to toggle an MCP server or schedule a job.
+
+Plurnk exposes every workspace Functionality family, actor roster, and Stage 2 configuration tier directly to human clients over `/acp` (@tbl-term-subsystem-families), with context-aware `Tab` completion across scopes, subcommands, flags, model selectors, and configured aliases.
+Every slash family in @tbl-term-subsystem-families works identically from your shell as `plurnk <family> …` and maps directly onto its matching `/settings/<family>` panel in `plurnk-web`.
+
+| Command Family | Scope Tiers | What Operators Manage Directly (Zero Tokens) |
+| :--- | :--- | :--- |
+| `/config` | `session`, `workspace`, `service` | Stage 2 configuration overrides, model aliases, and `--secret` encrypted API keys over `/acp` |
+| `/mcp` | `workspace`, `service` | MCP Registry `discover`, `stdio` & authenticated HTTP `add`/`replace`, `secrets`, `skills`, and loopback `oauth` |
+| `/skills` | `workspace`, `service` | Portable `SKILL.md` playbooks (`discover`, `add --ref`, `enable`, `disable`, `remove`) |
+| `/personas` | `workspace`, `service` | `PERSONA.md` roles, default `model`/`effort`, `--scopes` capability ceilings, `--visibility`, and `--output-schema` |
+| `/actors` | `workspace` | SCIM 2.0 `User` participant roster (`list`, `set`, `remove`) and `policy` (`open` vs. `closed`) |
+| `/members` | `workspace` | Project file inclusion and `!` exclusion globs with live `discover` match counts |
+| `/env` | `session`, `workspace`, `service` | Subprocess environment variables (`set`, `unset`, `enable`, `disable`, `import <dotenv>`) |
+| `/schedule` | `workspace` | Timers, recurring rules (`discover` preview), `open` $\to$ `done` obligations, and `--step` deterministic macros |
+
+: Interactive configuration and subsystem command families {#tbl-term-subsystem-families tbl-colwidths="[18,24,58]"}
+
+Notice `/config`: unlike `plurnk daemon config` (@sec-two-stage-cascade), which inspects local host files alongside the local daemon binary, `/config` speaks pure `/acp`—meaning an operator attached to a remote server or container can still inspect provenance, rotate encrypted workspace provider keys (`/config --scope workspace set ANTHROPIC_API_KEY sk-... --secret`), and tune model aliases live.
+
+Even better, when you want to test a built-in `plurnk.*` primitive or poke an attached domain MCP server interactively, you don't need a wrapper command at all.
+Typing any `[await ]<server>.<tool>(...)` call—or pasting a multi-step ```` ```mcp ```` fenced block (leaving ordinary Markdown code fences untouched for normal prompts), or running `/script <file.plk>`—dispatches straight to the virtual machine's `op.exec` engine with live `Tab` completion across all twenty-four built-in `plurnk.*` tools and every enabled `<alias>.*` MCP server.
+
+Watch how cleanly slash families and direct MCP expressions compose when bootstrapping a **Funishments** workspace from an empty terminal—locking down **Scoutmaster Gookie**'s actor-isolated persona ceiling, attaching an authenticated domain MCP server, registering a household actor, and invoking a domain tool directly without waking a single language-model turn:
+
+```text
+/personas add gookie --source .agents/personas/gookie/PERSONA.md \
+  --model anthropic/claude-sonnet-5-5 --effort medium \
+  --visibility actor --scopes "files:read,mcp:funishments"
+
+/actors policy closed
+/actors set kid-sam --handle sam --name "Sam" --role scout --active
+
+/mcp add funishments https://127.0.0.1:4420/mcp \
+  --bearer "${FUNISHMENTS_MCP_TOKEN}" \
+  --secret FUNISHMENTS_MCP_TOKEN=fn_live_9c8a...
+
+funishments.list_badges({ "scout": "sam", "status": "in_progress" })
+```
+
+Every piece of state you just configured—the persona's capability ceiling, the closed actor roster, the encrypted MCP bearer secret, and the session binding—lives inside `plurnk-service`.
+Type `plurnk web --app` (or open your browser on another device), and the exact same workbench is already waiting for you in **Plurnk Web** (@sec-web-and-desktop-plurnk).

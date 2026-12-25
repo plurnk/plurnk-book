@@ -2,8 +2,8 @@
 
 - `@plurnk/plurnk-web` mounted at `/` on `plurnk-service` (`http://localhost:1066/`) as a pure `/acp` and `/notifications` client with zero private backend state
 - Installable PWA workflows across desktop and mobile, and hopping seamlessly between CLI, Plurnk Term, and browser tabs mid-turn
-- Managing parallel workspace sessions, watching live streaming turns and waterfalls, reviewing Proposals, and answering structured `question` prompts visually
-- Live workspace file browsing, previewing, and real-time collaborative `Y.Doc` editing rooms (`/acp/<workspace>/files/live`)—with automatic UI narrowing under capability-scoped tokens (`acp`, `files:write`, `files:read`, `actor`)
-- Scoped visual administration across `service`, `workspace`, and `session` tiers (models, MCP servers, skills, personas, environment knobs, schedules, spend/usage charts, and storage reclamation)
+- Managing parallel workspace sessions, 1:1 composer parity with Plurnk Term (slash commands, sigils, direct `<server>.<tool>(...)` and ```` ```mcp ```` execution), watching live streaming waterfalls, reviewing Proposals, and answering structured `question` prompts visually
+- Orthogonal `[Chat]`, `[Files]` (`/files/<workspace>`), and `[Settings]` surfaces: live workspace file browsing, previewing, real-time collaborative `Y.Doc` editing rooms (`/acp/<workspace>/files/live`), automatic UI narrowing under capability-scoped tokens (`acp`, `session`, `actor`, `files:write`, `files:read`), and operator `View as…` role preview
+- Scoped visual administration across `service`, `workspace`, and `session` tiers (models, MCP servers, skills, personas with capability ceilings & actor visibility, SCIM 2.0 workspace `actors`, `members` file rules, environment knobs, schedules, spend/usage charts, and storage reclamation)
 - Native Linux desktop and shell integration (`plurnk-omarchy`): Quickshell top-bar widget and Proposal panel, IPC commands, live desktop theme and local/tailnet model sync, and socket-activated `.desktop` workflows
 - Remote browser authentication and white-label hosting: OAuth 2.1 PKCE sign-in, cross-tab single-flight token rotation, reverse-proxy cookie login, split-origin hosting (`PLURNK_ACP_URL`), declarative app branding/theming (`PLURNK_WEB_APP_NAME`, `PLURNK_WEB_THEME_CSS_FILE`), and custom host Settings extension tabs (`PLURNK_WEB_SETTINGS_TABS`)

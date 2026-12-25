@@ -176,8 +176,10 @@ plurnk script scripts/extract-callers.plk
 # Run one host shell command inside the workspace's environment plane:
 plurnk "! npm test"
 
-# Inspect workspaces, logs, storage, and spend (--json works on all):
+# Inspect workspaces, URIs, logs, and spend (--json works on all):
 plurnk workspace list
+plurnk read ops://storage-watch/4/1
+plurnk find "file:///etc/**" "/PermitRootLogin/"
 plurnk log read --session storage-watch --limit 20
 plurnk usage --days 7 --json | jq '.window.costUsd'
 

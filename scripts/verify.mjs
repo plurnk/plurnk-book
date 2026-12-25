@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -178,16 +178,22 @@ for (const file of tracked) {
 
 // 5. Full multi-format Quarto render (HTML + Typst PDF + EPUB3)
 console.log("Rendering HTML, Typst PDF, and EPUB3 via Quarto...");
-const renderOut = execFileSync("quarto", ["render"], {
+const renderRes = spawnSync("quarto", ["render"], {
   cwd: ROOT,
   encoding: "utf8",
   stdio: ["ignore", "pipe", "pipe"],
 });
+assert.equal(
+  renderRes.status,
+  0,
+  `Quarto render failed with status ${renderRes.status}:\n${renderRes.stderr ?? ""}`,
+);
+const renderCombined = `${renderRes.stdout ?? ""}\n${renderRes.stderr ?? ""}`;
 
 assert.doesNotMatch(
-  renderOut,
+  renderCombined,
   /Unable to resolve crossref|\?@(?:sec|fig|tbl|lst)-/i,
-  "Quarto reported unresolved cross-references",
+  `Quarto reported unresolved cross-references:\n${renderRes.stderr ?? ""}`,
 );
 
 const htmlIndex = path.join(ROOT, "_book", "index.html");
