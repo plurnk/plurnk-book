@@ -145,6 +145,14 @@ for (const rel of declaredQmds) {
     /\p{Extended_Pictographic}/u,
     `${rel}: contains bitmap emoji incompatible with vector print PDF output`,
   );
+  for (const match of content.matchAll(/```\{mermaid\}([\s\S]*?)```/g)) {
+    const body = match[1] ?? "";
+    const widthMatch = /^\s*%%\|\s*fig-width:\s*([0-9.]+)\s*$/m.exec(body);
+    assert.ok(
+      widthMatch && Number(widthMatch[1]) <= 5.4,
+      `${rel}: every {mermaid} block must declare '%%| fig-width: <= 5.4' to fit 7in trade print margins`,
+    );
+  }
   checkFenceBalance(rel, content);
 }
 

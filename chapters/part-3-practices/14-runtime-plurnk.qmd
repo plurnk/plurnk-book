@@ -1,12 +1,150 @@
 # Application Runtime Plurnk {#sec-runtime-plurnk}
 
-- Treating `plurnk-service` as the programmable agentic runtime beneath an external Node.js or TypeScript application—covering the SDK and wire seams here while saving the end-to-end custom web-app tutorial (**Funishments**) for Part IV (@sec-embedding-plurnk)
-- Connecting a Node.js backend to `/acp` over WebSocket, Streamable HTTP, or `AF_UNIX` domain sockets with `@agentclientprotocol/sdk`, `@plurnk/plurnk-acp`, and `@plurnk/plurnk-client-kit`
-- Programmatic workspace and session lifecycle: creating or resuming named workspaces, submitting loops with verified causal `actor` profiles (`acp://<id>`), `openPaths`, and per-loop proposal policy overrides, streaming turn updates, and handling Proposal and elicitation callbacks
-- Issuing and enforcing tenancy- and capability-scoped bearer tokens (`acp`, `session`, `actor`, `files:read`, `files:write`, qualified by symbolic workspace name) and serving workspace files or Extended Storage entries directly over `/acp/<workspace>/entries`
-- Real-world open-source runtime architecture with **`@plurnk/plurnkbot`**:
-  - Separating transport adapters (`ChatAdapter`, shipping with Telegram long-polling and webhooks) from `plurnk-service` coordination (`PlurnkBackend` and `ChatBridge`)
-  - Mapping DMs, private rooms, and Forum Topics 1:1 onto durable workspaces and sessions
-  - Micro-batching ambient room chatter and multimodal media into Passive Streams (`stream.append`) without waking inference until `@mentioned` or replied to, and debouncing bursts into clean `session/prompt` wakes
-  - Enforcing per-loop room Proposal policies and routing interactive approval cards strictly to the workspace owner's private DM (with optional `plurnk-web` deep-link / Mini App handoff)
-- Choosing between sidecar / socket-activated `plurnk-service` deployment and in-process Node composition (`new Daemon(...)` from `@plurnk/plurnk-service`)
+## Plurnk Beneath Your Application {#sec-plurnk-beneath-your-app}
+
+Watch how most teams build an "agentic application" today and you will recognize an exhausting pattern.
+What begins as one innocent model SDK call inside an Express or Next.js route handler quickly mutates into a fragile homemade runtime: a custom tool-dispatch loop, ad-hoc Markdown transcript tables, brittle context-compaction cron jobs, orphaned child processes when an HTTP request times out, and zero visibility into why a user's turn burned forty thousand tokens at two in the morning.
+
+Plurnk was built so your application never has to reinvent any of that plumbing.
+Instead of embedding raw provider SDKs and bespoke harness loops inside your web tier, you run `plurnk-service` as the **agentic runtime** beneath your Node.js or TypeScript application—keeping full ownership of your product's UI, relational domain tables, and login flow while delegating durable workspaces, Perpetual Context curation, scheduled obligations, MCP tool execution, and human-in-the-loop gates to `/acp` and `/notifications`.
+(In this chapter we tour the runtime SDK and wire seams—and examine our open-source **`@plurnk/plurnkbot`** bridge in action—saving the end-to-end multi-actor web-application blueprint around **Funishments** for @sec-embedding-plurnk.)
+
+Even when your application is written in Node.js, Plurnk deliberately keeps `plurnk-service` in its own process boundary rather than running SQLite WAL writers and child executors inside your HTTP server's event loop (@tbl-runtime-topologies).
+
+| Topology | How Your App Connects | Best Fit |
+| :--- | :--- | :--- |
+| **Socket or loopback sidecar** | `http://127.0.0.1:1066/acp` or `PLURNK_SOCKET` Unix domain socket | Production web apps and bots on a single host (pairs with `plurnk.socket` scale-to-zero) |
+| **Programmatic child launch** | `Launch.start(...)` from `@plurnk/plurnk-service/launch` | Self-contained desktop appliances, CLI wrappers, and hermetic integration tests |
+| **Authenticated remote service** | `https://` / `wss://` with OIDC or Workload Authorization Grants | Containerized microservices and multi-node deployments |
+
+: Deployment topologies for applications built on `plurnk-service` {#tbl-runtime-topologies tbl-colwidths="[26,34,40]"}
+
+When an application or test harness wants to supervise a private daemon process directly—waiting deterministically for database migrations and listener readiness, and draining cleanly on shutdown—`@plurnk/plurnk-service/launch` handles the entire lifecycle in a few lines:
+
+```ts
+import Launch from "@plurnk/plurnk-service/launch";
+
+const daemon = await Launch.start({
+  command: ["plurnk-service", "start"],
+  env: process.env,
+  stateRoot: "/var/lib/my-app/plurnk",
+  lifetime: "private",
+  readyTimeoutMs: 15_000,
+  stopGraceMs: 10_000,
+});
+
+// daemon.url -> "http://127.0.0.1:1066/acp"
+// Later, on SIGTERM:
+await daemon.stop();
+```
+
+## Driving Workspaces and Actor Sessions from Node.js {#sec-acp-client-sdk}
+
+For day-to-day application code, `@plurnk/plurnk-acp/client` provides two main building blocks:
+
+- **`PlurnkAcpClient`** manages a resilient WebSocket, Streamable HTTP, or Unix-socket `ACPv2` connection to `/acp`—automatically resuming from the last observed cursor across transient disconnects (`replayOnReconnect: "cursor"`), yielding cleanly when a socket-activated daemon hibernates (`passive: true`), routing Proposal and structured-question gates to typed callbacks, and exposing first-class helpers for workspaces, actors, schedules, files, and URI entries.
+- **`createActorSession`** layers a high-level **multi-user thread multiplexer** on top of a single session (`<workspace>#<session>`), stamping verified causal participant profiles (`{ id, handle, name }`) onto outbound prompts, paginating per-user message history, and streaming live deltas back to each human user's thread.
+
+Here is how a Node.js backend wires up both—synchronizing an application user into the workspace's actor roster, sending a turn on their behalf to **Scoutmaster Gookie**, and streaming a workspace or skill asset directly to an authenticated HTTP route with ETag support:
+
+```ts
+import {
+  PlurnkAcpClient,
+  createActorSession,
+} from "@plurnk/plurnk-acp/client";
+
+const client = new PlurnkAcpClient({
+  url: "http://127.0.0.1:1066/acp",
+  transport: "websocket",
+  passive: true,
+  replayOnReconnect: "cursor",
+  getToken: () => mintBackendToken(),
+  clientInfo: { name: "funishments-web", version: "1.0.0" },
+});
+
+// 1. Sync a logged-in human user into the workspace actor directory:
+await client.actors.patch({
+  workspace: "funishments",
+  actor: {
+    id: "2849103",
+    userName: "sam",
+    displayName: "Sam",
+    active: true,
+  },
+});
+
+// 2. Multiplex per-user threads onto one actor-isolated session:
+const coach = createActorSession(client, {
+  cwd: "/srv/funishments",
+  workspaceName: "funishments",
+  sessionId: "gookie",
+  create: true,
+  delegateActor: true,
+});
+
+const turn = await coach.send(
+  { id: "2849103", handle: "sam", name: "Sam" },
+  "Can we review my First Aid merit badge notes?",
+);
+
+// 3. Read a skill diagram or workspace entry with ETag caching:
+const asset = await client.readEntry({
+  workspace: "funishments",
+  target: "skill://play/diagrams/tourniquet.svg",
+  ifNoneMatch: requestEtag,
+});
+```
+
+Notice what your application *didn't* have to build:
+
+- **Zero shadow transcript database:** `coach.history(actor, { before, limit })` pages per-actor conversation history straight from `plurnk-service`, while `visibility: actor` on `gookie`'s persona (@sec-personas) guarantees inside the virtual machine that Sam's turns and replies stay isolated from every other user sharing that session.
+- **Zero bespoke media duplication:** `client.readEntry` (backed by `/acp/<workspace>/entries`) streams files, `skill://` media, and `workspace:///` Extended Storage blobs with standard HTTP `ETag` / `304 Not Modified` semantics, while `client.writeEntry` writes binary or text artifacts with optimistic `ifMatch` concurrency control.
+- **First-class gate control:** Whenever your application wants to surface stopped-world Proposals or structured `question` prompts inside its own UI rather than auto-settling them, `onPermissionGate` and `onElicitationGate` hand your backend live gate controllers that resolve—or withdraw cleanly if settled simultaneously in Plurnk Web or Plurnk Term.
+
+## Scoped Tokens, Workload Grants, and Delegation {#sec-runtime-tokens-and-delegation}
+
+As soon as an application sits between end users and `plurnk-service`, trust comes down to two questions: how does your backend authenticate itself to the daemon, and how does it ensure each user or microservice holds only the authority it deserves?
+
+Plurnk supports two complementary bearer-token paths:
+
+1. **External OIDC / OAuth 2.1 tokens** when your organization already runs an identity provider (@sec-auth-proposals-quotas).
+2. **Zero-IdP Workload Authorization Grants (`PLURNK_AUTH_WORKLOADS`)** when your application and `plurnk-service` run together on a server, container network, or homelab without an external auth server. Using the daemon's auto-managed `0600` `ES256` workload signing key, your backend signs a short-lived workload assertion and exchanges it at `POST /auth/token` for a scoped `at+jwt` access token (@sec-securing-and-hardening).
+
+Either way, capability scopes can be narrowed down to a specific role and symbolic workspace name (@tbl-tenancy-and-scopes):
+
+- `acp:funishments` — Full workspace steward administration (models, MCP servers, personas, schedules, and actor policy) confined strictly to the `funishments` workspace.
+- `session:funishments` — Drive sessions and submit prompts in `funishments` without altering daemon or workspace configuration.
+- `actor:funishments` — Participate strictly as the token's own `sub` actor identity (`acp://<sub>`), unable to read other actors' threads or administer workspace settings.
+- `files:write:funishments` and `files:read:funishments` — Direct collaborative file editing or read-only asset access with zero prompt or session authority.
+
+When a backend service authenticates human users on its own (for example, via Roblox OIDC or Telegram user IDs) and forwards schedule mutations or chat prompts on their behalf (`{ actor: "2849103" }`), listing that backend's workload subject in `PLURNK_AUTH_DELEGATES` authorizes **verified actor delegation**—letting the daemon enforce bilateral `(owner, assignee)` schedule permissions and per-actor visibility natively while refusing any attempt to impersonate the local operator.
+
+## Case Study: `@plurnk/plurnkbot` in Production {#sec-plurnkbot-case-study}
+
+To see how these runtime primitives compose in a real open-source codebase, look at **`@plurnk/plurnkbot`**—Plurnk's self-hosted chat bridge, which ships with a full Telegram adapter (supporting zero-port NAT long-polling as well as secret-verified webhooks) behind an engine-neutral `ChatAdapter` interface.
+
+Bridging group chat rooms to an agent runtime usually fails in three predictable ways: every casual `"lol"` in a group chat wakes an expensive LLM turn, untrusted room members trick the bot into running shell commands, and approval prompts spam the public channel.
+`plurnkbot` solves all three by leaning directly on `plurnk-service`'s runtime seams rather than fighting them:
+
+```{mermaid}
+%%| label: fig-plurnkbot-architecture
+%%| fig-cap: "How plurnkbot separates ambient room streaming from explicit prompt wakes and private owner-DM Proposal review."
+%%| fig-width: 5.2
+flowchart LR
+  Room["Group Room / Topic"] -->|"ambient chatter"| Stream["Passive Stream"]
+  Room -->|"@mention / reply"| Wake["Debounced Prompt"]
+  Stream --> Daemon["plurnk-service"]
+  Wake --> Daemon
+  Daemon -->|"Proposal gate"| DM["Owner Private DM"]
+  Daemon -->|"settled reply"| Room
+```
+
+Walk through the four architectural choices in @fig-plurnkbot-architecture:
+
+1. **Clean three-seam separation (`ChatAdapter`, `PlurnkBackend`, `ChatBridge`):** Platform wire details—long-polling vs. webhooks, HTTP/2 connection pooling, Markdown-to-HTML escaping, 4,096-character fence-balanced chunking, and three-tier rate-limit shedding that drops cosmetic `typing` indicators first under load—live entirely inside `ChatAdapter`. `ChatBridge` speaks pure `/acp` and `/notifications?passive=1`, so adding another chat platform never touches workspace or session logic.
+2. **1:1 mapping from rooms and threads to workspaces and sessions:** Personal DMs bind to the owner's personal workspace (`#dm`), linked private rooms bind 1:1 to dedicated room workspaces (`<bot>_<room>`), and Forum Topics map losslessly onto `#topic-<id>` sessions—syncing topic renames to session titles and closing the thread's stream automatically when a forum topic closes.
+3. **Ambient room context via quiescent Passive Streams:** Non-wake messages, edits, channel posts, and lazy media references in a room never trigger model turns or local SQLite transcript bloat. Instead, `plurnkbot` micro-batches them every `500 ms` into a quiescent Passive Stream (`telegram:///<session>.jsonl`, @sec-plurnk-notifications) without resetting `plurnk-service`'s idle-hibernation clock. Only when someone `@mentions` or replies to the bot does `plurnkbot` flush buffered stream lines synchronously, coalesce rapid double-texts across an `800 ms` debounce window, attach any direct images or voice clips natively, and fire a single clean prompt wake.
+4. **Hardened group defaults and private owner-DM approvals:** By default, `plurnkbot` refuses public rooms with `@handles` (`PLURNKBOT_ALLOW_PUBLIC_ROOMS=0`), pauses a room automatically if its authorized owner loses admin status, and stamps `PLURNKBOT_GROUP_PROPOSALS=review` onto every loop targeting a room workspace—overriding permissive global settings so group chatter can never auto-execute gated host effects. Better yet, when a group turn hits a Proposal or `question` gate, `plurnkbot` routes the interactive **Approve / Reject** card (plus an optional **Review in Web** button or Telegram Mini App launcher when `PLURNK_PUBLIC_URL` is configured) strictly to the workspace owner's *private 1:1 DM*, keeping group channels calm and keeping approval authority strictly in the owner's hands.
+
+Notice how repeatedly `plurnkbot` relied on two reactive daemon primitives—`/notifications?passive=1` and quiescent `stream.append` Passive Streams—to stay real-time without polling or blocking scale-to-zero hibernation.
+In @sec-plurnk-notifications, we open up Plurnk's reactive event plane directly: SSE Watch feeds, Passive Streams, and `schedule:///` obligations and event triggers.
