@@ -41,7 +41,7 @@ book:
         - chapters/part-3-practices/14-runtime-plurnk.qmd
         - chapters/part-3-practices/15-plurnk-notifications.qmd
         - chapters/part-3-practices/16-journaling-rollback-and-telemetry.qmd
-        - chapters/part-3-practices/17-securing-and-hardening-plurnk.qmd
+        - chapters/part-3-practices/17-auth-security-and-hardening.qmd
         - chapters/part-3-practices/18-plurnk-integrations.qmd
         - chapters/part-3-practices/19-plurnk-plugins.qmd
     - part: "Plurnky Patterns"
