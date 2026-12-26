@@ -2,11 +2,10 @@
 
 ## Three Orthogonal Trust Planes {#sec-three-trust-planes}
 
-Most agent tooling fails the security conversation in one of two opposite ways.
-Local developer harnesses pretend security stops at a terminal `y/N` prompt—offering zero cryptographic identity, zero multi-user tenant isolation, and one shared `.env` full of root API tokens that every background task inherits indiscriminately.
-Enterprise wrappers swing to the opposite extreme, demanding an OAuth authorization server, a Kubernetes cluster, and three YAML sidecars before you can run a single prompt on your own laptop.
+Securing an agentic daemon pulls operators between two opposite failure modes.
+Stop at a terminal `y/N` prompt with one shared `.env` full of root API tokens, and you have zero cryptographic identity, zero multi-user isolation, and background tasks inheriting ambient authority indiscriminately; demand an OAuth authorization server, a cluster, and three YAML sidecars up front, and solo workstation workflows grind to a halt before running a single prompt.
 
-Plurnk avoids both traps by separating host compute isolation, virtual-machine capability authorization, and verified principal identity across **three orthogonal trust planes**—keeping a solo developer's loopback install completely ceremony-free while scaling cleanly into OIDC, workload-identity federation, and multi-actor SaaS (@tbl-trust-planes).
+Plurnk avoids both failure modes by separating host compute isolation, virtual-machine capability authorization, and verified principal identity across **three orthogonal trust planes**—keeping a solo developer's loopback install completely ceremony-free while scaling cleanly into OIDC, workload-identity federation, and multi-actor SaaS (@tbl-trust-planes).
 
 | Trust Plane | Unit of Enforcement | What It Governs and Where Its Boundary Sits |
 | :--- | :--- | :--- |
@@ -90,7 +89,7 @@ Notice two subtle privilege-escalation doors that this lattice slams shut automa
 ### Per-Subject MCP OAuth and Enterprise-Managed Authorization (ID-JAG)
 
 Now consider what happens downstream when five engineers—or fifty enterprise tenants—share a workspace wired to remote MCP servers for GitHub, Jira, Google Workspace, or an internal ERP.
-In first-generation agent servers, outbound MCP credentials live in a single daemon-wide token, creating an immediate confused-deputy disaster: Bob's prompt silently queries Jira with Alice's admin permissions, and a midnight cron job inherits active human tokens.
+Storing outbound MCP credentials in a single daemon-wide token creates an immediate confused-deputy failure mode: Bob's prompt silently queries Jira with Alice's admin permissions, and a midnight cron job inherits active human tokens.
 
 Plurnk closes that confused-deputy gap end to end (@fig-auth-and-ema-flow):
 

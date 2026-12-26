@@ -62,7 +62,7 @@ Plurnk pairs those composition subsystems with first-class authentication, permi
 
 In fact, sophisticated workflows and topologies inside Plurnk's operating environment need not interface with a language model at all.
 Through a client endpoint, an application can register a schedule that triggers a script whose output lands in a durable stream that a model may—or may never—be bothered to read.
-That separation is philosophically load-bearing: most agentic environments force the model into the middle of every workflow in an expensive, high-latency loop, burning stochastic intelligence on deterministic problems.
+That separation is philosophically load-bearing: routing every background event through a model turn introduces latency, token cost, and stochastic failure modes into purely deterministic work.
 
 ## Proposals and Capability Scopes {#sec-proposals-and-scopes}
 

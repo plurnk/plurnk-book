@@ -2,9 +2,9 @@
 
 ## Open Messages and Turn Settlement {#sec-open-messages}
 
-Most chat harnesses have a remarkably casual relationship with whether a job is actually finished.
-When the model stops calling tools and emits a paragraph of prose, the harness assumes the turn is over—whether that prose was the final deliverable, a mid-flight status musing, a clarifying question, or a polite excuse after dropping half the prompt on the floor.
-Throw a second message into the middle of an active run—from an impatient human, a fired timer, or a peer agent—and an implicit transcript loop quickly loses track of who is still owed an answer.
+Treating the end of a model's response as proof that a job is finished breaks down as soon as work spans multiple turns or actors.
+When a model stops calling tools and emits a paragraph of prose, text alone cannot tell you whether that prose is the final deliverable, a mid-flight status update, a clarifying question, or an early surrender after dropping half the prompt on the floor.
+Throw a second message into the middle of an active run—from an impatient human, a fired timer, or a peer session—and an implicit turn loop quickly loses track of who is still owed an answer.
 
 Plurnk refuses to guess whether the model is thinking out loud or signing off on a deliverable.
 Every unit of demanded work—whether it arrives from a human client, a sibling session, or Plurnk's own scheduler—lands on the loop as an explicit, addressable **Open Message**.
@@ -19,7 +19,7 @@ Speaking back to the caller and settling that obligation are distinct operations
 
 : Messaging and obligation-settlement verbs on the `plurnk` server {#tbl-messaging-verbs tbl-colwidths="[14,26,60]"}
 
-Making completion an explicit verb unlocks something first-generation chat wrappers spend mountains of brittle retry glue trying to fake: machine-checked deliverables.
+Making completion an explicit verb also unlocks machine-checked deliverables without brittle external retry loops.
 Any caller—or any workspace persona—can bind a JSON Schema contract directly to an Open Message.
 When **Scoutmaster Gookie** grades a submitted Camping requirement in **Funishments**, she can stream friendly encouragement mid-loop with `send`, curate her working notes, and settle the obligation with `done` carrying structured rubric data:
 

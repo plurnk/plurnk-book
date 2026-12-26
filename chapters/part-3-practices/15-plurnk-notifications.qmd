@@ -2,10 +2,9 @@
 
 ## Watching Without Polling {#sec-watching-without-polling}
 
-Most agentic integrations drown in avoidable polling.
-Dashboards hammer status endpoints every two seconds to check whether a turn finished; webhook bridges wake an expensive language model on every noisy room message or CI heartbeat; and cron scripts glue together fragile shell wrappers with zero memory of whether yesterday's job succeeded or is still waiting on human review.
+Connecting live UIs, webhook pipelines, and recurring jobs to a stateful agent daemon exposes three common failure modes: dashboards polling status endpoints every two seconds to check whether a turn finished, webhook bridges waking an expensive model on routine chatter or CI heartbeats, and external `cron` wrappers losing track of whether yesterday's task succeeded or is still waiting on human review.
 
-`plurnk-service` eliminates all three anti-patterns by separating interactive session control (`/acp`, @sec-runtime-plurnk) from three purpose-built reactive surfaces (@tbl-reactive-channels).
+`plurnk-service` addresses all three by separating interactive session control (`/acp`, @sec-runtime-plurnk) from three purpose-built reactive surfaces (@tbl-reactive-channels).
 
 | Surface | Direction | Idle Token Cost | Hibernation Posture | Primary Job |
 | :--- | :--- | :--- | :--- | :--- |

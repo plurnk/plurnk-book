@@ -2,7 +2,7 @@
 
 ## Plain-Text Workspace Policy: SPEC.md and AGENTS.md {#sec-workspace-policy-files}
 
-Walk into most developer teams using coding agents today and you will find one monstrous prompt file at the root of the repository—five hundred lines of architecture lore, database quirks, deployment runbooks, style nitpicks, and personal editor habits—paid for in input tokens and diluted model attention on *every single turn*.
+Stuffing every piece of project guidance into a single root prompt file—five hundred lines of architecture lore, database quirks, deployment runbooks, style nitpicks, and personal editor habits—creates an expensive failure mode: you pay for all of it in input tokens and diluted model attention on *every single turn*.
 
 Plurnk avoids that context tax—and avoids vendor-specific dotfile lock-in—by splitting workspace knowledge across four standard Markdown layers, each with a distinct job and lifetime (@tbl-policy-files).
 
@@ -80,7 +80,7 @@ If an upstream repository moves a tag or a remote server quietly mutates a skill
 
 ## Personas: Identity, Ceilings, and Actor Isolation {#sec-personas}
 
-In most agent frameworks, a "persona" is nothing more than a system prompt wearing a funny hat: tell the model *"You are a friendly scoutmaster who only helps with merit badges,"* cross your fingers, and hope nobody talks it into running shell commands.
+Relying on prompt prose alone to confine an agent's role—telling a model *"You are a friendly scoutmaster who only helps with merit badges"* and hoping nobody talks it into running shell commands—fails the moment untrusted input pushes back.
 
 In Plurnk, a **Persona** (`PERSONA.md`, exposed at `persona://<name>/PERSONA.md`) unites **character and instructions** with **model routing, structured output contracts, capability ceilings, and multi-user visibility rules** in one portable definition.
 You can store a persona either as a single `.agents/personas/<name>.md` file or as a `.agents/personas/<name>/PERSONA.md` directory alongside supporting reference files and an optional `output.schema.json` contract.

@@ -2,14 +2,14 @@
 
 ## A Stateless Filter Backed by a Stateful Daemon {#sec-stateless-filter-stateful-daemon}
 
-Ask a veteran Unix systems administrator why they refuse to put most AI command-line tools inside a shell script or a `cron` job, and you will hear four well-earned complaints:
+Dropping stochastic inference into an unattended shell pipeline or `cron` job exposes four classic failure modes:
 
-1. They pollute `stdout` with spinners, Markdown greetings, and `"Thinking..."` banners that corrupt downstream pipes.
-2. They hang indefinitely at three in the morning waiting for someone to type `y` on a closed terminal, loop fifty times burning twenty dollars of API credit, or `exit 0` after printing an apology.
-3. Every invocation wakes up with total amnesia unless you juggle brittle transcript JSON files by hand.
-4. They demand raw provider API keys exported straight into the script's environment, where every child subprocess can read them.
+1. Progress spinners, banners, or conversational preambles on `stdout` corrupting downstream pipes.
+2. Interactive confirmation prompts hanging indefinitely at three in the morning on a closed terminal, runaway loops burning API budget, or polite apologies exiting `0`.
+3. Cold-start amnesia forcing scripts to juggle ad-hoc transcript JSON files between runs.
+4. Raw provider API keys exported straight into the script's environment, where every child subprocess can read them.
 
-The `plurnk` CLI was engineered from day one to behave like a real POSIX citizen rather than a chatbot with `stdin` taped onto the side.
+The `plurnk` CLI is built to avoid all four by behaving as a strict POSIX filter backed by a stateful daemon.
 Because `plurnk` is a thin, stateless `ACPv2` client talking to `plurnk-service` (over `127.0.0.1:1066` or a local `PLURNK_SOCKET` Unix domain socket), your shell scripts hold zero API keys, spawn zero duplicate MCP servers, and pay zero cold-index startup penalty against an active workspace.
 
 Invoke `plurnk` with a prompt argument, piped `stdin`, or both—positional text leads, followed by piped input—and it runs one loop to completion, writes strictly the settled deliverable to `stdout`, and exits:
@@ -49,7 +49,7 @@ On the hour, the kernel wakes the daemon, resumes the durable `storage-watch` se
 
 ## Five-Descriptor Pipelines and Schema-Checked Output {#sec-five-descriptor-pipelines}
 
-Standard Unix filters get three file descriptors (`stdin`, `stdout`, `stderr`), which forces most agent tools into an ugly compromise: either hide everything the model is doing behind silence, or dump tool traces and chain-of-thought onto `stderr` where they drown out real errors.
+Standard Unix filters get three file descriptors (`stdin`, `stdout`, `stderr`), which creates a familiar observability dilemma for multi-turn runs: either hide intermediate activity behind silence, or mix tool traces and chain-of-thought onto `stderr` where they drown out real errors.
 `plurnk` solves this by extending the classic triad to a **five-descriptor POSIX contract** (@tbl-cli-descriptors).
 
 | FD | Stream | What Travels Over It |

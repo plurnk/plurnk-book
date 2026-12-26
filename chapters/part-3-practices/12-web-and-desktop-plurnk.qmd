@@ -42,7 +42,7 @@ Inside **Chat** (`/~/<workspace>#<session>`), Plurnk Web strikes a careful balan
 
 ## Live Collaborative Files and Role-Scoped Views {#sec-collaborative-files-and-roles}
 
-Most agent web interfaces treat workspace files as an afterthought—at best showing read-only code snippets pasted into chat bubbles.
+Shuttling read-only code snippets back and forth inside chat bubbles breaks down quickly once real documents or multi-file edits enter the picture.
 Plurnk Web gives every project-backed workspace a dedicated **`Files`** workbench at `/files/<workspace>` where humans and sessions work on the exact same files on disk without stepping on one another.
 
 Opening any file in `Files` starts in a lightweight **Read** view—rendering Markdown documents (with formatted math, tables, and diagrams), syntax-highlighted source code, and images immediately without popping up mobile keyboards or loading heavy editor machinery until you ask for it.

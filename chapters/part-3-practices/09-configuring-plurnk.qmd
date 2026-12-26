@@ -3,10 +3,9 @@
 ## Why Everything Is an Environment Variable {#sec-why-env-cascade}
 
 If there is one corner of Plurnk guaranteed to make a newcomer squint on first contact, it is configuration.
-Most modern developer tools invent a nested TOML, YAML, or TypeScript configuration file, drop a hidden settings folder straight into your Git repository, and call it a day.
-Plurnk refuses all of that: every tunable choice across the entire operating environment—from TCP ports and SQLite durability down to model failover chains, proposal gates, and token quotas—is a flat `SCREAMING_SNAKE` environment key.
+Where you might expect a nested TOML, YAML, or JSON settings file inside a hidden project folder, every tunable choice across Plurnk—from TCP ports and SQLite durability down to model failover chains, proposal gates, and token quotas—is a flat `SCREAMING_SNAKE` environment key.
 
-That contrarian bet is not nostalgia for 1970s shell scripts; it is defense against two chronic diseases of modern tooling.
+That flat surface buys three practical safeguards against configuration drift.
 First, every `@plurnk/*` package declares its complete knob inventory and default values in a shipped `.env.defaults` file, enforced mechanically at build time so no undocumented fallback constant can hide inside application code.
 Second, flat environment keys travel effortlessly across every boundary we covered in @sec-installing-plurnk—XDG drop-ins, `systemd` units, Docker secrets, CI runners, command-line flags, and live database overrides—without forcing humans or automation to merge nested JSON trees.
 Just as important, a flat key-value surface is far more legible to models themselves when inspecting or repairing configuration through Plurnk's search and `env` tools, where every setting is one self-contained line rather than a fragile nested tree.
