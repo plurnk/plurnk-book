@@ -132,7 +132,7 @@ When a backend service authenticates human users on its own (for example, via Ro
 
 ## Case Study: `@plurnk/plurnkbot` in Production {#sec-plurnkbot-case-study}
 
-To see how these runtime primitives compose in a real open-source codebase, look at **`@plurnk/plurnkbot`**—Plurnk's self-hosted chat bridge, which ships with a full Telegram adapter (supporting zero-port NAT long-polling as well as secret-verified webhooks) behind an engine-neutral `ChatAdapter` interface.
+To see how these runtime primitives compose in a real open-source codebase, look at **`@plurnk/plurnkbot`** ([github.com/plurnk/plurnkbot](https://github.com/plurnk/plurnkbot))—Plurnk's self-hosted chat bridge, which ships with a full Telegram adapter (supporting zero-port NAT long-polling as well as secret-verified webhooks) behind an engine-neutral `ChatAdapter` interface.
 
 Bridging group chat rooms to an agent runtime usually fails in three predictable ways: every casual `"lol"` in a group chat wakes an expensive LLM turn, untrusted room members trick the bot into running shell commands, and approval prompts spam the public channel.
 `plurnkbot` solves all three by leaning directly on `plurnk-service`'s runtime seams rather than fighting them:

@@ -88,13 +88,18 @@ In a family or classroom product, that persona must feel warm, personal, and con
 - **Cross-member privacy:** Sam's frustrations with First Aid requirement 5—and a parent's private coaching check-in asking how both children are progressing this week—must never leak into another family member's chat transcript.
 - **Hard capability confinement:** No matter how creatively a bored teenager prompts **Scoutmaster Gookie**, she must be structurally incapable of running shell commands, overwriting application source files, or escalating her own workspace permissions.
 
-**Funishments** keeps all model routing, character, and fine-grained tool permissions out of its TypeScript codebase by declaring them once in `.agents/personas/gookie.md`:
+**Funishments** keeps all model routing, character, UI presentation hints, and fine-grained tool permissions out of its TypeScript codebase by declaring them once in `.agents/personas/gookie/PERSONA.md`:
 
 ```markdown
 ---
 name: gookie
+title: Scoutmaster Gookie
 description: Household accountability, Scouting, and study coach.
 visibility: actor
+metadata:
+  funishments:
+    avatarUrl: /agent.svg
+    sendIcon: "->"
 scopes:
   - entries:write
   - files:read
@@ -109,8 +114,9 @@ Follow `AGENTS.md` and the living reward framework in
 `acp://<id>` speaker while keeping per-member threads isolated.
 ```
 
-Notice two Plurnky details working together in that sixteen-line definition:
+Notice three Plurnky details working together in that definition:
 
+- **Cold-boot presentation hydration (`client.personas.profiles`):** At startup, **Funishments** calls `client.personas.profiles({ cwd })` to validate `FUNISHMENTS_PLURNK_PERSONA` and read `{ name, title, description, metadata }` without waking a cold workspace—and because `personas.profiles` strips prompt `body`, filesystem paths, and capability ceilings at the daemon boundary, even an attenuated `session:funishments` driver can hydrate navbar chrome safely.
 - **Surgical capability scoping (`mcp:brave:brave_web_search` vs. `mcp:funishments`):** Capability tokens narrow authority right down to an individual tool on an external MCP server while omitting host `exec` (`sh`, `js`) and host-disk `files:write` altogether.
 - **Verified `acp://<id>` actors driving living policy (`workspace:///rewards.md`):** Because actor attribution is enforced structurally on the wire rather than self-reported in chat prose, Gookie knows whether a parent (`acp://10042`) or a Scout (`acp://2849103`) is speaking—allowing parents to amend standing household reward rules in `workspace:///rewards.md` (`entries:write`) in conversation while keeping Scouts confined to earning and haggling strictly *within* those rules.
 

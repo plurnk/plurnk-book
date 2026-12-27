@@ -8,7 +8,7 @@ Now, as we step into **Part IV (*Plurnky Patterns*)** to build real software on 
 When an application embeds `plurnk-service` (@sec-runtime-plurnk), your product code never manages token budgets, never runs compaction jobs, never orchestrates subagent scratchpads, and never writes retrieval glue.
 Your application simply speaks to a stateful, lazy runtime over `/acp`, `/mcp`, and `/notifications`, summoning stochastic intelligence strictly on demand while keeping fast deterministic software in charge of the user experience.
 
-To see how that division works end to end across Chapters 20 through 24, we will walk through the real production architecture of **Funishments** (@sec-meet-funishments)—our self-hosted household accountability, Scouting merit-badge study, and coaching web application.
+To see how that division works end to end across Chapters 20 through 24, we will walk through the real production architecture of **Funishments** ([github.com/possumtech/funishments](https://github.com/possumtech/funishments), @sec-meet-funishments)—our self-hosted household accountability, Scouting merit-badge study, and coaching web application.
 
 Routing routine user clicks through a language model is the fastest way to make an application feel sluggish, expensive, and fragile.
 If toggling a dishwashing chore or flipping to page two of a First Aid lesson had to wait four seconds for an inference API call, nobody in a busy household would use the app past Tuesday.

@@ -91,10 +91,14 @@ Here is **Scoutmaster Gookie**'s complete persona definition in **Funishments**:
 ```markdown
 ---
 name: gookie
+title: Scoutmaster Gookie
 description: Troop merit-badge coach and accountability reviewer.
 model: anthropic/claude-sonnet-5-5
 effort: medium
 visibility: actor
+metadata:
+  funishments:
+    avatarUrl: /agent.svg
 scopes:
   - files:read
   - mcp:funishments
@@ -110,8 +114,9 @@ shortcuts.
 - Never alter reward caps or sign off a parent-owned obligation.
 ```
 
-Look at how much architectural heavy lifting those six YAML frontmatter lines do before the model reads a single word of prose:
+Look at how much architectural heavy lifting that YAML frontmatter does before the model reads a single word of prose:
 
+- **Presentation metadata (`title` and `metadata`):** Alongside the lowercase slug `name`, optional `title` and an Agent Skills-compatible `metadata` map let embedding applications and UIs render human-readable names, icons, and domain display hints without hardcoding parallel environment variables (@sec-structural-role-boundaries).
 - **Routing defaults (`model` and `effort`):** Binding `gookie` selects her preferred model route (or alias chain, @sec-models-aliases-effort) and reasoning effort automatically, while still letting an operator override either per workspace or per session.
 - **Monotonic capability ceiling (`scopes`):** Because `scopes` lists only `files:read` and `mcp:funishments`, the virtual machine strips host shell execution (`sh`, `js`), filesystem writes (`files:write`), and outbound web probes from every session running as Gookie—and from any child worker she spawns. Pass `scopes: []` on a code-audit or grading persona when you want a hermetic zero-I/O thinker.
 - **Participant isolation (`visibility`):** Workspace helpers default to `visibility: workspace` so engineering sessions in the same workspace can collaborate freely. Setting `visibility: actor` partitions message observation by authenticated human participant (`acp://<id>`): when two siblings in **Funishments** message Scoutmaster Gookie, neither child's session view or prompt context can read the other child's private coaching history.

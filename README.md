@@ -2,7 +2,7 @@
 
 > *Building Agentic Solutions with Plurnk*
 
-Open-source manuscript for the book on how to plurnk, featuring **Funishments** and **Scoutmaster Gookie** as the running application built *with* and *on* Plurnk's agentic operating environment.
+Open-source manuscript for the book on how to plurnk, featuring [**Funishments**](https://github.com/possumtech/funishments) and **Scoutmaster Gookie** as the running application built *with* and *on* Plurnk's agentic operating environment.
 
 See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and build specification.
 
