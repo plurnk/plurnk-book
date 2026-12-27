@@ -6,7 +6,7 @@ Calling a raw model SDK directly inside a web route handler or background worker
 
 Running `plurnk-service` as a **language-agnostic agentic runtime** beneath your application keeps that infrastructure out of your web tier.
 You keep full ownership of your product's UI, relational domain tables, and login flow in whatever language and stack your team prefers, while delegating durable workspaces, Perpetual Context curation, scheduled obligations, MCP tool execution, and human-in-the-loop gates to `/acp` and `/notifications`.
-(In this chapter we tour the wire and SDK seams—and examine our open-source **`@plurnk/plurnkbot`** bridge in action—saving the end-to-end multi-actor web-application blueprint around **Funishments** for @sec-embedding-plurnk.)
+(In this chapter we tour the wire and SDK seams—and examine our open-source **`@plurnk/plurnkbot`** bridge in action—saving the end-to-end multi-actor web-application blueprint around **Funishments** for @sec-personas-permissions-actors.)
 
 Just as important, Plurnk avoids the inversion-of-control failure mode where a language model ends up sitting in the middle of your application's main loop, waking up on every webhook, checkbox toggle, or room message to "decide" what happens next—injecting multi-second latency, token burn, and stochastic failure modes into deterministic CRUD.
 Plurnk is **ruthlessly lazy by design**: workspaces stay cold on disk until touched, model providers and MCP servers initialize only on first use, and passive clients let `plurnk.socket` hibernate at zero megabytes of RAM between bursts.

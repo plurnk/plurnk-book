@@ -47,7 +47,7 @@ book:
     - part: "Plurnky Patterns"
       chapters:
         - chapters/part-4-patterns/20-lazy-agentic-applications.qmd
-        - chapters/part-4-patterns/21-multi-actor-domain-architecture.qmd
+        - chapters/part-4-patterns/21-personas-permissions-and-actors.qmd
         - chapters/part-4-patterns/22-deep-skills.qmd
         - chapters/part-4-patterns/23-narrow-domain-mcp-surfaces.qmd
         - chapters/part-4-patterns/24-obligation-ux-and-choreography.qmd

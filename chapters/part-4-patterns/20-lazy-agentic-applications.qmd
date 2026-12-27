@@ -123,7 +123,7 @@ Use Prisma or SQLAlchemy, write React or Svelte, style with Tailwind, and build 
 
 Over the next four chapters, we unpack each leg of @fig-funishments-topology in turn:
 
-- **@sec-embedding-plurnk** wires multi-actor identity, three-role workspace tenancy, **Scoutmaster Gookie**'s confined `PERSONA.md` ceiling, and zero-proxy `/entries` media streaming.
+- **@sec-personas-permissions-actors** wires workspace permissions, OIDC-to-SCIM human actors, **Scoutmaster Gookie**'s persona-first inference ceiling (`PERSONA.md`), and zero-proxy `/entries` media streaming.
 - **@sec-deep-skills** packages the entire 142-merit-badge Scouting library and its 9,700 figures into a zero-RAG **Deep Skill** (`skill://scouts/`).
 - **@sec-narrow-domain-mcp** builds **Funishments**'s razor-thin domain `/mcp` server and Magic Markdown **Play** deck engine.
 - **@sec-choreography-and-social** connects obligation-driven `#review` wakeups, `/notifications` SSE progressive UI updates, actor-targeted `question` cards, and multiplayer social rooms via `@plurnk/plurnkbot`.

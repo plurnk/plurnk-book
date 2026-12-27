@@ -1,6 +1,6 @@
-# Multi-Actor Domain Architecture {#sec-embedding-plurnk}
+# Personas, Permissions, and Actors {#sec-personas-permissions-actors}
 
-## Mapping Product Roles onto Workspace Tenancy {#sec-mapping-product-tenancy}
+## Permissions: Workspace Tenancy and Bilateral Authority {#sec-mapping-product-tenancy}
 
 As soon as an agentic application serves more than one human—parents and children in a household, instructors and students in a course, or managers and specialists on an operations desk—identity and permissions become the hardest part of the product.
 If every user shares one anonymous prompt pipe, one person's private coaching leaks into another person's screen, and anyone who talks the model into calling a mutation tool can approve their own assignments or delete someone else's work.
@@ -49,7 +49,7 @@ async setScheduleStatus(
 **Funishments** never has to query a database to check whether the logged-in teenager is allowed to mark `knots-check` as `done` or delete his sister's chore.
 Because Plurnk knows the task's `owner` (`session://gookie` or `acp://10042`) and `assignee` (`acp://2849103`), any attempt by a non-owner assignee to skip `review` and self-approve `done`—or edit or remove an obligation they do not own—is rejected automatically by `plurnk-service` with an RFC 9457 `403` Problem, which `mapPlurnkError` translates straight into an HTTP `403` response.
 
-## OIDC Sign-In and Zero-Shadow Actor Rosters {#sec-zero-shadow-actor-rosters}
+## Actors: OIDC Sign-In and Zero-Shadow Rosters {#sec-zero-shadow-actor-rosters}
 
 Without a shared actor directory, an application ends up maintaining a local `users` table, avatar upload folders, and synchronization jobs just to keep its AI service aware of who is who.
 **Funishments** deletes all four by pairing external OpenID Connect login with Plurnk's native SCIM 2.0 `workspace.actors` directory (@sec-members-and-actors):
@@ -78,14 +78,43 @@ Notice one clean modeling boundary in **Funishments**: **only humans live in `wo
 **Scoutmaster Gookie** is addressed everywhere by her session URI (`session://gookie`) and never inserted as a synthetic SCIM `User` row.
 That single distinction lets both the UI and the scheduler tell human obligations (`owner: "acp://10042"`) apart from AI-coached obligations (`owner: "session://gookie"`) without boolean `is_bot` flags or brittle username conventions.
 
-## Structural Role Boundaries and Actor Multiplexing {#sec-structural-role-boundaries}
+## Personas: Addressing Inference Without Hardcoding Models {#sec-structural-role-boundaries}
 
-In a family or classroom application, your coaching persona needs to feel warm, personal, and continuous to each learner while holding two hard structural guarantees:
+Embedding raw provider SDKs directly inside an application backend couples your web server to model identifiers, prompt templates, and tool arrays—turning every model upgrade, prompt tweak, or tool-permission change into an application redeploy.
+In Plurnk's model of inference, **an application never addresses a raw language model; it addresses a named Persona (`PERSONA.md`) inside a workspace** (@sec-personas).
 
-- **Cross-member privacy:** Sam's frustrations with First Aid requirement 5—and a parent's private coaching check-in asking how both daughters are progressing this week—must never leak into another family member's chat transcript.
+In a family or classroom product, that persona must feel warm, personal, and continuous to each learner while holding two hard structural guarantees:
+
+- **Cross-member privacy:** Sam's frustrations with First Aid requirement 5—and a parent's private coaching check-in asking how both children are progressing this week—must never leak into another family member's chat transcript.
 - **Hard capability confinement:** No matter how creatively a bored teenager prompts **Scoutmaster Gookie**, she must be structurally incapable of running shell commands, overwriting application source files, or escalating her own workspace permissions.
 
-**Funishments** gets both guarantees without spinning up a fleet of per-user daemon processes by pairing a declarative `PERSONA.md` (@sec-personas) with `createActorSession` (`src/chat/PlurnkChatGateway.ts`):
+**Funishments** keeps all model routing, character, and fine-grained tool permissions out of its TypeScript codebase by declaring them once in `.agents/personas/gookie.md`:
+
+```markdown
+---
+name: gookie
+description: Household accountability, Scouting, and study coach.
+visibility: actor
+scopes:
+  - entries:write
+  - files:read
+  - mcp:brave:brave_web_search
+  - mcp:funishments
+  - net:read
+  - schedule:write
+---
+
+Follow `AGENTS.md` and the living reward framework in
+`workspace:///rewards.md`, tailoring each response to the active
+`acp://<id>` speaker while keeping per-member threads isolated.
+```
+
+Notice two Plurnky details working together in that sixteen-line definition:
+
+- **Surgical capability scoping (`mcp:brave:brave_web_search` vs. `mcp:funishments`):** Capability tokens narrow authority right down to an individual tool on an external MCP server while omitting host `exec` (`sh`, `js`) and host-disk `files:write` altogether.
+- **Verified `acp://<id>` actors driving living policy (`workspace:///rewards.md`):** Because actor attribution is enforced structurally on the wire rather than self-reported in chat prose, Gookie knows whether a parent (`acp://10042`) or a Scout (`acp://2849103`) is speaking—allowing parents to amend standing household reward rules in `workspace:///rewards.md` (`entries:write`) in conversation while keeping Scouts confined to earning and haggling strictly *within* those rules.
+
+On the application side, `PlurnkChatGateway` binds `persona: "gookie"` through `createActorSession`, intersecting the persona's declarative ceiling with the web server's own fail-closed runtime scope floor (`Persona ⊓ Runtime`):
 
 ```ts
 this.#actorSession = createActorSession(client, {
@@ -98,9 +127,9 @@ this.#actorSession = createActorSession(client, {
   visibility: "actor",
   attenuate: true,
   scopes: [
-    "entries:write", // Author scratch worksheets in workspace:///
+    "entries:write", // Author policy/worksheets in workspace:///
     "files:read",    // Read checked-in curriculum & reference docs
-    "mcp",           // Call Funishments' loopback /mcp tools
+    "mcp",           // Bounded further by PERSONA.md's mcp:* scopes
     "net:read",      // Read allowlisted reference URLs if enabled
     "schedule:write" // Assign or review obligations
   ],
