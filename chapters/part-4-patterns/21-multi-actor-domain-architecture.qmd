@@ -1,7 +1,156 @@
 # Multi-Actor Domain Architecture {#sec-embedding-plurnk}
 
-- Full-stack recipe: assembling Part III's runtime surface (@sec-runtime-plurnk) into **Funishments**—a multi-actor Node.js household accountability, merit-badge study, and coaching web application built *on* `plurnk-service`
-- Mapping household roles onto Plurnk's three-role workspace tenancy: parent **Steward** (`acp`), Express backend **Driver** (`session`), and per-member **Participant** (`actor`) scopes over symbolic workspace names
-- Provisioning durable household actors (`acp://<id>`) alongside OIDC sign-in and local workload credentials without building shadow user/session tables
-- Confining **Scoutmaster Gookie** declaratively in `PERSONA.md`: pinning her capability ceiling, required Scouting skills and domain MCP preflight, and per-Scout actor visibility so parent-child and instructor-student boundaries hold structurally
-- Serving Scouting figures, lesson assets, and workspace entries directly through `/acp/<workspace>/entries` instead of writing bespoke media-proxy plumbing
+## Mapping Product Roles onto Workspace Tenancy {#sec-mapping-product-tenancy}
+
+As soon as an agentic application serves more than one human—parents and children in a household, instructors and students in a course, or managers and specialists on an operations desk—identity and permissions become the hardest part of the product.
+If every user shares one anonymous prompt pipe, one person's private coaching leaks into another person's screen, and anyone who talks the model into calling a mutation tool can approve their own assignments or delete someone else's work.
+
+Plurnk spares your application from building a custom authorization engine by giving every workspace three distinct tenancy roles (@tbl-household-tenancy) and enforcing bilateral actor attribution across both schedules and chat turns (@fig-tenancy-delegation).
+
+| Household Role | Plurnk Authority | What It Can Do in **Funishments** |
+| :--- | :--- | :--- |
+| **Parent / Host Operator** | **Steward** (`acp:funishments`) | Configure models, attach MCP servers and Scouting skills, manage `FUNISHMENTS_ROSTER_SUBJECTS`, and inspect full workspace state in Plurnk Web or Term |
+| **Express Web Backend** | **Driver + Delegate** (`session:funishments`) | Hold one shared `PlurnkAcpClient` connection (admitted via `PLURNK_AUTH_DELEGATES`), synchronize the SCIM roster, and forward each logged-in user's verified `actor` ID |
+| **Logged-In Family Member** | **Participant** (`acp://<robloxSub>`) | Create and view obligations, submit assigned chores for `review`, verify obligations they *own*, and chat in their own isolated coaching thread |
+| **Scoutmaster Gookie** | **Confined Persona Session** (`session://gookie`) | Coach individual members under `visibility: actor`, assign or review `session://gookie`-owned obligations, and call narrow `/mcp` study-deck tools |
+
+: Mapping **Funishments**'s household and runtime actors onto Plurnk's tenancy model {#tbl-household-tenancy tbl-colwidths="[23,28,49]"}
+
+```{mermaid}
+%%| label: fig-tenancy-delegation
+%%| fig-cap: "Delegated multi-actor requests flowing from OIDC browser sessions through Express into Plurnk's actor-enforced workspace."
+%%| fig-width: 4.5
+flowchart TD
+    PARENT["Parent Browser (acp://10042)"] -->|"Cookie Session"| BFF["Funishments Express Tier (delegates verified actor ID)"]
+    SCOUT["Scout Browser (acp://2849103)"] -->|"Cookie Session"| BFF
+    BFF -->|"schedule.*({ actor })"| SCHED["Plurnk Schedule Ledger (enforces owner vs. assignee)"]
+    BFF -->|"createActorSession (visibility: actor)"| GOOKIE["session://gookie (isolated per-member threads)"]
+```
+
+Look at how much backend authorization code disappears when **Funishments** forwards `{ actor: member.subject }` onto every schedule mutation (`src/plurnk/PlurnkWorkspace.ts`):
+
+```ts
+async setScheduleStatus(
+  alias: string,
+  status: "open" | "review" | "done" | "fail",
+  actorSubject: string,
+) {
+  try {
+    return await this.#client.schedule.status(
+      { workspace: "funishments", alias, status },
+      { actor: actorSubject },
+    );
+  } catch (error) {
+    mapPlurnkError(error); // RFC 9457 403 -> HTTP 403 AuthorizationError
+  }
+}
+```
+
+**Funishments** never has to query a database to check whether the logged-in teenager is allowed to mark `knots-check` as `done` or delete his sister's chore.
+Because Plurnk knows the task's `owner` (`session://gookie` or `acp://10042`) and `assignee` (`acp://2849103`), any attempt by a non-owner assignee to skip `review` and self-approve `done`—or edit or remove an obligation they do not own—is rejected automatically by `plurnk-service` with an RFC 9457 `403` Problem, which `mapPlurnkError` translates straight into an HTTP `403` response.
+
+## OIDC Sign-In and Zero-Shadow Actor Rosters {#sec-zero-shadow-actor-rosters}
+
+Without a shared actor directory, an application ends up maintaining a local `users` table, avatar upload folders, and synchronization jobs just to keep its AI service aware of who is who.
+**Funishments** deletes all four by pairing external OpenID Connect login with Plurnk's native SCIM 2.0 `workspace.actors` directory (@sec-members-and-actors):
+
+1. **Minimal OIDC login with immediate token discard:** Family members sign in through Roblox OpenID Connect (Authorization Code + PKCE `S256` with minimal `openid profile` scopes—handy in a household where every kid already has a Roblox account and avatar). The immutable numeric OIDC `sub` claim (`"2849103"`) is checked against `FUNISHMENTS_ROSTER_SUBJECTS`; if admitted, **Funishments** stores only `actor_subject` in its lightweight HTTP cookie session and discards the OAuth tokens immediately.
+2. **Closed workspace roster (`PLURNK_ACTORS_POLICY = "closed"`):** At startup, `AcpPlurnkWorkspace` locks the workspace actor policy to `"closed"` so unprovisioned external actor IDs can never create ad-hoc threads or obligations.
+3. **Non-destructive SCIM synchronization (`client.actors.patch`):** Whenever the app boots or a member signs in, **Funishments** reconciles `FUNISHMENTS_ROSTER_SUBJECTS` into `workspace.actors` using partial SCIM patches—activating current members, marking removed subjects `active: false` (so historical completions and audit trails stay intact without permitting new turns), and refreshing display names and avatar URLs without overwriting operator-curated SCIM fields like time zones or titles:
+
+```ts
+// Synchronize an OIDC login into Plurnk's closed SCIM actor roster:
+await client.actors.setPolicy("closed", { workspace: "funishments" });
+
+await client.actors.patch({
+  workspace: "funishments",
+  actor: {
+    id: oidcClaims.sub,               // -> acp://2849103
+    userName: oidcClaims.preferred_username,
+    displayName: oidcClaims.name,
+    photos: [{ value: oidcClaims.picture, primary: true }],
+    active: allowlistedSubjects.has(oidcClaims.sub),
+  },
+});
+```
+
+Notice one clean modeling boundary in **Funishments**: **only humans live in `workspace.actors`**.
+**Scoutmaster Gookie** is addressed everywhere by her session URI (`session://gookie`) and never inserted as a synthetic SCIM `User` row.
+That single distinction lets both the UI and the scheduler tell human obligations (`owner: "acp://10042"`) apart from AI-coached obligations (`owner: "session://gookie"`) without boolean `is_bot` flags or brittle username conventions.
+
+## Structural Role Boundaries and Actor Multiplexing {#sec-structural-role-boundaries}
+
+In a family or classroom application, your coaching persona needs to feel warm, personal, and continuous to each learner while holding two hard structural guarantees:
+
+- **Cross-member privacy:** Sam's frustrations with First Aid requirement 5—and a parent's private coaching check-in asking how both daughters are progressing this week—must never leak into another family member's chat transcript.
+- **Hard capability confinement:** No matter how creatively a bored teenager prompts **Scoutmaster Gookie**, she must be structurally incapable of running shell commands, overwriting application source files, or escalating her own workspace permissions.
+
+**Funishments** gets both guarantees without spinning up a fleet of per-user daemon processes by pairing a declarative `PERSONA.md` (@sec-personas) with `createActorSession` (`src/chat/PlurnkChatGateway.ts`):
+
+```ts
+this.#actorSession = createActorSession(client, {
+  cwd: config.plurnk.cwd,
+  workspaceName: "funishments",
+  sessionId: "gookie",
+  persona: "gookie",
+  create: true,
+  delegateActor: true,
+  visibility: "actor",
+  attenuate: true,
+  scopes: [
+    "entries:write", // Author scratch worksheets in workspace:///
+    "files:read",    // Read checked-in curriculum & reference docs
+    "mcp",           // Call Funishments' loopback /mcp tools
+    "net:read",      // Read allowlisted reference URLs if enabled
+    "schedule:write" // Assign or review obligations
+  ],
+});
+```
+
+Look at everything `PlurnkActorSession` handles for **Funishments**'s `/chat` routes out of the box:
+
+- **Fail-closed startup:** When `delegateActor: true` is set, `PlurnkActorSession.open()` verifies that `plurnk-service` actually applied `visibility: "actor"` and a narrowed capability scope—throwing immediately and refusing to send prompts if a misconfiguration ever left the session unattenuated.
+- **Zero-table per-member history pagination:** When Sam opens `/chat`, `actorSession.history({ id: "2849103", handle: "sam", name: "Sam" }, cursor)` fetches strictly Sam's conversation slice from `GET /acp/funishments/gookie/messages?actor=2849103&projection=messages`—so a sibling's fifty-message study session earlier that afternoon never evicts Sam's thread or crosses his screen.
+- **Isolated per-member turn state:** `actorSession.subscribe(profile, { onMessage, onState, onElicitation })` tracks `thinking`, `pendingSends`, and structured questions independently per human actor, deduplicating accidental double-clicks within a five-second window (`DEFAULT_DEDUP_WINDOW_MS`) and surviving `plurnk-service` idle hibernation without polling loops.
+
+## Zero-Duplication Media and Skill Assets via `/entries` {#sec-zero-duplication-entries}
+
+Rich coaching rarely stops at plain text.
+When **Scoutmaster Gookie** teaches square lashings, contour lines, or tourniquet placement, she attaches visual figures bundled inside mounted Scouting skills (`skill://scouts/figures/tourniquet.webp`) or writes custom SVG diagrams and study checklists into virtual workspace storage (`workspace:///sam/campout-menu.md`).
+
+Without a unified resource endpoint, surfacing agent-referenced assets safely to authenticated end users requires copying skill directories into your web server's `public/` tree at build time, syncing generated files to object storage, and inventing signed download tokens.
+
+Because `plurnk-service` exposes every workspace resource through `/acp/<workspace>/entries` with capability enforcement and HTTP `ETag` revisions (@sec-acp-client-sdk), **Funishments** needs zero duplicate asset storage.
+Whenever `renderThreadMessage` sees an `ActorMessageAttachment` pointing to `skill://...` or `workspace:///...`, it rewrites the link onto a twenty-line authenticated Express route (`/chat/entries?target=...`) backed directly by `client.readEntry`:
+
+```ts
+app.get("/chat/entries", requireMemberSession, async (req, res) => {
+  const target = String(req.query.target ?? "");
+  if (!target.startsWith("skill://") && !target.startsWith("workspace:///")) {
+    res.status(404).end();
+    return;
+  }
+  const entry = await client.readEntry({
+    workspace: "funishments",
+    target,
+    ifNoneMatch: req.headers["if-none-match"],
+  });
+  if (entry.status === 304) {
+    if (entry.etag) res.setHeader("ETag", entry.etag);
+    res.status(304).end();
+    return;
+  }
+  if (entry.etag) res.setHeader("ETag", entry.etag);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.type(entry.contentType).send(Buffer.from(entry.bytes));
+});
+```
+
+Check what that thin route gives **Funishments** automatically:
+
+- **Strict URI confinement:** Allowing only `skill://` and `workspace:///` prefixes guarantees a crafted query string can never probe `ops://`, `reasoning://`, `session://`, or host files.
+- **Browser `ETag` caching:** Forwarding `If-None-Match` and `ETag` turns repeated merit-badge figure loads across `/chat` and `/play/:alias` into zero-byte `304 Not Modified` responses.
+- **Active-content sandboxing:** SVG and HTML entries carry `X-Content-Type-Options: nosniff` (and `Content-Security-Policy: sandbox` / attachment disposition on `plurnk-service`'s own `/entries` route) so agent-authored diagrams can never execute scripts inside your application's origin.
+
+With multi-actor logins, bilateral task permissions, per-Scout coaching isolation, and media streaming running cleanly on Plurnk, **Scoutmaster Gookie** needs one capability Plurnk intentionally *cannot* build in: domain-specific hands to author **Funishments**'s interactive **Play** decks and issue auditable household rewards.
+In @sec-narrow-domain-mcp, we build **Funishments**'s razor-thin domain `/mcp` server and Magic Markdown study engine.
