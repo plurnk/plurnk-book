@@ -1,8 +1,148 @@
 # Contract-Driven Software Engineering {#sec-contract-driven-plurnking}
 
-- End-to-end engineering pattern: evolving a production codebase (**Funishments**) with `SPEC.md`-first contracts, SQLite migrations, server-rendered progressive enhancement, and automated Playwright suites
-- Driving multi-file architectural exploration and surgical refactoring across the six pattern dialects (`&` symbol graphs, `$` JSONPath, `//` XPath, `~` full-text, `/` regex, and globs) and `@hash` content-anchored edits
-- Keeping `SPEC.md`, schemas, documentation, and test coverage continuously aligned with implementation
-- Coordinating parallel verification, no-JS browser audits, and Scouting curriculum checks across persistent specialist sessions (`work` and `fork`) without cluttering the lead architectural session
-- Diagnosing misbehaving prompts or comparing frontier vs. local models with forensic `share` digests and turn archives
-- Enforcing deterministic release gates (`npm run verify`) before landing signed commits
+## Specification Before Implementation {#sec-spec-before-implementation}
+
+Part III walked through every operational, interactive, security, and extensibility surface of Plurnk one by one.
+In Part IV, we put those surfaces together into full-stack architectural patterns around **Funishments** (@sec-meet-funishments)—our open-source household accountability, Scouting merit-badge study, and coaching web application.
+In Chapters 21 through 23 we will examine how **Funishments** is built *on* `plurnk-service` as its embedded agentic runtime; first, in this chapter, we look at how to engineer a production codebase like **Funishments** *with* Plurnk as your daily software workbench.
+
+Jumping straight from a terse chat prompt into multi-file code generation invites a familiar failure mode: the model produces plausible diffs across SQL migrations, backend handlers, HTML templates, and tests whose edge-case assumptions quietly disagree—leaving no authoritative document explaining what the software was *supposed* to do when a regression appears three months later.
+
+Contract-driven plurnking reverses that order.
+Every behavioral change starts in `SPEC.md`, flows downward through mechanical boundary checks and surgical multi-dialect edits, delegates noisy verification suites to specialist child sessions, and lands only after a single deterministic release gate passes (@fig-contract-driven-loop).
+
+```{mermaid}
+%%| label: fig-contract-driven-loop
+%%| fig-cap: "The contract-driven engineering loop on Funishments across SPEC.md, six-dialect edits, child verifiers, and release gates."
+%%| fig-width: 4.0
+flowchart TD
+    SPEC["1. Amend SPEC.md (+ optional §tag anchors)"] --> EDIT["2. Six-Dialect Discovery & Surgical @hash Edits"]
+    EDIT --> WORK1["3a. Child work: SQL, Lint, Unit & Intg Gate"]
+    EDIT --> WORK2["3b. Child work: Playwright JS + No-JS Audit"]
+    WORK1 & WORK2 --> VERIFY["4. Deterministic npm run verify + Signed Commit"]
+```
+
+In **Funishments**, repository knowledge is partitioned strictly by job (@tbl-contract-layers) so sessions never carry five hundred lines of reference prose on routine turns (@sec-workspace-policy-files).
+
+| Artifact | Role in the Engineering Loop | Mechanical Enforcement |
+| :--- | :--- | :--- |
+| **`AGENTS.md`** | Short standing rules: read `SPEC.md` first, keep SQL strictly in `.sql` files, preserve no-JS HTML forms, run `npm run verify` | Loaded on every turn; enforced by boundary linters |
+| **`SPEC.md`** | Complete behavioral specification: data division, obligation rules, Play-deck grading, and route contracts | Human & agent source of truth (optionally enforced via `plurnk-spec-check`) |
+| **`migrations/*.sql` & `src/**/*.sql`** | SQLite `STRICT` tables and queries (`@possumtech/sqlrite`), generating `SqlRite.d.ts` | `npm run check:sql-boundary` forbids SQL strings in `.ts`/`.js`; `npm run sql:types` + `tsc` verify types |
+| **Semantic HTML & 5-S CSS** | Server-rendered `POST -> 303 See Other` forms enhanced progressively in the browser | `otm-lint`, `stylelint`, `playwright test`, and `playwright.config.nojs.js` |
+
+: Contract and boundary layers in the `funishments` repository {#tbl-contract-layers tbl-colwidths="[25,40,35]"}
+
+### Mechanical Spec-to-Test Traceability (`plurnk-spec-check`)
+
+When a subsystem's behavioral contract cannot afford silent drift—as across `plurnk-service` itself or high-assurance domain modules—you can make `SPEC.md` executable documentation with **`plurnk-spec-check`**.
+
+Prefixing a specification heading with a named section anchor (`### §play-reference-drawer Reading reference drawer`) declares a formal contract tag.
+Running `npx plurnk-spec-check` walks tracked Git files and verifies **dual witnesses**: every declared `§tag` in `SPEC.md` must be cited as `{§play-reference-drawer}` in *both* at least one implementation file and at least one deterministic `test()` title—failing the build with exact file and line coordinates if a spec rule loses its test, a test cites a nonexistent spec tag, or an untagged test sneaks into the suite (with an optional shrinking `--allowance` JSON file for incremental adoption on existing repositories).
+
+## Six-Dialect Exploration and Surgical Refactoring {#sec-six-dialect-refactoring}
+
+To see how Plurnk's primitives change multi-layer feature work in practice, trace a real **Funishments** engineering task: adding two anti-skimming safeguards to merit-badge **Play** decks (`/play/:alias`):
+
+1. **A collapsible reading drawer (`<details id="play-reference">`):** Whenever a quiz card follows a `reading` card, expose the nearest preceding reading passage in a native HTML `<details>` drawer so a Scout can look up knot loads or first-aid steps without hitting the browser Back button.
+2. **Server-side card dwell timing (`first_viewed_at` $\to$ `dwellSeconds`):** Record when the server first renders each active card so **Scoutmaster Gookie** can tell whether a Scout actually read a three-hundred-word Wilderness Survival passage or guessed randomly in two seconds.
+
+Instead of reading whole files end to end—or spawning six `grep` subshells—the lead architectural session maps the entire slice across four languages in a single turn of Plurnk pattern queries (@sec-bulk-pattern-matching):
+
+```js
+// 1. Slice only the Play-deck invariants out of SPEC.md:
+plurnk.find({ path: "SPEC.md", pattern: "~\"Play decks\"" })
+
+// 2. Trace PlayCardSpec definitions and callers via Tree-sitter symbols:
+plurnk.find({ path: "src/**", pattern: "&PlayCardSpec" })
+plurnk.find({ path: "src/**", pattern: "&<PlayArtifact" })
+
+// 3. Locate existing Play card-state SQL tables and queries:
+plurnk.find({
+  path: "{migrations,src}/**/*.sql",
+  pattern: "/task_play_card_states/"
+})
+
+// 4. Check verification scripts in package.json via JSONPath:
+plurnk.read({ path: "package.json", pattern: "$.scripts" })
+```
+
+Notice what lands in the session log: compact line-numbered receipts and exact symbol locations totaling less than two thousand tokens, rather than seventy kilobytes of raw `createApp.ts` and `PlayArtifact.ts` source.
+
+From there, the lead session works top-down through the contract stack:
+
+1. **Update `SPEC.md` first:** Using `@hash` line anchors returned by `read`, an `edit` adds the `<details id="play-reference">` rule and `first_viewed_at` / `dwellSeconds` invariant directly under *Obligation Invariants*—locking the target behavior before touching code.
+2. **Evolve `.sql` and regenerate types:** Because `AGENTS.md` and `check:sql-boundary` forbid inline SQL strings inside TypeScript, the session adds `first_viewed_at` in `.sql`, runs `npm run sql:types && npm run check:sql-boundary` through `plurnk.sh`, confirms exit status `0`, and immediately trims any noisy build lines with `kill`.
+3. **Anchor surgical TypeScript and template `edit`s:** In `src/play/PlayArtifact.ts`, `@hash`-anchored edits thread `PlayReferencePassage` and `firstViewedAt` into card state projection—deliberately recording `first_viewed_at` on the *server* when the active card renders rather than trusting a hidden client form input that an enterprising teenager could forge in browser DevTools. On the template side, rendering a standard HTML `<details id="play-reference">` element satisfies progressive enhancement with zero client JavaScript required.
+4. **Distill a `note` and clear spent reads:** Once `npm run lint` passes, the lead session writes one concise `note` summarizing the landed schema, TypeScript types, and route behavior, and retires the earlier `read` windows with `plurnk.kill({ path: "log:///1/[2-5]/read" })`—keeping its active context crisp and cache-friendly for integration verification.
+
+## Parallel Verification Across Specialist Sessions (`work` and `fork`) {#sec-parallel-specialist-verification}
+
+Running two full browser suites—one with JavaScript active and one with JavaScript completely disabled—plus unit tests, SQL boundary checks, and domain-content checks sequentially inside one session dumps megabytes of browser logs and retry noise onto the lead architect's desk.
+
+Instead, the lead session delegates verification across isolated child sessions using **`work`** with machine-checked `outputSchema` deliverables (@sec-open-messages), parking via **`wait`** at zero token cost while the children run concurrently (@tbl-specialist-verification).
+
+| Specialist Session | Capability Ceiling & Focus | Deliverable Back to Lead Session |
+| :--- | :--- | :--- |
+| **`session://verify-check`** | Runs `npm run check` (`sql:types`, `lint`, `build`, `test:unit`, `test:intg`) and diagnoses any type or boundary failure | Schema-checked JSON (`passed`, `failedStep`, `summary`) |
+| **`session://verify-browsers`** | Runs `npm run test:browser` and `npm run test:nojs`, confirming `<details id="play-reference">` and `POST -> 303` card grading work without JS | Schema-checked JSON (`jsPassed`, `noJsPassed`, `regressions`) |
+| **`session://curriculum-review`** | Attenuated `files:read` ceiling; audits new Play-deck fixtures and `skills/play/SKILL.md` examples against `SPEC.md` | Structured list of any spec or Magic Markdown discrepancies |
+
+: Delegating parallel verification to bounded child sessions {#tbl-specialist-verification tbl-colwidths="[25,45,30]"}
+
+Here is how the lead session dispatches the no-JS browser audit and curriculum check in parallel from a single turn:
+
+```js
+plurnk.work({
+  target: "session://verify-browsers",
+  aside: "Run Playwright JS and no-JS suites",
+  text: "Cover #play-reference and dwellSeconds in test:browser and test:nojs.",
+  outputSchema: {
+    type: "object",
+    required: ["jsPassed", "noJsPassed", "summary"],
+    properties: {
+      jsPassed: { type: "boolean" },
+      noJsPassed: { type: "boolean" },
+      summary: { type: "string" }
+    }
+  }
+})
+plurnk.work({
+  target: "session://curriculum-review",
+  model: "fast",
+  aside: "Audit SPEC.md, PlayArtifact.ts, and SKILL.md parity",
+  text: "Verify SPEC.md, PlayArtifact.ts, and skills/play/SKILL.md agree."
+})
+plurnk.wait({ aside: "Await parallel browser and spec-alignment checks" })
+```
+
+When both children settle `done`, only their compact final deliverables enter the lead session's log (`ops://verify-browsers/1` and `ops://curriculum-review/1`)—never their fifty intermediate Playwright stdout lines.
+And whenever you want to benchmark two genuinely competing designs side by side (for example, testing an alternative CSS `@layer` layout without risking your working tree), `/fork` from a pre-edit cursor (`before:<L>/<T>/<S>`) or `/rewind` (@sec-atomic-rewind) gives you fearless experimentation with atomic file-and-memory rollback.
+
+## Forensic Model Tuning and Deterministic Release Gates {#sec-forensic-benchmarking-and-gates}
+
+Contract-driven engineering also pays dividends when you tune your repository to run cleanly on smaller, faster, or local open-weights models—important for **Funishments**, since self-hosting households may run **Scoutmaster Gookie** on anything from a frontier Anthropic or DeepSeek API route down to a local `qwen4-35b-a3b` server.
+
+Whenever a smaller model stumbles on a repository task or domain skill, export a forensic digest (`plurnk share ./play-tuning-run`, @sec-forensic-digests-and-requiem) and check two high-signal indicators in `digest.md`:
+
+- **The Edit-Anchor Census (`Edits:`):** High `refused` or `revisits` counts (editing the same file repeatedly within two turns) almost always reveal an ambiguous invariant in `SPEC.md` or a missing concrete example in `SKILL.md`. Tightening ten lines of specification or skill documentation fixes the root cause across *every* future model session permanently.
+- **Out-of-band `--requiem` testimony:** Running `plurnk-service share --requiem` on a failed test loop interviews the frozen session snapshot without polluting your workspace—pinpointing which conflicting paragraph or tool diagnostic sent the model down a blind alley.
+
+Finally, no change in **Funishments** lands on `main` without passing a single, zero-compromise command (`npm run verify`) wired across every contract boundary in the project:
+
+1. `npm run sql:types` & `npm run check:sql-boundary` — Regenerate SQLite TypeScript definitions and verify zero SQL strings leaked into `.ts` or `.js` files.
+2. `npm run lint` — TypeScript (`tsc --noEmit`), Biome, ESLint (`no-unsanitized` DOM checks), Stylelint (5-S `@layer` zero-class CSS), and `otm-lint` semantic HTML validation.
+3. `npm run build` & `npm test` — Production bundle build plus unit and Plurnk-backed integration tests.
+4. `npm audit --omit=dev --audit-level=high` — Production dependency vulnerability gate.
+5. `npm run test:browser` & `npm run test:nojs` — Full end-to-end Playwright verification both with and without JavaScript.
+
+Saving that gate as a reusable zero-token `schedule:///` macro (@sec-schedules-macros-obligations) lets both humans (`plurnk schedule run verify`) and sessions run the exact same pre-commit check at zero inference cost before cutting a GPG-signed Conventional Commit:
+
+```sh
+plurnk --workspace funishments schedule add verify --manual \
+  --step plurnk.sh '{"text":"npm run verify"}' \
+    --aside "Run full Funishments contract and browser gate"
+```
+
+Having seen how Plurnk serves as the engineering workbench *building* **Funishments**, we now step inside **Funishments** itself.
+In @sec-embedding-plurnk, we wire `plurnk-service` beneath the web application—mapping parents, Scouts, and **Scoutmaster Gookie** onto Plurnk's three-role tenancy model, SCIM actor directory, confined `PERSONA.md` ceiling, and zero-proxy `/entries` media routes.
