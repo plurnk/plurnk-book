@@ -88,32 +88,15 @@ plurnk.wait({ aside: "Await test runner and cross-model review" })
 That fourth pattern—**cross-model diff review in a cold sibling session**—is worth making a daily habit.
 An authoring session that just spent twelve turns implementing a feature is naturally primed to rationalize its own assumptions; handing the finished diff to a fresh sibling session (especially on a second model family with `files:read` confinement) routinely catches subtle boundary bugs before a human reviewer ever looks at the branch.
 
-## Stop-the-Line Rails (and Owning Your Quirks) {#sec-stop-the-line-rails}
+::: {.callout-note title="A Brief Disclaimer on My Coding Quirks"}
+When you browse **Funishments** (or Plurnk's own source repositories), you will spot a few of my personal quirks immediately:
 
-Before we open up the **Funishments** codebase in Chapters 21 through 23, a brief personal confession is in order.
-I spent part of my youth as a factory worker in the automotive industry, which left me with incurable Toyota Production System habits and some decidedly idiosyncratic tastes in how software projects ought to be wired.
+- Database access runs entirely through my homebrewed `sqlrite` "anti-ORM" library.
+- The web interface is built on my homebrewed `on_the_money` "anti-framework" library.
+- Across Plurnk's repositories, tagged `SPEC.md` citations replace ordinary code comments to prevent specification and test-coverage drift.
 
-When you browse the **Funishments** repository, you will spot those personal quirks immediately:
+You do not need to adopt a single one of those bespoke engineering habits to succeed with Plurnk.
+Use Prisma or SQLAlchemy, write React or Svelte, style with Tailwind, and run `cargo test`, `go test ./...`, `pytest`, or RSpec however your team likes—don't let my idiosyncratic coding style distract from seeing Plurnk in action.
+:::
 
-- Every SQL table and query lives in standalone `.sql` files with a tiny boundary script that fails the build if a SQL string ever appears inside TypeScript.
-- Every page is server-rendered semantic HTML forms (`POST -> 303 See Other`) enhanced progressively in the browser, backed by two Playwright runs—one normal, and one with JavaScript completely disabled—plus classless `@layer` CSS linters.
-- Across `plurnk-service` itself, we even run a static specification checker (`plurnk-spec-check`) requiring every `### §tag` heading in `SPEC.md` to carry matching `{§tag}` citations in both implementation files and unit test titles.
-
-You do not need to adopt a single one of those personal fetishes to succeed with Plurnk.
-Use Prisma or SQLAlchemy, write React or Svelte, style with Tailwind, and organize tests with `cargo test`, `go test ./...`, `pytest`, or RSpec however your team likes.
-
-What *does* transfer across every language and stack on earth is the underlying assembly-line principle: **give stochastic intelligence an explicit written target and an honest Andon cord that stops the line when something breaks**.
-In practice, that boils down to three lightweight repository habits:
-
-1. **Separate standing rules (`AGENTS.md`) from behavioral specs (`SPEC.md`):** Keep root `AGENTS.md` under a few dozen lines—how to build, how to run checks, and non-negotiable repo boundaries—so every turn stays cheap (@sec-workspace-policy-files). Put feature behavior, state transitions, and API invariants in `SPEC.md` (or `docs/`) where sessions can slice out just the section they need on demand, and update the spec in the same commit as the code so documentation never rots.
-2. **Wire one deterministic verification command:** Whether your stack runs `cargo check && cargo test`, `pytest && mypy`, `go test -race ./...`, or `npm run verify`, give humans and agents **one single command** that checks types, lints, and tests and returns a non-zero exit code on any regression. Saving that command as a zero-token `schedule:///` macro (@sec-schedules-macros-obligations) puts a one-step stop-the-line check inside every terminal, web tab, and CI workflow:
-
-```sh
-plurnk --workspace my-app schedule add verify --manual \
-  --step plurnk.sh '{"text":"npm run verify"}' \
-    --aside "Run full build, lint, and test gate"
-```
-
-3. **Treat agent thrashing as a repo-clarity bug (`plurnk share`):** Whenever a capable model—especially a fast or local open-weights model—stumbles repeatedly on the same module, export a quick flight record (`plurnk share ./debug-run`, @sec-forensic-digests-and-requiem). Checking the **Edit-Anchor Census (`Edits:` / `revisits`)** or running an out-of-band `--requiem` witness interview almost always points straight to an undocumented convention, a misleading error message, or a missing example in `SKILL.md`—fixing which makes the codebase cleaner for human teammates and models alike.
-
-With those codebase workflows in hand, we shift from Plurnk as our *development workbench* to `plurnk-service` as our *application runtime*: @sec-embedding-plurnk opens up **Funishments**'s multi-actor tenancy, SCIM roster, confined `PERSONA.md`, and `/entries` asset streaming.
+With those codebase workflows in hand, let's shift from Plurnk as our *development workbench* to `plurnk-service` as our *application runtime*: @sec-embedding-plurnk opens up **Funishments**'s multi-actor tenancy, SCIM roster, confined `PERSONA.md`, and `/entries` asset streaming.
