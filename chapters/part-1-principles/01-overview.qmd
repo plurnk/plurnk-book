@@ -99,5 +99,5 @@ Unlike most weekend to-do apps, Funishments kept compounding instead of collapsi
 Today it is an agentic web application that tracks daily responsibilities, runs my consulting practice, homeschools our children, and delivers high-level household reporting to my wife.
 Inside it lives **Scoutmaster Gookie**, an embedded Plurnk persona running inside a shared household workspace—leaning on Plurnk's native workspace actors, recurring obligation schedules, and `/acp` streams while wielding narrow domain tools over `/mcp` to author interactive lessons and reward progress without ever touching raw database state.
 
-Funishments is free and open source, and it serves as our running example throughout this book because it was both built *with* Plurnk (@sec-contract-driven-plurnking) and built *on* Plurnk (@sec-embedding-plurnk).
+Funishments is free and open source, and it serves as our running example throughout this book because it was both built *with* Plurnk (@sec-terminal-plurnk) and built *on* Plurnk (@sec-lazy-agentic-applications).
 It shows what happens when an operating environment solves the hardest headaches of agentic software at the root: discovery, orientation, and memory become stochastic considerations, not plumbing problems.

@@ -239,4 +239,4 @@ plurnk find "skill://plurnk/packages/**" --pattern "SchemeHandler"
 Point a Plurnk session at `skill://plurnk/packages/@plurnk/plurnk-mimetypes/SPEC.md` or `skill://plurnk/packages/@plurnk/plurnk-execs/SPEC.md`, and the model has the exact, version-matched framework contract and `.d.ts` types right in front of it—ready to scaffold, conformance-test, and package your new extension alongside you.
 
 With every operational, interactive, security, integration, and plugin surface of **Part III (*Plurnky Practices*)** now in our toolkit, we are ready to put the whole operating environment together.
-In **Part IV (*Plurnky Patterns*)**—beginning in @sec-contract-driven-plurnking—we move from individual surfaces to full-stack architectural recipes, engineering and operating **Funishments** end to end on Plurnk.
+In **Part IV (*Plurnky Patterns*)**—beginning in @sec-lazy-agentic-applications—we move from individual surfaces to full-stack application architecture, examining how **Funishments** builds a multi-actor product on top of Plurnk without touching context or harness plumbing.

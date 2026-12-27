@@ -46,7 +46,7 @@ book:
         - chapters/part-3-practices/19-plurnk-plugins.qmd
     - part: "Plurnky Patterns"
       chapters:
-        - chapters/part-4-patterns/20-contract-driven-plurnking.qmd
+        - chapters/part-4-patterns/20-lazy-agentic-applications.qmd
         - chapters/part-4-patterns/21-multi-actor-domain-architecture.qmd
         - chapters/part-4-patterns/22-narrow-domain-mcp-surfaces.qmd
         - chapters/part-4-patterns/23-obligation-ux-and-choreography.qmd
