@@ -48,8 +48,9 @@ book:
       chapters:
         - chapters/part-4-patterns/20-lazy-agentic-applications.qmd
         - chapters/part-4-patterns/21-multi-actor-domain-architecture.qmd
-        - chapters/part-4-patterns/22-narrow-domain-mcp-surfaces.qmd
-        - chapters/part-4-patterns/23-obligation-ux-and-choreography.qmd
+        - chapters/part-4-patterns/22-deep-skills.qmd
+        - chapters/part-4-patterns/23-narrow-domain-mcp-surfaces.qmd
+        - chapters/part-4-patterns/24-obligation-ux-and-choreography.qmd
 
   appendices:
     - appendices/a-isa-cli-slash-reference.qmd

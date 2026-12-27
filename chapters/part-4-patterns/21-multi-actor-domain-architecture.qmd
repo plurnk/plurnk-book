@@ -152,5 +152,5 @@ Check what that thin route gives **Funishments** automatically:
 - **Browser `ETag` caching:** Forwarding `If-None-Match` and `ETag` turns repeated merit-badge figure loads across `/chat` and `/play/:alias` into zero-byte `304 Not Modified` responses.
 - **Active-content sandboxing:** SVG and HTML entries carry `X-Content-Type-Options: nosniff` (and `Content-Security-Policy: sandbox` / attachment disposition on `plurnk-service`'s own `/entries` route) so agent-authored diagrams can never execute scripts inside your application's origin.
 
-With multi-actor logins, bilateral task permissions, per-Scout coaching isolation, and media streaming running cleanly on Plurnk, **Scoutmaster Gookie** needs one capability Plurnk intentionally *cannot* build in: domain-specific hands to author **Funishments**'s interactive **Play** decks and issue auditable household rewards.
-In @sec-narrow-domain-mcp, we build **Funishments**'s razor-thin domain `/mcp` server and Magic Markdown study engine.
+With multi-actor logins, bilateral task permissions, per-Scout coaching isolation, and media streaming running cleanly on Plurnk, **Scoutmaster Gookie** needs encyclopedic mastery over every rank, special award, and merit badge before she authors a single lesson.
+In @sec-deep-skills, we package that entire quarter-gigabyte illustrated library as a zero-RAG **Deep Skill** (`skill://scouts/`), before building **Funishments**'s narrow domain `/mcp` hands in @sec-narrow-domain-mcp.

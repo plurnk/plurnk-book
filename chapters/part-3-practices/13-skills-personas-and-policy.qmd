@@ -77,6 +77,7 @@ plurnk skills add play funishments:///skills/play
 
 Notice what happens when you attach a Git or MCP skill: Plurnk records the exact Git commit hash or SHA-256 content digest at admission.
 If an upstream repository moves a tag or a remote server quietly mutates a skill behind your back, Plurnk refuses the drifted source cleanly until you explicitly run `plurnk skills replace`—preventing silent supply-chain prompt drift across your workspaces.
+Beyond compact procedural playbooks like `$play`, `skill://` directories scale cleanly up to multi-hundred-megabyte illustrated reference libraries that replace external vector-RAG pipelines altogether—a pattern we call **Deep Skills** and unpack end to end in @sec-deep-skills.
 
 ## Personas: Identity, Ceilings, and Actor Isolation {#sec-personas}
 
