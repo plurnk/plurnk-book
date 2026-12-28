@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- **Reader PDF Cleanup:** Removed the redundant prepended front-cover page from `Practicing-Plurnk.pdf` so the downloadable `7" × 10"` PDF opens directly onto the illustrated Syrian hamster Title Page (`Page i`) followed by Copyright & Disclaimers (`Page ii`), preserving exact `180`-page recto/verso parity.
+
 ## 1.0.0
 
 First Edition of ***Practicing Plurnk: Building Agentic Solutions with Plurnk*** by Matt Parrott.

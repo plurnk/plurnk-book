@@ -34,11 +34,9 @@ const REQUIRED_FILES = [
   "cover/hamster-woodcut.png",
   "cover/cover-ebook.png",
   "cover/kindle-cover.typ",
-  "cover/reader-cover.typ",
   "cover/kdp-print-cover.typ",
   "cover/kdp-hardcover-cover.typ",
   "scripts/sanitize-epub.py",
-  "scripts/prepend-pdf-cover.py",
   "scripts/build-skill.mjs",
   "scripts/publish-skill-branch.mjs",
   "scripts/release.mjs",
@@ -289,7 +287,7 @@ function inspectPdfGeometry(pdfPath) {
   return { pages, boxes };
 }
 
-// 6. KDP 7" x 10" interior PDF trim verification, private _book/kdp/ masters, & covered reader PDF
+// 6. KDP 7" x 10" interior PDF trim verification & private _book/kdp/ wrap cover masters
 const kdpDir = path.join(ROOT, "_book", "kdp");
 mkdirSync(kdpDir, { recursive: true });
 const kdpInteriorOut = path.join(
@@ -298,7 +296,7 @@ const kdpInteriorOut = path.join(
 );
 copyFileSync(pdfOut, kdpInteriorOut);
 
-const interiorPdf = inspectPdfGeometry(kdpInteriorOut);
+const interiorPdf = inspectPdfGeometry(pdfOut);
 const interiorPages = interiorPdf.pages;
 for (const box of interiorPdf.boxes) {
   assert.equal(
@@ -316,49 +314,6 @@ assert.ok(
   interiorPages >= 100,
   `Expected >= 100 KDP interior pages, got ${interiorPages}`,
 );
-
-// Prepend 7" x 10" vector front cover onto public reader _book/Practicing-Plurnk.pdf
-const readerCoverOut = path.join(kdpDir, "Practicing-Plurnk-Reader-Cover.pdf");
-const readerCoverRes = spawnSync(
-  "quarto",
-  [
-    "typst",
-    "compile",
-    path.join(ROOT, "cover", "reader-cover.typ"),
-    readerCoverOut,
-  ],
-  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-);
-assert.equal(
-  readerCoverRes.status,
-  0,
-  `Reader front cover compile failed:\n${readerCoverRes.stderr ?? ""}`,
-);
-const prependRes = spawnSync(
-  "python3",
-  [
-    path.join(ROOT, "scripts", "prepend-pdf-cover.py"),
-    readerCoverOut,
-    kdpInteriorOut,
-    pdfOut,
-  ],
-  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-);
-assert.equal(
-  prependRes.status,
-  0,
-  `Prepending reader cover onto PDF failed:\n${prependRes.stderr ?? ""}`,
-);
-const readerPdf = inspectPdfGeometry(pdfOut);
-assert.equal(
-  readerPdf.pages,
-  interiorPages + 1,
-  `Expected reader PDF to have ${interiorPages + 1} pages (1 front cover + ${interiorPages} interior), got ${readerPdf.pages}`,
-);
-for (const box of readerPdf.boxes) {
-  assert.equal(box.widthPts, 504, `Expected 504pt width in reader PDF, got ${box.widthPts}pt`);
-  assert.equal(box.heightPts, 720, `Expected 720pt height in reader PDF, got ${box.heightPts}pt`);
-}
 
 const kdpCoverOut = path.join(kdpDir, "Practicing-Plurnk-KDP-Cover.pdf");
 const coverRes = spawnSync(

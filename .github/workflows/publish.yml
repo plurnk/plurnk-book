@@ -31,9 +31,9 @@ jobs:
         with:
           version: "1.11.10"
 
-      - name: Install Quarto headless shell and Python PDF/image libraries
+      - name: Install Quarto headless shell and Python Pillow
         run: |
-          sudo apt-get update && sudo apt-get install -y python3-pil python3-pypdf
+          sudo apt-get update && sudo apt-get install -y python3-pil
           quarto install chrome-headless-shell --no-prompt
 
       - name: Verify contracts and render HTML, PDFs, EPUB3, and plurnk-book Deep Skill
