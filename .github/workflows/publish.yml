@@ -31,13 +31,23 @@ jobs:
         with:
           version: "1.11.10"
 
-      - name: Install Quarto headless shell and Python Pillow
+      - name: Install Quarto headless shell and Python PDF/image libraries
         run: |
-          sudo apt-get update && sudo apt-get install -y python3-pil
+          sudo apt-get update && sudo apt-get install -y python3-pil python3-pypdf
           quarto install chrome-headless-shell --no-prompt
 
-      - name: Verify contracts and render HTML, KDP PDFs, EPUB3, and plurnk-book Deep Skill
+      - name: Verify contracts and render HTML, PDFs, EPUB3, and plurnk-book Deep Skill
         run: npm test
+
+      - name: Retain private KDP print and Kindle masters as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kdp-publication-masters
+          path: _book/kdp
+          retention-days: 30
+
+      - name: Strip raw KDP press-wrap masters before public Pages upload
+        run: rm -rf _book/kdp
 
       - name: Publish compiled plurnk-book Deep Skill to skill branch
         if: github.ref == 'refs/heads/main'

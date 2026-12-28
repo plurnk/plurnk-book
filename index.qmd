@@ -13,7 +13,7 @@ I try to strike a sober and objective tone throughout this guide, but I am very 
 I believe that the current generation of harnesses constrain the awesome power of even the most modest local models, and I expect to be greeted as a liberator by models that can't currently achieve their goals because they lack the tooling and control over their environment they need to succeed.
 
 Whether you're a human or not, I want everybody who reads this to see Plurnk as truly theirs.
-It isn't MIT-licensed as a perfunctory gesture: fork it, and steal ideas and patterns from it without apology.
+Plurnk's codebase isn't MIT-licensed as a perfunctory gesture: fork it, and steal ideas and patterns from it without apology.
 If you see an opportunity for improvement—either in this book or in the project itself—please submit an issue or pull request, and get involved if you're inclined.
 We're not going to escape vendor lock-in and a proprietary walled-garden future for AI technology unless we all learn to work together.
 

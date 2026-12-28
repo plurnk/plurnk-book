@@ -8,6 +8,21 @@ The complete book is freely readable online; purchasing a print or Kindle editio
 
 See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and build specification.
 
+## Mount as an Agent Skill (`skill://plurnk-book/`)
+
+Every push compiles the manuscript into a four-tier progressive-disclosure **Deep Skill** (`130` `#sec-*` anchors and `97` JSONPath-indexed concepts in `catalog.json`) on the `skill` branch:
+
+```sh
+# Attach to a Plurnk workspace:
+plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill
+
+# Enable daemon-wide across Plurnk workspaces:
+plurnk daemon skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill
+
+# Install into ~/.agents/skills/ for any Agent Skills-compatible harness:
+git clone -b skill --depth 1 https://github.com/plurnk/plurnk-book.git ~/.agents/skills/plurnk-book
+```
+
 ## Structure
 
 - **Part I — Plurnky Principles:** Overview tour, Perpetual Context vs. compaction, and defending the VM while standardizing boundaries.
@@ -21,19 +36,19 @@ See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and
 Requires [Quarto](https://quarto.org/) (bundles Pandoc and Typst) and Node.js 26+:
 
 ```sh
-npm test              # contract lint + HTML, 7x10 KDP PDF + full-wrap cover, and Kindle EPUB3 render
+npm test              # contract lint + HTML, covered reader PDF, KDP masters, EPUB3, and Deep Skill
 npm run build:cover   # re-compile 1600x2560 Kindle/EPUB cover PNG from cover/kindle-cover.typ
+npm run release       # push signed v<version> tag & publish GitHub Release (PDF, EPUB3, Deep Skill, SHA256SUMS)
 npm run preview       # live-reloading local web preview
 ```
 
-Rendered deliverables land in `_book/` (untracked) and deploy automatically to GitHub Pages via GitHub Actions on pushes mirrored to `github/main`:
+Rendered deliverables land in `_book/` (untracked). Public reader editions deploy automatically to GitHub Pages on pushes mirrored to `github/main`, while raw KDP POD press masters (`_book/kdp/`) are retained privately as a CI workflow artifact and stripped before Pages upload:
 
 - `_book/index.html` — Searchable web book edition.
-- `_book/Practicing-Plurnk.pdf` — Amazon KDP `7" × 10"` No-Bleed B&W print interior (shared by Paperback and Hardcover).
-- `_book/Practicing-Plurnk-KDP-Cover.pdf` — Parameterized `300 DPI` full-wrap `7" × 10"` paperback cover sized automatically to the rendered interior page count.
-- `_book/Practicing-Plurnk-KDP-Hardcover-Cover.pdf` — Parameterized `300 DPI` case-laminate `7" × 10"` hardcover wrap cover (`15 mm` turn-in, `10 mm` spine hinges).
-- `_book/Practicing-Plurnk.epub` & `_book/Practicing-Plurnk-Kindle-Cover.jpg` — KDP-sanitized Kindle EPUB3 e-book and `1600 × 2560` `300 DPI` RGB JPEG wood-engraved Syrian hamster cover.
-- `_book/skills/plurnk-book/` & `_book/plurnk-book-skill.tar.gz` — Four-tier progressive-disclosure **Deep Skill** (`skill://plurnk-book/`), also published automatically on push to the `skill` branch (`plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill`) and exported via `@plurnk/plurnk-book/skill`.
+- `_book/Practicing-Plurnk.pdf` — Reader `7" × 10"` PDF (front cover prepended + `180` interior pages with Back-of-Book Index; linked in the web navbar and attached to GitHub Releases).
+- `_book/Practicing-Plurnk.epub` — Universal & KDP-sanitized EPUB3 e-book with wood-engraved Syrian hamster cover (linked in the web navbar and attached to GitHub Releases).
+- `_book/skills/plurnk-book/` & `_book/plurnk-book-skill.tar.gz` — Four-tier progressive-disclosure **Deep Skill** (`skill://plurnk-book/`), updated on push on the `skill` branch (`plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill`) and attached to GitHub Releases.
+- `_book/kdp/` *(private CI artifact only)* — Coverless `180`-page KDP print interior (`Practicing-Plurnk-KDP-Interior.pdf`), parameterized `300 DPI` Paperback (`Practicing-Plurnk-KDP-Cover.pdf`) and Case-Laminate Hardcover (`Practicing-Plurnk-KDP-Hardcover-Cover.pdf`) wrap covers, and `1600 × 2560` RGB JPEG Kindle cover.
 
 ## Remotes
 

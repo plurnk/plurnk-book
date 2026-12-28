@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,6 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REQUIRED_FILES = [
   "SPEC.md",
   "README.md",
+  "CHANGELOG.md",
   "AGENTS.md",
   "LICENSE",
   "LICENSE-PROSE",
@@ -26,11 +34,14 @@ const REQUIRED_FILES = [
   "cover/hamster-woodcut.png",
   "cover/cover-ebook.png",
   "cover/kindle-cover.typ",
+  "cover/reader-cover.typ",
   "cover/kdp-print-cover.typ",
   "cover/kdp-hardcover-cover.typ",
   "scripts/sanitize-epub.py",
+  "scripts/prepend-pdf-cover.py",
   "scripts/build-skill.mjs",
   "scripts/publish-skill-branch.mjs",
+  "scripts/release.mjs",
   ".github/workflows/publish.yml",
 ];
 
@@ -168,7 +179,7 @@ for (const rel of declaredQmds) {
   checkFenceBalance(rel, content);
 }
 
-for (const mdRel of ["SPEC.md", "README.md", "AGENTS.md"]) {
+for (const mdRel of ["SPEC.md", "README.md", "CHANGELOG.md", "AGENTS.md"]) {
   const content = readFileSync(path.join(ROOT, mdRel), "utf8");
   assert.doesNotMatch(
     content,
@@ -252,11 +263,12 @@ assert.equal(
 const kindleCoverJpg = path.join(
   ROOT,
   "_book",
+  "kdp",
   "Practicing-Plurnk-Kindle-Cover.jpg",
 );
 assert.ok(
   existsSync(kindleCoverJpg),
-  "Missing rendered _book/Practicing-Plurnk-Kindle-Cover.jpg",
+  "Missing rendered _book/kdp/Practicing-Plurnk-Kindle-Cover.jpg",
 );
 
 function inspectPdfGeometry(pdfPath) {
@@ -277,8 +289,16 @@ function inspectPdfGeometry(pdfPath) {
   return { pages, boxes };
 }
 
-// 6. KDP 7" x 10" interior PDF trim verification & parameterized full-wrap cover build
-const interiorPdf = inspectPdfGeometry(pdfOut);
+// 6. KDP 7" x 10" interior PDF trim verification, private _book/kdp/ masters, & covered reader PDF
+const kdpDir = path.join(ROOT, "_book", "kdp");
+mkdirSync(kdpDir, { recursive: true });
+const kdpInteriorOut = path.join(
+  kdpDir,
+  "Practicing-Plurnk-KDP-Interior.pdf",
+);
+copyFileSync(pdfOut, kdpInteriorOut);
+
+const interiorPdf = inspectPdfGeometry(kdpInteriorOut);
 const interiorPages = interiorPdf.pages;
 for (const box of interiorPdf.boxes) {
   assert.equal(
@@ -297,7 +317,50 @@ assert.ok(
   `Expected >= 100 KDP interior pages, got ${interiorPages}`,
 );
 
-const kdpCoverOut = path.join(ROOT, "_book", "Practicing-Plurnk-KDP-Cover.pdf");
+// Prepend 7" x 10" vector front cover onto public reader _book/Practicing-Plurnk.pdf
+const readerCoverOut = path.join(kdpDir, "Practicing-Plurnk-Reader-Cover.pdf");
+const readerCoverRes = spawnSync(
+  "quarto",
+  [
+    "typst",
+    "compile",
+    path.join(ROOT, "cover", "reader-cover.typ"),
+    readerCoverOut,
+  ],
+  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+);
+assert.equal(
+  readerCoverRes.status,
+  0,
+  `Reader front cover compile failed:\n${readerCoverRes.stderr ?? ""}`,
+);
+const prependRes = spawnSync(
+  "python3",
+  [
+    path.join(ROOT, "scripts", "prepend-pdf-cover.py"),
+    readerCoverOut,
+    kdpInteriorOut,
+    pdfOut,
+  ],
+  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+);
+assert.equal(
+  prependRes.status,
+  0,
+  `Prepending reader cover onto PDF failed:\n${prependRes.stderr ?? ""}`,
+);
+const readerPdf = inspectPdfGeometry(pdfOut);
+assert.equal(
+  readerPdf.pages,
+  interiorPages + 1,
+  `Expected reader PDF to have ${interiorPages + 1} pages (1 front cover + ${interiorPages} interior), got ${readerPdf.pages}`,
+);
+for (const box of readerPdf.boxes) {
+  assert.equal(box.widthPts, 504, `Expected 504pt width in reader PDF, got ${box.widthPts}pt`);
+  assert.equal(box.heightPts, 720, `Expected 720pt height in reader PDF, got ${box.heightPts}pt`);
+}
+
+const kdpCoverOut = path.join(kdpDir, "Practicing-Plurnk-KDP-Cover.pdf");
 const coverRes = spawnSync(
   "quarto",
   [
@@ -317,7 +380,7 @@ assert.equal(
 );
 assert.ok(
   existsSync(kdpCoverOut),
-  "Missing rendered _book/Practicing-Plurnk-KDP-Cover.pdf",
+  "Missing rendered _book/kdp/Practicing-Plurnk-KDP-Cover.pdf",
 );
 
 const coverPdf = inspectPdfGeometry(kdpCoverOut);
@@ -334,8 +397,7 @@ assert.equal(
 );
 
 const kdpHardcoverOut = path.join(
-  ROOT,
-  "_book",
+  kdpDir,
   "Practicing-Plurnk-KDP-Hardcover-Cover.pdf",
 );
 const hardcoverRes = spawnSync(
@@ -357,7 +419,7 @@ assert.equal(
 );
 assert.ok(
   existsSync(kdpHardcoverOut),
-  "Missing rendered _book/Practicing-Plurnk-KDP-Hardcover-Cover.pdf",
+  "Missing rendered _book/kdp/Practicing-Plurnk-KDP-Hardcover-Cover.pdf",
 );
 const hardcoverPdf = inspectPdfGeometry(kdpHardcoverOut);
 assert.equal(

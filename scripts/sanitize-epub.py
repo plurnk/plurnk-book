@@ -18,7 +18,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 EPUB_PATH = ROOT / "_book" / "Practicing-Plurnk.epub"
 COVER_PNG = ROOT / "cover" / "cover-ebook.png"
-COVER_JPG = ROOT / "_book" / "Practicing-Plurnk-Kindle-Cover.jpg"
+KDP_DIR = ROOT / "_book" / "kdp"
+COVER_JPG = KDP_DIR / "Practicing-Plurnk-Kindle-Cover.jpg"
 
 
 def populate_figure_alt(xhtml: str) -> str:
@@ -114,11 +115,14 @@ def main() -> None:
         if os.path.exists(tmp_name):
             os.unlink(tmp_name)
 
-    # Generate exact 1600x2560 300-DPI baseline RGB JPEG cover for KDP Kindle cover upload.
+    # Generate exact 1600x2560 300-DPI baseline RGB JPEG cover for KDP Kindle cover upload,
+    # and stage a copy of the sanitized EPUB inside _book/kdp/ alongside print masters.
+    KDP_DIR.mkdir(parents=True, exist_ok=True)
     im = Image.open(COVER_PNG).convert("RGB")
     if im.size != (1600, 2560):
         im = im.resize((1600, 2560), Image.Resampling.LANCZOS)
     im.save(COVER_JPG, "JPEG", quality=95, dpi=(300, 300), progressive=False, optimize=True)
+    (KDP_DIR / "Practicing-Plurnk.epub").write_bytes(EPUB_PATH.read_bytes())
 
 
 if __name__ == "__main__":
