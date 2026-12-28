@@ -7,14 +7,16 @@ project:
 book:
   title: "Practicing Plurnk"
   subtitle: "Building Agentic Solutions with Plurnk"
-  author: "Plurnk Contributors"
+  author: "Matt Parrott"
+  date: "2027-01-01"
   output-file: "Practicing-Plurnk"
+  cover-image: cover/cover-ebook.png
   search: true
   repo-url: https://github.com/plurnk/plurnk-book
   downloads: [pdf, epub]
   page-navigation: true
   page-footer:
-    left: "Practicing Plurnk — Prose: CC BY-NC-ND 4.0 · Code: MIT"
+    left: "Practicing Plurnk — © Matt Parrott · Prose: CC BY-NC-ND 4.0 · Code: MIT"
     right: "Source & issues: github.com/plurnk/plurnk-book"
 
   chapters:
@@ -56,6 +58,7 @@ book:
     - appendices/a-isa-cli-slash-reference.qmd
     - appendices/b-configuration-catalog.qmd
     - appendices/c-glossary-of-plurnkisms.qmd
+    - appendices/d-colophon-and-author.qmd
 
 code-annotations: below
 
@@ -75,13 +78,14 @@ format:
   typst:
     toc: true
     toc-depth: 2
-    fig-width: 5.2
+    fig-width: 5.1
     section-numbering: "1.1"
     fontsize: 10pt
     linestretch: 1.15
-    linkcolor: "#7a1632"
-    citecolor: "#7a1632"
-    filecolor: "#7a1632"
+    template-partials:
+      - theme/typst-show.typ
+    filters:
+      - theme/kdp-index.lua
     include-in-header:
       file: theme/plurnk-print.typ
     include-before-body:
@@ -90,3 +94,6 @@ format:
     toc: true
     toc-depth: 2
     number-sections: true
+    cover-image: cover/cover-ebook.png
+    css: theme/plurnk-epub.css
+    fig-dpi: 300

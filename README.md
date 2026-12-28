@@ -12,18 +12,24 @@ See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and
 - **Part II — Plurnky Paradigms:** The Plurnk Environment (`model` / `client` / `_plurnk`, workspaces, sessions, turns, loops, log, single `mcp` envelope + RENO), The Plurnk Primitives (URI namespaces, resource/curation verbs, ranges, 6 pattern dialects), The Plurnk Subsystems (executors, workspace subsystems, proposals & scopes), and The Plurnk Messaging Model (Open Messages, `send`/`wait`/`done`/`fail`, `work`/`fork`/`bare`).
 - **Part III — Plurnky Practices:** Installing, supervising, and configuring Plurnk; wielding Command-Line Plurnk, Plurnk Term, Web & Desktop (`plurnk-web`, `plurnk-omarchy`), and `AGENTS.md` / `SKILL.md` / `PERSONA.md`; programmable Application Runtime (`/acp` & `plurnkbot`), Notifications/Streams/Schedules, Journaling/Rollback/Telemetry (`rewind`, `share --requiem`, `OTEL_*`), Securing & Hardening Plurnk, Integrations (`http(s)`/multimodal URIs, `MCP`, editors), and Plugins & Extensions (`mimetype`, `exec`, `scheme`, `provider`, `module`).
 - **Part IV — Plurnky Patterns:** Architectural recipes and end-to-end tutorials built around *Funishments*: lazy agentic application topology, personas, permissions, and actors (three-role tenancy, SCIM actors, & confined `PERSONA.md`), Deep Skills (zero-RAG domain corpora & EXIF figures), narrow domain `/mcp` surfaces, and calm obligation-driven UX & social rooms.
-- **Appendices:** ISA / CLI / Slash-Command Reference, Configuration Catalog, and the Glossary of Plurnkisms.
+- **Appendices & Back Matter:** ISA / CLI / Slash-Command Reference, Configuration Catalog, Glossary of Plurnkisms, About the Author & Colophon, and an automated Back-of-Book Index (print edition).
 
 ## Build & Verify
 
 Requires [Quarto](https://quarto.org/) (bundles Pandoc and Typst) and Node.js 26+:
 
 ```sh
-npm test          # contract lint + full HTML, Typst PDF, and EPUB3 render
-npm run preview   # live-reloading local web preview
+npm test              # contract lint + HTML, 7x10 KDP PDF + full-wrap cover, and Kindle EPUB3 render
+npm run build:cover   # re-compile 1600x2560 Kindle/EPUB cover PNG from cover/kindle-cover.typ
+npm run preview       # live-reloading local web preview
 ```
 
-Rendered outputs land in `_book/` (untracked) and deploy automatically to GitHub Pages via GitHub Actions on pushes mirrored to `github/main`.
+Rendered deliverables land in `_book/` (untracked) and deploy automatically to GitHub Pages via GitHub Actions on pushes mirrored to `github/main`:
+
+- `_book/index.html` — Searchable web book edition.
+- `_book/Practicing-Plurnk.pdf` — Amazon KDP / IngramSpark `7" × 10"` No-Bleed B&W print interior.
+- `_book/Practicing-Plurnk-KDP-Cover.pdf` — Parameterized `300 DPI` full-wrap `7" × 10"` paperback cover sized automatically to the rendered interior page count.
+- `_book/Practicing-Plurnk.epub` — Kindle-ready EPUB3 e-book with `1600 × 2560` wood-engraved Syrian hamster cover.
 
 ## Remotes
 

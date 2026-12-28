@@ -1,0 +1,46 @@
+/* Kindle / EPUB3 E-Ink & Responsive Typography for Practicing Plurnk */
+body {
+  line-height: 1.5;
+}
+
+pre, code {
+  font-family: monospace;
+  font-size: 0.88em;
+}
+
+pre {
+  padding: 0.65em 0.8em;
+  border: 1px solid #d0d4d9;
+  border-radius: 3px;
+  background-color: #f6f7f8;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.88em;
+}
+
+th, td {
+  border-bottom: 1px solid #d4d7dc;
+  padding: 0.4em 0.45em;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th {
+  border-bottom: 2px solid #222;
+  font-weight: bold;
+}
+
+div.callout {
+  border-left: 3px solid #7a1632;
+  padding: 0.5em 0.85em;
+  margin: 1em 0;
+  background-color: #faf9f7;
+}

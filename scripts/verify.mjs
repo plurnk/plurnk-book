@@ -20,6 +20,13 @@ const REQUIRED_FILES = [
   "theme/plurnk-dark.scss",
   "theme/plurnk-print.typ",
   "theme/plurnk-body.typ",
+  "theme/typst-show.typ",
+  "theme/kdp-index.lua",
+  "theme/plurnk-epub.css",
+  "cover/hamster-woodcut.png",
+  "cover/cover-ebook.png",
+  "cover/kindle-cover.typ",
+  "cover/kdp-print-cover.typ",
   ".github/workflows/publish.yml",
 ];
 
@@ -98,8 +105,8 @@ const declaredQmds = [...quartoYml.matchAll(/^\s*-\s+([^\s#]+\.qmd)\s*$/gm)].map
 );
 assert.equal(
   declaredQmds.length,
-  28,
-  `Expected 28 .qmd entries in _quarto.yml (Preface + 24 chapters + 3 appendices), found ${declaredQmds.length}`,
+  29,
+  `Expected 29 .qmd entries in _quarto.yml (Preface + 24 chapters + 4 appendices/back-matter), found ${declaredQmds.length}`,
 );
 
 const diskQmds = walkFiles(ROOT, (f) => f.endsWith(".qmd")).sort();
@@ -224,6 +231,80 @@ assert.deepEqual(
   "Rendered EPUB does not start with ZIP magic header",
 );
 
+function inspectPdfGeometry(pdfPath) {
+  const raw = readFileSync(pdfPath, "latin1");
+  const counts = [
+    ...raw.matchAll(/\/Type\s*\/Pages\b[\s\S]{0,240}?\/Count\s+(\d+)/g),
+  ].map((m) => Number(m[1]));
+  const pageNodes = (raw.match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length;
+  const pages = counts.length > 0 ? Math.max(...counts) : pageNodes;
+  assert.ok(pages > 0, `Could not parse page count from ${pdfPath}`);
+
+  const boxes = [
+    ...raw.matchAll(
+      /\/MediaBox\s*\[\s*0(?:\.0+)?\s+0(?:\.0+)?\s+([0-9.]+)\s+([0-9.]+)\s*\]/g,
+    ),
+  ].map((m) => ({ widthPts: Number(m[1]), heightPts: Number(m[2]) }));
+  assert.ok(boxes.length > 0, `Could not parse /MediaBox from ${pdfPath}`);
+  return { pages, boxes };
+}
+
+// 6. KDP 7" x 10" interior PDF trim verification & parameterized full-wrap cover build
+const interiorPdf = inspectPdfGeometry(pdfOut);
+const interiorPages = interiorPdf.pages;
+for (const box of interiorPdf.boxes) {
+  assert.equal(
+    box.widthPts,
+    504,
+    `Expected 7.00in (504pt) KDP trim width on every page, got ${box.widthPts}pt`,
+  );
+  assert.equal(
+    box.heightPts,
+    720,
+    `Expected 10.00in (720pt) KDP trim height on every page, got ${box.heightPts}pt`,
+  );
+}
+assert.ok(
+  interiorPages >= 100,
+  `Expected >= 100 KDP interior pages, got ${interiorPages}`,
+);
+
+const kdpCoverOut = path.join(ROOT, "_book", "Practicing-Plurnk-KDP-Cover.pdf");
+const coverRes = spawnSync(
+  "quarto",
+  [
+    "typst",
+    "compile",
+    "--input",
+    `pages=${interiorPages}`,
+    path.join(ROOT, "cover", "kdp-print-cover.typ"),
+    kdpCoverOut,
+  ],
+  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+);
+assert.equal(
+  coverRes.status,
+  0,
+  `KDP full-wrap cover compile failed:\n${coverRes.stderr ?? ""}`,
+);
+assert.ok(
+  existsSync(kdpCoverOut),
+  "Missing rendered _book/Practicing-Plurnk-KDP-Cover.pdf",
+);
+
+const coverPdf = inspectPdfGeometry(kdpCoverOut);
+assert.equal(coverPdf.pages, 1, "KDP full-wrap cover PDF must be a single spread page");
+const expectedCoverWidthPts = (14.25 + interiorPages * 0.002252) * 72;
+assert.ok(
+  Math.abs(coverPdf.boxes[0].widthPts - expectedCoverWidthPts) < 0.1,
+  `Expected KDP wrap cover width ${expectedCoverWidthPts.toFixed(2)}pt for ${interiorPages} pages, got ${coverPdf.boxes[0].widthPts}pt`,
+);
+assert.equal(
+  coverPdf.boxes[0].heightPts,
+  738,
+  `Expected KDP wrap cover height 738pt (10.25in with bleed), got ${coverPdf.boxes[0].heightPts}pt`,
+);
+
 console.log(
-  "Verification passed: contracts valid and HTML, Typst PDF, and EPUB3 built cleanly.",
+  `Verification passed: contracts valid; HTML, 7x10 KDP PDF (${interiorPages} pp + wrap cover), and Kindle EPUB3 built cleanly.`,
 );

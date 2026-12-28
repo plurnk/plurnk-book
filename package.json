@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "quarto render",
+    "build:cover": "quarto typst compile --ppi 300 cover/kindle-cover.typ cover/cover-ebook.png",
     "clean": "rm -rf _book .quarto",
     "preview": "quarto preview",
     "test": "node scripts/verify.mjs",

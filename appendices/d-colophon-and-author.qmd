@@ -1,0 +1,15 @@
+# About the Author and Colophon {#sec-about-and-colophon .unnumbered}
+
+## About the Author {.unnumbered}
+
+**Matt Parrott** is the creator of Plurnk and Funishments and the founder of PossumTech Laboratories.
+A lifelong Linux geek and independent systems engineer based in Indiana, he spent part of his youth working on automotive factory lines—an experience that left him permanently partial to clean production discipline, pulling the cord on root-cause defects rather than working around them, and keeping contracts unmistakable across boundaries.
+When not hacking on agentic virtual machines or arguing with language models, he homeschools his daughters alongside his wife.
+
+## Colophon {.unnumbered}
+
+The animal on the cover of *Practicing Plurnk* is a Syrian hamster (*Mesocricetus auratus*), rendered in nineteenth-century natural-history wood-engraving style in memory of **Gookie**—the Parrott family hamster who inspired **Scoutmaster Gookie** and *Troop Rainbow Bridge* in **Funishments**.
+Native to the arid steppes and agricultural fields of northern Syria and southern Turkey, Syrian hamsters are solitary, meticulous burrowers capable of pouching remarkable volumes of provisions and reorganizing their underground larders nightly so nothing essential goes to waste—a fitting mascot for model-owned context curation.
+
+This book is written in single-source Markdown and built with **Quarto** and **Typst** across its open-source Web (`https://plurnk.github.io/plurnk-book`), Kindle EPUB3, and `7 × 10` print editions.
+Body text is set in **Libertinus Serif**, code listings and URI expressions are set in **DejaVu Sans Mono**, and architectural diagrams are compiled directly from declarative Mermaid definitions.
