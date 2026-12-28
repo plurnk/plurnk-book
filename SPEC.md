@@ -48,7 +48,7 @@ The book comprises a Preface (`index.qmd`), four alliterative Parts (24 chapters
 
 - **Single-source engine:** Quarto (`_quarto.yml`, `project.type: book`) rendering Markdown (`.qmd`) into three outputs:
   1. `html` — Searchable responsive web book (`theme/plurnk-light.scss`, `theme/plurnk-dark.scss`) deployed to GitHub Pages via `.github/workflows/publish.yml` (`actions/upload-pages-artifact` + `actions/deploy-pages`, with no `gh-pages` branch).
-  2. `typst` — Amazon KDP / IngramSpark trade-trim (`7in × 10in`, No-Bleed B&W interior with embedded fonts, Roman front-matter pagination, Copyright/Disclaimers page, and automated Back-of-Book Index) print-edition PDF (`theme/typst-show.typ`, `theme/kdp-index.lua`), paired with a parameterized full-wrap `300 DPI` cover (`cover/kdp-print-cover.typ`).
+  2. `typst` — Amazon KDP trade-trim (`7in × 10in`, No-Bleed B&W interior with embedded fonts, Roman front-matter pagination, Copyright/Disclaimers page, and automated Back-of-Book Index) print-edition PDF (`theme/typst-show.typ`, `theme/kdp-index.lua`), paired with a parameterized full-wrap `300 DPI` cover (`cover/kdp-print-cover.typ`).
   3. `epub` — Kindle-ready EPUB3 e-book (`cover/cover-ebook.png` wood-engraved Syrian hamster cover + `theme/plurnk-epub.css`) linked alongside the PDF from the web edition navbar.
 - **Verification gate (`npm test`):** Executes `scripts/verify.mjs`, asserting:
   1. Presence and non-emptiness of `SPEC.md`, `LICENSE`, `LICENSE-PROSE`, `LICENSE-CODE`, `_quarto.yml`, and `.github/workflows/publish.yml`.

@@ -392,7 +392,7 @@
       columns: (1fr, auto),
       align: (left + bottom, right + bottom),
       text(size: 13.5pt, weight: "bold")[#author],
-      text(size: 10pt, style: "italic", fill: luma(65))[PossumTech Press],
+      text(size: 10pt, style: "italic", fill: luma(65))[First Edition],
     )
   ]
 
@@ -405,14 +405,14 @@
     by *#author*
 
     Copyright © 2027 Matt Parrott. Commercial print and eBook edition rights reserved. \
-    Published by PossumTech Laboratories, LLC (*PossumTech Press*). \
+    Independently published by Matt Parrott. \
     First Edition (aligned with Plurnk v14.6).
 
     *Open-Source Dual License:* The online manuscript prose, diagrams, and illustrations at `https://github.com/plurnk/plurnk-book` are licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`). All code listings, configuration snippets, and build scripts are licensed under the `MIT License`.
 
     *Trademarks & Non-Affiliation Notice:* Plurnk and Funishments are projects of PossumTech Laboratories, LLC. Unix is a registered trademark of The Open Group. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. Scouting America, Scouts BSA, Eagle Scout, Totin' Chip, Firem'n Chit, and Merit Badge titles are trademarks or registered trademarks of Scouting America. Roblox and Robux are registered trademarks of Roblox Corporation. All other product, company, and model names mentioned herein may be trademarks of their respective owners. This book is an independent technical publication and is neither affiliated with, sponsored by, nor endorsed by Scouting America, Roblox Corporation, or any other third-party trademark holder.
 
-    *Disclaimer of Warranty & Limitation of Liability:* While every precaution has been taken in the preparation of this book, the author and publisher make no representations or warranties with respect to the accuracy or completeness of the contents and specifically disclaim any implied warranties of merchantability or fitness for a particular purpose. Neither the author nor the publisher shall be liable for any loss of profit or any other commercial damages resulting from the use of the information or code contained herein.
+    *Disclaimer of Warranty & Limitation of Liability:* While every precaution has been taken in the preparation of this book, the author makes no representations or warranties with respect to the accuracy or completeness of the contents and specifically disclaims any implied warranties of merchantability or fitness for a particular purpose. The author shall not be liable for any loss of profit or any other commercial damages resulting from the use of the information or code contained herein.
 
     *Source Repository & Errata:* `https://github.com/plurnk/plurnk-book`
   ]

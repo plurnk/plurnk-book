@@ -49,11 +49,11 @@
   #line(length: 100%, stroke: 0.75pt + crimson)
   #v(12pt)
 
-  // Author & Imprint footer
+  // Author & Edition footer (Free-ISBN KDP compliant: no custom publisher imprint)
   #grid(
     columns: (1fr, auto),
     align: (left + bottom, right + bottom),
     text(size: 16pt, weight: "bold")[Matt Parrott],
-    text(size: 10.5pt, style: "italic", fill: luma(70))[PossumTech Press],
+    text(size: 10.5pt, style: "italic", fill: luma(70))[First Edition],
   )
 ]

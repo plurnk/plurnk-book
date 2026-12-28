@@ -13,3 +13,4 @@ Native to the arid steppes and agricultural fields of northern Syria and souther
 
 This book is written in single-source Markdown and built with **Quarto** and **Typst** across its open-source Web (`https://plurnk.github.io/plurnk-book`), Kindle EPUB3, and `7 × 10` print editions.
 Body text is set in **Libertinus Serif**, code listings and URI expressions are set in **DejaVu Sans Mono**, and architectural diagrams are compiled directly from declarative Mermaid definitions.
+While the web edition remains freely readable online, purchasing a print or Kindle edition directly supports ongoing open-source work on Plurnk and Funishments.

@@ -66,7 +66,7 @@
         align: (left + bottom, right + bottom),
         [
           #text(size: 9pt)[
-            *Matt Parrott* is the creator of Plurnk and founder of PossumTech Laboratories. Open-source web edition and code: `github.com/plurnk/plurnk-book`
+            *Matt Parrott* is the creator of Plurnk and founder of PossumTech Laboratories. Proceeds from this edition support open-source Plurnk development (`github.com/plurnk`).
           ]
           #v(6pt)
           #text(size: 8.5pt, fill: luma(95))[
@@ -156,7 +156,7 @@
         columns: (1fr, auto),
         align: (left + bottom, right + bottom),
         text(size: 17pt, weight: "bold")[Matt Parrott],
-        text(size: 11pt, style: "italic", fill: luma(70))[PossumTech Press],
+        text(size: 11pt, style: "italic", fill: luma(70))[First Edition],
       )
     ]
   ],
