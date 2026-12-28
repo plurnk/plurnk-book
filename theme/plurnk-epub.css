@@ -44,3 +44,24 @@ div.callout {
   margin: 1em 0;
   background-color: #faf9f7;
 }
+
+div.callout-title {
+  font-weight: bold;
+  margin-bottom: 0.3em;
+}
+
+figure {
+  margin: 1.2em 0;
+  text-align: center;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  font-size: 0.86em;
+  font-style: italic;
+  margin-top: 0.45em;
+}

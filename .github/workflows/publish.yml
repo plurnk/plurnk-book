@@ -31,8 +31,10 @@ jobs:
         with:
           version: "1.11.10"
 
-      - name: Install Quarto headless shell for diagram rendering
-        run: quarto install chrome-headless-shell --no-prompt
+      - name: Install Quarto headless shell and Python Pillow
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-pil
+          quarto install chrome-headless-shell --no-prompt
 
       - name: Verify contracts and render HTML, Typst PDF, and EPUB3
         run: npm test

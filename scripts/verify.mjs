@@ -27,6 +27,8 @@ const REQUIRED_FILES = [
   "cover/cover-ebook.png",
   "cover/kindle-cover.typ",
   "cover/kdp-print-cover.typ",
+  "cover/kdp-hardcover-cover.typ",
+  "scripts/sanitize-epub.py",
   ".github/workflows/publish.yml",
 ];
 
@@ -231,6 +233,27 @@ assert.deepEqual(
   "Rendered EPUB does not start with ZIP magic header",
 );
 
+// Sanitize Quarto EPUB3 for strict Amazon KDP Kindle ingestion & emit 1600x2560 300-DPI JPEG cover
+const sanitizeRes = spawnSync(
+  "python3",
+  [path.join(ROOT, "scripts", "sanitize-epub.py")],
+  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+);
+assert.equal(
+  sanitizeRes.status,
+  0,
+  `EPUB KDP sanitization failed:\n${sanitizeRes.stderr ?? ""}`,
+);
+const kindleCoverJpg = path.join(
+  ROOT,
+  "_book",
+  "Practicing-Plurnk-Kindle-Cover.jpg",
+);
+assert.ok(
+  existsSync(kindleCoverJpg),
+  "Missing rendered _book/Practicing-Plurnk-Kindle-Cover.jpg",
+);
+
 function inspectPdfGeometry(pdfPath) {
   const raw = readFileSync(pdfPath, "latin1");
   const counts = [
@@ -305,6 +328,49 @@ assert.equal(
   `Expected KDP wrap cover height 738pt (10.25in with bleed), got ${coverPdf.boxes[0].heightPts}pt`,
 );
 
+const kdpHardcoverOut = path.join(
+  ROOT,
+  "_book",
+  "Practicing-Plurnk-KDP-Hardcover-Cover.pdf",
+);
+const hardcoverRes = spawnSync(
+  "quarto",
+  [
+    "typst",
+    "compile",
+    "--input",
+    `pages=${interiorPages}`,
+    path.join(ROOT, "cover", "kdp-hardcover-cover.typ"),
+    kdpHardcoverOut,
+  ],
+  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+);
+assert.equal(
+  hardcoverRes.status,
+  0,
+  `KDP hardcover wrap cover compile failed:\n${hardcoverRes.stderr ?? ""}`,
+);
+assert.ok(
+  existsSync(kdpHardcoverOut),
+  "Missing rendered _book/Practicing-Plurnk-KDP-Hardcover-Cover.pdf",
+);
+const hardcoverPdf = inspectPdfGeometry(kdpHardcoverOut);
+assert.equal(
+  hardcoverPdf.pages,
+  1,
+  "KDP hardcover wrap cover PDF must be a single spread page",
+);
+const expectedHcWidthPts = ((395.6 + interiorPages * 0.0572 + 4.8) / 25.4) * 72;
+const expectedHcHeightPts = (290 / 25.4) * 72;
+assert.ok(
+  Math.abs(hardcoverPdf.boxes[0].widthPts - expectedHcWidthPts) < 0.2,
+  `Expected KDP hardcover wrap width ${expectedHcWidthPts.toFixed(2)}pt for ${interiorPages} pages, got ${hardcoverPdf.boxes[0].widthPts}pt`,
+);
+assert.ok(
+  Math.abs(hardcoverPdf.boxes[0].heightPts - expectedHcHeightPts) < 0.2,
+  `Expected KDP hardcover wrap height ${expectedHcHeightPts.toFixed(2)}pt, got ${hardcoverPdf.boxes[0].heightPts}pt`,
+);
+
 console.log(
-  `Verification passed: contracts valid; HTML, 7x10 KDP PDF (${interiorPages} pp + wrap cover), and Kindle EPUB3 built cleanly.`,
+  `Verification passed: contracts valid; HTML, 7x10 KDP PDF (${interiorPages} pp + paperback & hardcover covers), and KDP-sanitized Kindle EPUB3 built cleanly.`,
 );

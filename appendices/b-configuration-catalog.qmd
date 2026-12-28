@@ -89,7 +89,7 @@ Plurnk resolves configuration through one flat `KEY=VALUE` namespace evaluated i
 | `PLURNK_SERVICE_STATE_ROOT` | *Default: `$XDG_STATE_HOME/plurnk`.* Root directory for SQLite state and encrypted secrets |
 | `PLURNK_SERVICE_IDLE_EXIT_SEC` | *Default: `0` (off).* Seconds of active-client quiescence before hibernating (`plurnk.socket`) |
 | `PLURNK_SERVICE_PASSIVE_IDLE_EXIT_SEC` | *Default: `10`.* Grace window before emitting `service/hibernating` to `?passive=1` watchers |
-| `PLURNK_SERVICE_STORAGE_QUOTA_BYTES` | *Default: `-1` (auto).* Daemon storage cap (`PLURNK_SERVICE_WORKSPACE_QUOTA_BYTES` caps per workspace) |
+| `PLURNK_SERVICE_STORAGE_QUOTA_BYTES` | *Default: `-1` (auto).* Daemon storage cap (`..._WORKSPACE_QUOTA_BYTES` caps per workspace) |
 | `PLURNK_SERVICE_BUDGET_PRESSURE` | *Default: `80%`.* Context utilization threshold that raises curation notices to the model |
 | `OTEL_SERVICE_NAME` | *Default: daemon name.* Logical service identifier stamped on OpenTelemetry traces and metrics |
 | `OTEL_TRACES_EXPORTER` | *Default: unset (zero-cost no-op).* Set to `otlp` or `console` to activate span export |

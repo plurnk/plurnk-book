@@ -29,9 +29,10 @@ npm run preview       # live-reloading local web preview
 Rendered deliverables land in `_book/` (untracked) and deploy automatically to GitHub Pages via GitHub Actions on pushes mirrored to `github/main`:
 
 - `_book/index.html` — Searchable web book edition.
-- `_book/Practicing-Plurnk.pdf` — Amazon KDP / IngramSpark `7" × 10"` No-Bleed B&W print interior.
+- `_book/Practicing-Plurnk.pdf` — Amazon KDP `7" × 10"` No-Bleed B&W print interior (shared by Paperback and Hardcover).
 - `_book/Practicing-Plurnk-KDP-Cover.pdf` — Parameterized `300 DPI` full-wrap `7" × 10"` paperback cover sized automatically to the rendered interior page count.
-- `_book/Practicing-Plurnk.epub` — Kindle-ready EPUB3 e-book with `1600 × 2560` wood-engraved Syrian hamster cover.
+- `_book/Practicing-Plurnk-KDP-Hardcover-Cover.pdf` — Parameterized `300 DPI` case-laminate `7" × 10"` hardcover wrap cover (`15 mm` turn-in, `10 mm` spine hinges).
+- `_book/Practicing-Plurnk.epub` & `_book/Practicing-Plurnk-Kindle-Cover.jpg` — KDP-sanitized Kindle EPUB3 e-book and `1600 × 2560` `300 DPI` RGB JPEG wood-engraved Syrian hamster cover.
 
 ## Remotes
 

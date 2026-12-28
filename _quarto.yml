@@ -94,6 +94,7 @@ format:
     toc: true
     toc-depth: 2
     number-sections: true
+    html-math-method: plain
     cover-image: cover/cover-ebook.png
     css: theme/plurnk-epub.css
     fig-dpi: 300
