@@ -29,6 +29,8 @@ const REQUIRED_FILES = [
   "cover/kdp-print-cover.typ",
   "cover/kdp-hardcover-cover.typ",
   "scripts/sanitize-epub.py",
+  "scripts/build-skill.mjs",
+  "scripts/publish-skill-branch.mjs",
   ".github/workflows/publish.yml",
 ];
 
@@ -38,6 +40,7 @@ function walkFiles(dir, predicate, acc = []) {
       entry.name === ".git" ||
       entry.name === "_book" ||
       entry.name === ".quarto" ||
+      entry.name === "skills" ||
       entry.name === "node_modules"
     ) {
       continue;
@@ -186,9 +189,11 @@ for (const file of tracked) {
   assert.ok(
     !file.startsWith("_book/") &&
       !file.startsWith(".quarto/") &&
+      !file.startsWith("skills/") &&
       !file.includes("_files/") &&
       !file.endsWith(".pdf") &&
-      !file.endsWith(".epub"),
+      !file.endsWith(".epub") &&
+      !file.endsWith(".tar.gz"),
     `Generated build artifact must not be tracked in git: ${file}`,
   );
 }
@@ -371,6 +376,131 @@ assert.ok(
   `Expected KDP hardcover wrap height ${expectedHcHeightPts.toFixed(2)}pt, got ${hardcoverPdf.boxes[0].heightPts}pt`,
 );
 
+// 7. Four-tier plurnk-book Deep Skill build & contract verification
+const { buildPlurnkBookSkill } = await import("./build-skill.mjs");
+const skillOutDir = path.join(ROOT, "_book", "skills", "plurnk-book");
+const skillTarOut = path.join(ROOT, "_book", "plurnk-book-skill.tar.gz");
+const skillBuild = buildPlurnkBookSkill({
+  outDir: skillOutDir,
+  tarOut: skillTarOut,
+});
+
+const skillMd = readFileSync(path.join(skillOutDir, "SKILL.md"), "utf8");
+const fmMatch = /^---\nname:\s*([^\n]+)\ndescription:\s*([^\n]+)\n---\n/.exec(
+  skillMd,
+);
+assert.ok(fmMatch, "SKILL.md missing valid single-block YAML frontmatter");
+assert.equal(fmMatch[1].trim(), "plurnk-book");
+assert.ok(
+  fmMatch[2].trim().length > 20 && fmMatch[2].trim().length <= 1024,
+  "SKILL.md description must be between 21 and 1024 characters",
+);
+
+const catalog = JSON.parse(
+  readFileSync(path.join(skillOutDir, "catalog.json"), "utf8"),
+);
+assert.equal(catalog.skill, "plurnk-book");
+assert.equal(catalog.counts.chapters, 24);
+assert.equal(catalog.counts.appendices, 3);
+assert.ok(catalog.counts.sections >= 100);
+assert.ok(catalog.counts.indexedConcepts >= 80);
+
+const tarMagic = readFileSync(skillTarOut).subarray(0, 2);
+assert.deepEqual(
+  [...tarMagic],
+  [0x1f, 0x8b],
+  "plurnk-book-skill.tar.gz does not start with gzip magic bytes",
+);
+
+function collectSkillMarkdown(dir, acc = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) collectSkillMarkdown(full, acc);
+    else if (entry.name.endsWith(".md")) acc.push(full);
+  }
+  return acc;
+}
+
+const skillMdFiles = collectSkillMarkdown(skillOutDir);
+assert.equal(
+  skillMdFiles.length,
+  35,
+  `Expected 35 Markdown files in plurnk-book Deep Skill (SKILL.md + taxonomy.md + preface.md + 4 part indexes + 24 chapters + appendices/index.md + 3 appendices), found ${skillMdFiles.length}`,
+);
+
+const anchorsByFile = new Map();
+for (const mdFile of skillMdFiles) {
+  const text = readFileSync(mdFile, "utf8");
+  const ids = new Set(
+    [...text.matchAll(/<a id="([a-z0-9-]+)"><\/a>/g)].map((m) => m[1]),
+  );
+  anchorsByFile.set(mdFile, ids);
+}
+
+for (const mdFile of skillMdFiles) {
+  const relSkill = path.relative(skillOutDir, mdFile).replaceAll(path.sep, "/");
+  const lines = readFileSync(mdFile, "utf8").split("\n");
+  checkFenceBalance(`skill/${relSkill}`, lines.join("\n"));
+
+  let inFence = null;
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    const trimmed = line.trimStart();
+    const fenceM = /^(`{3,}|~{3,})(.*)$/.exec(trimmed);
+    if (fenceM) {
+      if (!inFence) {
+        inFence = { char: fenceM[1][0], len: fenceM[1].length };
+        assert.doesNotMatch(
+          fenceM[2],
+          /^\{/,
+          `skill/${relSkill}:${i + 1}: uncompiled Quarto fence attribute '${fenceM[2]}'`,
+        );
+      } else if (
+        fenceM[1][0] === inFence.char &&
+        fenceM[1].length >= inFence.len &&
+        fenceM[2].trim() === ""
+      ) {
+        inFence = null;
+      }
+      continue;
+    }
+    if (inFence) continue;
+
+    // Strip inline code before checking for leaked Quarto macros or links
+    const plain = line.replace(/`+[^`]*`+/g, "");
+    assert.doesNotMatch(
+      plain,
+      /(?:^|[^a-zA-Z0-9_])@(?:sec|tbl|fig|lst)-[a-z0-9-]+/,
+      `skill/${relSkill}:${i + 1}: unresolved Quarto cross-reference in '${line}'`,
+    );
+    assert.doesNotMatch(
+      plain,
+      /\{#(?:sec|tbl|fig)-|tbl-colwidths|^:{3,}\s*\{\.callout|\$\\(?:to|leftrightarrow)\$/,
+      `skill/${relSkill}:${i + 1}: leaked Quarto/TeX markup in '${line}'`,
+    );
+
+    for (const linkM of plain.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)) {
+      const href = linkM[1];
+      if (/^(?:https?:|mailto:|skill:)/i.test(href)) continue;
+      const [filePart, anchorPart] = href.split("#");
+      const targetFile = filePart
+        ? path.resolve(path.dirname(mdFile), filePart)
+        : mdFile;
+      assert.ok(
+        existsSync(targetFile),
+        `skill/${relSkill}:${i + 1}: broken relative link '${href}'`,
+      );
+      if (anchorPart) {
+        const targetIds = anchorsByFile.get(targetFile);
+        assert.ok(
+          targetIds && targetIds.has(anchorPart),
+          `skill/${relSkill}:${i + 1}: missing anchor '#${anchorPart}' in '${path.relative(skillOutDir, targetFile)}'`,
+        );
+      }
+    }
+  }
+}
+
 console.log(
-  `Verification passed: contracts valid; HTML, 7x10 KDP PDF (${interiorPages} pp + paperback & hardcover covers), and KDP-sanitized Kindle EPUB3 built cleanly.`,
+  `Verification passed: contracts valid; HTML, 7x10 KDP PDF (${interiorPages} pp + paperback & hardcover covers), KDP-sanitized Kindle EPUB3, and plurnk-book Deep Skill (${skillBuild.counts.chapters} ch, ${skillBuild.counts.indexedConcepts} concepts) built cleanly.`,
 );

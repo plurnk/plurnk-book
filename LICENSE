@@ -8,6 +8,9 @@ while preserving commercial print and e-book edition rights for the manuscript:
    All book chapters, appendices, diagrams, and non-code creative content are
    licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives
    4.0 International License. See `LICENSE-PROSE` for the full legal text.
+   Mounting and ingesting the compiled `plurnk-book` Agent Skill (`skill://plurnk-book/`)
+   inside local or enterprise agentic environments is explicitly permitted;
+   commercial print or e-book redistribution of the prose remains reserved.
 
 2. Code Examples, Scripts, and Build Tooling — MIT
    All source code listings, configuration examples, verification scripts, and

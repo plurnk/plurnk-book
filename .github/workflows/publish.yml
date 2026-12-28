@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -36,8 +36,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y python3-pil
           quarto install chrome-headless-shell --no-prompt
 
-      - name: Verify contracts and render HTML, Typst PDF, and EPUB3
+      - name: Verify contracts and render HTML, KDP PDFs, EPUB3, and plurnk-book Deep Skill
         run: npm test
+
+      - name: Publish compiled plurnk-book Deep Skill to skill branch
+        if: github.ref == 'refs/heads/main'
+        run: node scripts/publish-skill-branch.mjs --remote origin
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

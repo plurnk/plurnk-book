@@ -33,6 +33,7 @@ Rendered deliverables land in `_book/` (untracked) and deploy automatically to G
 - `_book/Practicing-Plurnk-KDP-Cover.pdf` — Parameterized `300 DPI` full-wrap `7" × 10"` paperback cover sized automatically to the rendered interior page count.
 - `_book/Practicing-Plurnk-KDP-Hardcover-Cover.pdf` — Parameterized `300 DPI` case-laminate `7" × 10"` hardcover wrap cover (`15 mm` turn-in, `10 mm` spine hinges).
 - `_book/Practicing-Plurnk.epub` & `_book/Practicing-Plurnk-Kindle-Cover.jpg` — KDP-sanitized Kindle EPUB3 e-book and `1600 × 2560` `300 DPI` RGB JPEG wood-engraved Syrian hamster cover.
+- `_book/skills/plurnk-book/` & `_book/plurnk-book-skill.tar.gz` — Four-tier progressive-disclosure **Deep Skill** (`skill://plurnk-book/`), also published automatically on push to the `skill` branch (`plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill`) and exported via `@plurnk/plurnk-book/skill`.
 
 ## Remotes
 

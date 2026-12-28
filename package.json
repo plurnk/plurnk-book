@@ -1,17 +1,46 @@
 {
   "name": "@plurnk/plurnk-book",
   "version": "0.1.0",
-  "private": true,
-  "description": "Practicing Plurnk: Building Agentic Solutions with Plurnk",
+  "description": "Practicing Plurnk: Building Agentic Solutions with Plurnk — manuscript and compiled plurnk-book Deep Skill.",
+  "keywords": [
+    "plurnk",
+    "agent-skills",
+    "deep-skill",
+    "acp",
+    "mcp"
+  ],
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://plurnk.github.io/plurnk-book",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plurnk/plurnk-book.git"
+  },
+  "exports": {
+    "./skill": "./skills/plurnk-book/SKILL.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "skills/plurnk-book/**/*",
+    "LICENSE",
+    "LICENSE-PROSE",
+    "LICENSE-CODE",
+    "README.md"
+  ],
   "engines": {
     "node": ">=26.0.0"
   },
   "scripts": {
-    "build": "quarto render",
+    "build": "quarto render && node scripts/build-skill.mjs",
     "build:cover": "quarto typst compile --ppi 300 cover/kindle-cover.typ cover/cover-ebook.png",
-    "clean": "rm -rf _book .quarto",
+    "build:skill": "node scripts/build-skill.mjs",
+    "publish:skill-branch": "node scripts/publish-skill-branch.mjs",
+    "prepack": "node scripts/build-skill.mjs --out-dir skills/plurnk-book --tar-out none",
+    "postpack": "rm -rf skills",
+    "clean": "rm -rf _book .quarto skills",
     "preview": "quarto preview",
     "test": "node scripts/verify.mjs",
     "verify": "node scripts/verify.mjs"
