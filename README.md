@@ -44,7 +44,7 @@ npm run preview       # live-reloading local web preview
 
 Rendered deliverables land in `_book/` (untracked). Public reader editions deploy automatically to GitHub Pages on pushes mirrored to `github/main`, while raw KDP POD press masters (`_book/kdp/`) are retained privately as a CI workflow artifact and stripped before Pages upload:
 
-- `_book/index.html` — Searchable web book edition.
+- `_book/index.html` — Searchable web book edition (with Open Graph / Twitter Card social previews, `sitemap.xml`, and `_book/llms.txt` pointing web-browsing agents directly to pure GFM chapters).
 - `_book/Practicing-Plurnk.pdf` — `7" × 10"` PDF (`180` pages with illustrated Title Page and Back-of-Book Index; linked in the web navbar and attached to GitHub Releases).
 - `_book/Practicing-Plurnk.epub` — Universal & KDP-sanitized EPUB3 e-book with wood-engraved Syrian hamster cover (linked in the web navbar and attached to GitHub Releases).
 - `_book/skills/plurnk-book/` & `_book/plurnk-book-skill.tar.gz` — Four-tier progressive-disclosure **Deep Skill** (`skill://plurnk-book/`), updated on push on the `skill` branch (`plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill`) and attached to GitHub Releases.

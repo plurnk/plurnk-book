@@ -882,10 +882,74 @@ Dual-licensed ([\`LICENSE\`](LICENSE)): prose and diagrams are **CC BY-NC-ND 4.0
 `;
 }
 
+function buildLlmsTxt(units) {
+  const baseUrl = "https://plurnk.github.io/plurnk-book";
+  const skillBase = `${baseUrl}/skills/${SKILL_NAME}`;
+  const lines = [
+    "# Practicing Plurnk: Building Agentic Solutions with Plurnk",
+    "",
+    "> Complete practitioner's guide to Plurnk—an open-source agentic operating environment and virtual machine built around one Plan 9-inspired URI namespace, six bulk pattern dialects, and model-owned Perpetual Context.",
+    "",
+    "This site publishes both a human web edition and a compiled four-tier Agent Skill (`skill://plurnk-book/`). Agents and documentation indexers should prefer the clean GFM Markdown links below over scraping HTML chapter pages, or mount the skill directly (`plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill`).",
+    "",
+    "## Skill Manifest & Indexes",
+    "",
+    `- [SKILL.md](${skillBase}/SKILL.md): Routing playbook, precedence rules with \`skill://plurnk/\`, and query recipes.`,
+    `- [taxonomy.md](${skillBase}/taxonomy.md): Task-oriented reading pathways, table of contents, and 97-term Concept Index.`,
+    `- [catalog.json](${skillBase}/catalog.json): Machine-readable JSON manifest of all parts, chapters, \`#sec-*\` anchors, and ranked concepts.`,
+    `- [plurnk-book-skill.tar.gz](${baseUrl}/plurnk-book-skill.tar.gz): Standalone gzipped Agent Skill archive for \`~/.agents/skills/\`.`,
+    "",
+  ];
+
+  const preface = units.find((u) => u.kind === "preface");
+  if (preface) {
+    lines.push(
+      "## Front Matter",
+      "",
+      `- [Preface](${skillBase}/${preface.outRel}): Orientation, conventions, running Funishments example, and licensing.`,
+      "",
+    );
+  }
+
+  for (const part of PART_META) {
+    lines.push(
+      `## Part ${part.number}: ${part.title}`,
+      "",
+      `- [Part ${part.number} Overview](${skillBase}/parts/${part.slug}/index.md): ${part.summary}`,
+    );
+    for (const u of units.filter((x) => x.partSlug === part.slug)) {
+      const firstSentence =
+        (u.abstract || "").split(/(?<=[.!?])\s+/)[0] || u.title;
+      lines.push(
+        `- [${u.prefixLabel}: ${u.title}](${skillBase}/${u.outRel}): ${firstSentence}`,
+      );
+    }
+    lines.push("");
+  }
+
+  lines.push(
+    "## Appendices",
+    "",
+    `- [Appendices Index](${skillBase}/appendices/index.md): Fast-lookup reference tables and canonical Plurnk terminology.`,
+  );
+  for (const u of units.filter((x) => x.kind === "appendix")) {
+    const firstSentence =
+      (u.abstract || "").split(/(?<=[.!?])\s+/)[0] || u.title;
+    lines.push(
+      `- [${u.prefixLabel}: ${u.title}](${skillBase}/${u.outRel}): ${firstSentence}`,
+    );
+  }
+
+  return `${lines.join("\n").trim()}\n`;
+}
+
 export function buildPlurnkBookSkill(options = {}) {
   const {
     outDir = path.join(ROOT, "_book", "skills", SKILL_NAME),
     tarOut = path.join(ROOT, "_book", `${SKILL_NAME}-skill.tar.gz`),
+    llmsTxtOut = tarOut
+      ? path.join(path.dirname(tarOut), "llms.txt")
+      : null,
   } = options;
 
   assert.equal(
@@ -1032,6 +1096,11 @@ export function buildPlurnkBookSkill(options = {}) {
 
   for (const lic of ["LICENSE", "LICENSE-PROSE", "LICENSE-CODE"]) {
     copyFileSync(path.join(ROOT, lic), path.join(outDir, lic));
+  }
+
+  if (llmsTxtOut) {
+    mkdirSync(path.dirname(llmsTxtOut), { recursive: true });
+    writeFileSync(llmsTxtOut, buildLlmsTxt(units), "utf8");
   }
 
   if (tarOut) {

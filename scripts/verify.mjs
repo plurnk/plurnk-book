@@ -234,6 +234,19 @@ const noJekyll = path.join(ROOT, "_book", ".nojekyll");
 
 assert.ok(existsSync(htmlIndex), "Missing rendered _book/index.html");
 assert.ok(existsSync(noJekyll), "Missing _book/.nojekyll for GitHub Pages");
+const sitemapXml = path.join(ROOT, "_book", "sitemap.xml");
+assert.ok(existsSync(sitemapXml), "Missing rendered _book/sitemap.xml");
+const indexHtmlContent = readFileSync(htmlIndex, "utf8");
+assert.match(
+  indexHtmlContent,
+  /property="og:image"[^>]+cover-ebook\.png/,
+  "_book/index.html missing Open Graph cover-ebook.png meta tag",
+);
+assert.match(
+  indexHtmlContent,
+  /name="twitter:card"/,
+  "_book/index.html missing Twitter Card meta tag",
+);
 assert.ok(existsSync(pdfOut), "Missing rendered _book/Practicing-Plurnk.pdf");
 assert.ok(existsSync(epubOut), "Missing rendered _book/Practicing-Plurnk.epub");
 
@@ -427,6 +440,11 @@ assert.deepEqual(
   [...tarMagic],
   [0x1f, 0x8b],
   "plurnk-book-skill.tar.gz does not start with gzip magic bytes",
+);
+const llmsTxtPath = path.join(ROOT, "_book", "llms.txt");
+assert.ok(
+  existsSync(llmsTxtPath) && statSync(llmsTxtPath).size > 500,
+  "Missing or empty _book/llms.txt",
 );
 
 function collectSkillMarkdown(dir, acc = []) {

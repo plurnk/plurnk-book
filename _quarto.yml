@@ -10,7 +10,14 @@ book:
   author: "Matt Parrott"
   date: "2027-01-01"
   output-file: "Practicing-Plurnk"
+  site-url: https://plurnk.github.io/plurnk-book
   cover-image: cover/cover-ebook.png
+  open-graph:
+    image: cover/cover-ebook.png
+    description: "Practicing Plurnk: Building Agentic Solutions with Plurnk — free online book on Perpetual Context, multi-principal workspaces, Deep Skills, and agentic engineering."
+  twitter-card:
+    image: cover/cover-ebook.png
+    card-style: summary_large_image
   search: true
   repo-url: https://github.com/plurnk/plurnk-book
   downloads: [pdf, epub]
