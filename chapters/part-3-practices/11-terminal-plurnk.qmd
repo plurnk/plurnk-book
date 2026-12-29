@@ -72,17 +72,17 @@ And when an exploratory branch edits three source files down a dead end, `/rewin
 
 ## Composer Sigils, Inline Proposals, and Questions {#sec-term-sigils-and-gates}
 
-The multiline composer (`Enter` or `Ctrl+Enter` submits; `Shift+Enter` or `Ctrl+J` inserts a newline; `/import <path>` stages a local file; `/editor` opens `$VISUAL` or `$EDITOR`) recognizes a small set of leading sigils and inline tokens shared identically with `plurnk-web` (@tbl-composer-sigils).
+The multiline composer (`Enter` or `Ctrl+Enter` submits, queuing a follow-up automatically if a loop is already running; `Shift+Enter` or `Ctrl+J` inserts a newline; `/import <path>` stages a local file; `/copy [code]` copies the latest reply or fenced block; `/editor` opens `$VISUAL` or `$EDITOR`) recognizes a small set of leading sigils and inline tokens shared identically with `plurnk-web` (@tbl-composer-sigils).
 
 | Input Form | Behavior |
 | :--- | :--- |
 | `@<path>` | Attaches an existing workspace file to the loop's opening read list (with filesystem `Tab` completion) |
 | `$<skill>` | Activates a workspace skill inline for the prompt (leaving unmatched `$VARS` as ordinary text) |
 | `? <prompt>` | Forces manual proposal review (`review` mode) for this loop, even if session YOLO mode is on |
-| `... <text>` | Injects a follow-up message into an already-running loop without cancelling active work |
-| `! <command>` | Executes `<command>` directly in the workspace's host `sh` environment at zero tokens |
+| `! <command>` | Executes `<command>` passively in the workspace's host `sh` environment at zero model turns |
+| `!! <command>` | Runs `<command>` in host `sh` and submits its exit status and output into a model prompt turn |
 | `<srv>.<tool>(…)` | Calls a built-in `plurnk.*` or attached MCP tool directly at zero tokens (also via ```` ```mcp ```` fences) |
-| `: <message>` | Literal-prompt escape: sends `<message>` to the model verbatim without `/`, `!`, or `<srv>.` dispatch |
+| `: <message>` | Literal-prompt escape: sends `<message>` to the model verbatim without `/`, `!`, `?`, or `<srv>.` dispatch |
 | `/learn [focus]` | Expands a structured prompt that distills reusable session workflow into a verified `SKILL.md` |
 
 : Interactive composer tokens and leading sigils in Plurnk Term and Plurnk Web {#tbl-composer-sigils tbl-colwidths="[24,76]"}

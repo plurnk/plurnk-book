@@ -13,18 +13,20 @@ mcp({
   arguments: { path: "skill://scouts/badges/archery/index.md" }
 })
 
-// Direct statement shorthand in Plurnk Term (: prefix) or `plurnk script`:
+// Direct statement shorthand in Plurnk Term, Plurnk Web, or `plurnk script`:
 plurnk.read({ path: "skill://scouts/badges/archery/index.md" }) // aside
 ```
 
 | Composer Sigil | Behavior in Plurnk Term and Plurnk Web |
 | :--- | :--- |
 | `/command ...` | Execute a zero-token client or daemon administrative command |
-| `: server.tool({...})` | Execute an MCP statement directly as `client` at zero model tokens |
-| `! <shell cmd>` | Run a host shell command visibly and record its receipt in the session log |
-| `!! <shell cmd>` | Run a local host shell command quietly without recording it in the session |
+| `<srv>.<tool>({...})` | Execute an MCP statement directly at zero model tokens (also via ```` ```mcp ```` fences) |
+| `? <prompt>` | Force manual proposal review (`review` mode) for this loop (`?` alone shows `/help`) |
+| `! <shell cmd>` | Run a host shell command passively in the workspace at zero model turns |
+| `!! <shell cmd>` | Run a host shell command and submit its exit code and output into a model prompt turn |
+| `: <message>` | Literal-prompt escape: send `<message>` verbatim without `/`, `!`, `?`, or `<srv>.` dispatch |
 | `$<skill-name>` | Inline an explicit `$skill` reference inside a natural-language prompt |
-| `@<path-or-id>` | Tab-complete a workspace path, URI, or `@<gateId>` proposal handle |
+| `@<path-or-id>` | Tab-complete and attach a workspace file path, or target an `@<gateId>` proposal handle |
 
 : Interactive composer prefixes {#tbl-ref-composer-sigils tbl-colwidths="[30,70]"}
 
@@ -130,7 +132,8 @@ plurnk.read({ path: "skill://scouts/badges/archery/index.md" }) // aside
 | `plurnk read` / `find` | Read or search workspace URIs, files, or `L/T/S` coordinates at zero tokens |
 | `plurnk log read` | Inspect structured session log rows (`--loop`, `--turn`, `--since`) |
 | `plurnk workspace` / `session` | List, create, rename, fork, resume, or delete workspaces and sessions |
-| `plurnk models` / `usage` | Query the `models.dev` catalog or daily token/cost summaries |
+| `plurnk models` / `usage` | Query the `models.dev` catalog or window/daily token and USD summaries |
+| `plurnk version` / `update` | Report client and connected daemon versions, or refresh the model catalog |
 | `plurnk share [<dest>]` | Export a consistent `sqlite` snapshot or `digest-tar` diagnostic bundle |
 | `plurnk script <file>` | Execute an MCP statement script directly and exit by worst op status |
 | `plurnk render` / `completion` | Offline Markdown terminal formatter and `bash`/`zsh`/`fish` completions |
@@ -172,11 +175,11 @@ plurnk.read({ path: "skill://scouts/badges/archery/index.md" }) // aside
 
 | Command Group | Slash Commands |
 | :--- | :--- |
-| **Navigation & Tree** | `/workspace [name]`, `/workspaces`, `/rename <name>`, `/session [name]`, `/sessions`, `/fork [name]`, `/parent` (`Alt-h`), `/enter` (`Alt-l`), `/older` (`Alt-j`), `/newer` (`Alt-k`) |
-| **Inspection & Forensics** | `/loops`, `/loop [n]`, `/read <target>`, `/find <glob> [pat]`, `/rewind <cursor>`, `/share <dir>`, `/storage [cmd]` |
+| **Navigation & Tree** | `/workspace [name]`, `/workspaces`, `/rename <name>`, `/title <text>`, `/session [name]`, `/sessions`, `/fork [name]`, `/parent` (`Alt-h`), `/enter` (`Alt-l`), `/older` (`Alt-j`), `/newer` (`Alt-k`) |
+| **Inspection & Forensics** | `/loops`, `/loop [n]`, `/read <target>`, `/find <glob> [pat]`, `/rewind <cursor>`, `/share <dir>`, `/usage`, `/storage [cmd]` |
 | **Models & Policy** | `/models [query]`, `/model [sel] [effort]`, `/child [sel]`, `/effort [lvl]`, `/persona [name]`, `/mode [policy]`, `/yolo` (`Shift-Tab`) |
 | **Gates & Elicitations** | `/review`, `/approve @<id>`, `/accept @<id>`, `/reject @<id>`, `/edit @<id> <body>`, `/answer @<id> <json>`, `/cancel @<id>` |
 | **Workspace Families** | `/config`, `/env`, `/mcp`, `/skills`, `/personas`, `/members`, `/actors`, `/schedule`, `/learn` |
-| **Client & Auth** | `/help [verb]`, `/update`, `/logout`, plus Plurnk Term's `/theme`, `/editor`, `/import <path>`, `/script <path>`, and `/login` |
+| **Client & Auth** | `/help [verb]`, `/version`, `/copy [code]`, `/update`, `/logout`, plus Plurnk Term's `/theme`, `/editor`, `/import <path>`, `/script <path>`, and `/login` |
 
 : Interactive slash commands shared across Plurnk Term and Plurnk Web {#tbl-ref-slash-commands tbl-colwidths="[28,72]"}

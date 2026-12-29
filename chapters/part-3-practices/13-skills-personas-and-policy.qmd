@@ -70,6 +70,10 @@ plurnk skills discover https://github.com/plurnk/example-skills.git
 plurnk skills add badge-rubrics \
   https://github.com/plurnk/example-skills.git --ref v1.4.0
 
+# Or mount this book itself service-wide across every workspace:
+plurnk skills --scope service add plurnk-book \
+  https://github.com/plurnk/plurnk-book.git --ref skill
+
 # Inspect and attach a skill published by a connected MCP server:
 plurnk mcp skills funishments
 plurnk skills add play funishments:///skills/play

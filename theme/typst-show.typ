@@ -406,7 +406,7 @@
 
     Copyright © 2027 Matt Parrott. Commercial print and eBook edition rights reserved. \
     Independently published by Matt Parrott. \
-    First Edition (aligned with Plurnk v14.6).
+    First Edition (aligned with Plurnk v14).
 
     *Open-Source Dual License:* The online manuscript prose, diagrams, and illustrations at `https://github.com/plurnk/plurnk-book` are licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`). All code listings, configuration snippets, and build scripts are licensed under the `MIT License`.
 

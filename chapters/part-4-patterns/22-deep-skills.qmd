@@ -114,14 +114,22 @@ nocking point sits slightly above square:
 ![Bow square](skill://scouts/badges/archery/images/p14-fig2.webp)
 ```
 
-When **Funishments** renders that card in Sam's browser, its Markdown sanitizer strips standalone `<!-- image-meta -->` comments cleanly and rewrites `skill://scouts/badges/archery/images/p14-fig2.webp` onto `/skills/media/scouts/badges/archery/images/p14-fig2.webp`—an authenticated twenty-line Express route that streams the WebP asset (either from a mounted skills directory or through `client.readEntry`, @sec-zero-duplication-entries) with `Cache-Control: private, max-age=86400`, `X-Content-Type-Options: nosniff`, and `Content-Security-Policy: sandbox`.
+When **Funishments** renders that card in Sam's browser, its Markdown sanitizer strips standalone `<!-- image-meta -->` comments cleanly and rewrites `skill://scouts/badges/archery/images/p14-fig2.webp` onto `/chat/entries?target=skill%3A%2F%2Fscouts%2Fbadges%2Farchery%2Fimages%2Fp14-fig2.webp`—the exact same authenticated twenty-line Express route we built in @sec-zero-duplication-entries, streaming immutable `skill://` media via `client.readEntry` with `Cache-Control: private, max-age=86400`, `ETag` / `304 Not Modified` revalidation, `X-Content-Type-Options: nosniff`, and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`.
 
-## Serving Over MCP and Composing Multiple Skills {#sec-composing-deep-skills}
+## Mounting Deep Skills Alongside Domain MCP Skills {#sec-composing-deep-skills}
 
-Because a Deep Skill is just a standard skill directory, you can distribute it independently of both your application repo and `plurnk-service`.
-In **Funishments**, setting `FUNISHMENTS_SKILLS_DIR` mounts external curriculum archives alongside the application's built-in `play` skill and publishes the combined catalog directly over **Funishments**'s `/mcp` endpoint via the official MCP `SkillsExtension` (`@modelcontextprotocol/server/ext/skills`).
+Because a Deep Skill is just a standard skill directory, domain knowledge corpora stay cleanly decoupled from your application server.
+Large reference archives—such as `skill://scouts/`, `skill://curriculum/`, `skill://ap/`, or even *Practicing Plurnk* itself (compiled on every push into a four-tier Deep Skill on its `skill` Git branch)—mount directly on `plurnk-service`, while **Funishments**'s `/mcp` endpoint publishes only the application's own built-in `skill://play/SKILL.md` artifact grammar via the official MCP `SkillsExtension` (`@modelcontextprotocol/server/ext/skills`):
 
-Inside the workspace's `.agents/mcp.json`, activating the entire instructional library requires one declarative `plurnkSkills` line:
+```bash
+# Mount reference Deep Skills directly on plurnk-service:
+plurnk skills --scope service add scouts ~/.local/share/skills/scouts
+plurnk skills --scope service add curriculum ~/.local/share/skills/curriculum
+plurnk skills --scope service add plurnk-book \
+  https://github.com/plurnk/plurnk-book.git --ref skill
+```
+
+Inside **Funishments**'s `.agents/mcp.json`, activating the application's `play` deck grammar alongside those daemon-mounted Deep Skills requires one declarative `plurnkSkills` line:
 
 ```json
 {
@@ -129,7 +137,7 @@ Inside the workspace's `.agents/mcp.json`, activating the entire instructional l
     "funishments": {
       "type": "streamable-http",
       "url": "http://127.0.0.1:13083/mcp",
-      "plurnkSkills": ["ap", "curriculum", "play", "scouts"]
+      "plurnkSkills": ["play"]
     }
   }
 }

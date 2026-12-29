@@ -16,8 +16,8 @@ Every push compiles the manuscript into a four-tier progressive-disclosure **Dee
 # Attach to a Plurnk workspace:
 plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill
 
-# Enable daemon-wide across Plurnk workspaces:
-plurnk daemon skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill
+# Enable service-wide across Plurnk workspaces:
+plurnk skills --scope service add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill
 
 # Install into ~/.agents/skills/ for any Agent Skills-compatible harness:
 git clone -b skill --depth 1 https://github.com/plurnk/plurnk-book.git ~/.agents/skills/plurnk-book
