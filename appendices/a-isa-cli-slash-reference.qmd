@@ -134,7 +134,7 @@ plurnk.read({ path: "skill://scouts/badges/archery/index.md" }) // aside
 | `plurnk workspace` / `session` | List, create, rename, fork, resume, or delete workspaces and sessions |
 | `plurnk models` / `usage` | Query the `models.dev` catalog or window/daily token and USD summaries |
 | `plurnk version` / `update` | Report client and connected daemon versions, or refresh the model catalog |
-| `plurnk share [<dest>]` | Export a consistent `sqlite` snapshot or `digest-tar` diagnostic bundle |
+| `plurnk share [<dest>]` | Export a `sqlite` snapshot, `digest-tar` bundle, or Harbor `atif` trajectory |
 | `plurnk script <file>` | Execute an MCP statement script directly and exit by worst op status |
 | `plurnk render` / `completion` | Offline Markdown terminal formatter and `bash`/`zsh`/`fish` completions |
 | `plurnk login` / `logout` | Perform browser OAuth 2.1 PKCE login or revoke stored daemon grants |

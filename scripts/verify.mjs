@@ -247,6 +247,38 @@ assert.match(
   /name="twitter:card"/,
   "_book/index.html missing Twitter Card meta tag",
 );
+const indexFaviconMatch = indexHtmlContent.match(
+  /<link\b[^>]*\brel="icon"[^>]*\bhref="([^"]*plurnk\.svg)"|<link\b[^>]*\bhref="([^"]*plurnk\.svg)"[^>]*\brel="icon"/,
+);
+assert.ok(
+  indexFaviconMatch,
+  "_book/index.html missing <link rel=\"icon\" ... plurnk.svg> tag",
+);
+const indexFaviconHref = indexFaviconMatch[1] ?? indexFaviconMatch[2];
+assert.ok(
+  existsSync(path.resolve(path.dirname(htmlIndex), indexFaviconHref)),
+  `Resolved favicon missing on disk for _book/index.html: ${indexFaviconHref}`,
+);
+const nestedChapterHtml = path.join(
+  ROOT,
+  "_book",
+  "chapters",
+  "part-1-principles",
+  "01-overview.html",
+);
+const nestedHtmlContent = readFileSync(nestedChapterHtml, "utf8");
+const nestedFaviconMatch = nestedHtmlContent.match(
+  /<link\b[^>]*\brel="icon"[^>]*\bhref="([^"]*plurnk\.svg)"|<link\b[^>]*\bhref="([^"]*plurnk\.svg)"[^>]*\brel="icon"/,
+);
+assert.ok(
+  nestedFaviconMatch,
+  "Nested chapter HTML missing <link rel=\"icon\" ... plurnk.svg> tag",
+);
+const nestedFaviconHref = nestedFaviconMatch[1] ?? nestedFaviconMatch[2];
+assert.ok(
+  existsSync(path.resolve(path.dirname(nestedChapterHtml), nestedFaviconHref)),
+  `Resolved relative favicon missing for nested chapter HTML: ${nestedFaviconHref}`,
+);
 assert.ok(existsSync(pdfOut), "Missing rendered _book/Practicing-Plurnk.pdf");
 assert.ok(existsSync(epubOut), "Missing rendered _book/Practicing-Plurnk.epub");
 

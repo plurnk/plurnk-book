@@ -11,6 +11,7 @@ book:
   date: "2027-01-01"
   output-file: "Practicing-Plurnk"
   site-url: https://plurnk.github.io/plurnk-book
+  favicon: assets/icons/plurnk.svg
   cover-image: cover/cover-ebook.png
   open-graph:
     image: cover/cover-ebook.png

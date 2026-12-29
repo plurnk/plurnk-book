@@ -77,8 +77,9 @@ plurnk share ./incident-42 --workspace ops
 plurnk --workspace ci --auto --share ./ci-flight-record \
   "Verify release migration against staging fixtures."
 
-# Or download a raw restorable SQLite snapshot over HTTP / CLI:
+# Or download a raw SQLite snapshot or Harbor ATIF-v1.7 trajectory:
 plurnk share ./ops-snapshot.db --format sqlite
+plurnk share ./ops-trajectory.json --format atif
 ```
 
 Opening `./incident-42/digest.md` (alongside machine-readable `digest.json`) gives you a self-contained, hyperlinked forensic waterfall requiring no daemon or viewer server:
