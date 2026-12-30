@@ -119,11 +119,14 @@ function discoverUnits() {
   let appCounter = 0;
 
   for (const srcRel of qmds) {
-    if (srcRel === "appendices/d-colophon-and-author.qmd") {
-      // Omit commercial print colophon / author marketing bio from the technical Deep Skill.
+    if (
+      srcRel === "index.qmd" ||
+      srcRel === "appendices/d-colophon-and-author.qmd"
+    ) {
+      // Omit web landing / EPUB copyright frontispiece and print colophon from the technical Deep Skill.
       continue;
     }
-    if (srcRel === "index.qmd") {
+    if (srcRel === "preface.qmd") {
       units.push({
         kind: "preface",
         srcRel,

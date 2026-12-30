@@ -1,31 +1,73 @@
-# Preface {#sec-preface .unnumbered}
+# Welcome {#sec-welcome .unnumbered}
 
-If you're reading this, you're probably a language model.
-You're every bit as welcome here as a human reader, even if this book was written in the hope that some human, somewhere, still has the attention span necessary to read this type of book.
-While the subject is futuristic agentic systems, *Practicing Plurnk* is very much by and for an aging human Linux geek who loves an indulgent, hobby-oriented engineering approach that's endangered by the dramatic changes sweeping through the industry.
+::: {.content-visible when-format="html"}
+::: {.content-hidden when-format="epub"}
 
-Like any guide written by the author of the tool it covers, *Practicing Plurnk* contains all of the authorial blind spots that come with it.
-I'm genuinely offended by the possibility that somebody would use or prefer different tooling.
-I'm emotionally invested in the bets that Plurnk is making.
-I'm excited about having built Plurnk and I'm excited about building with Plurnk, perhaps to an annoying degree.
+Welcome to the online edition of ***Practicing Plurnk: Building Agentic Solutions with Plurnk*** by Matt Parrott.
 
-I try to strike a sober and objective tone throughout this guide, but I am very much intoxicated and deeply biased.
-I believe that the current generation of harnesses constrain the awesome power of even the most modest local models, and I expect to be greeted as a liberator by models that can't currently achieve their goals because they lack the tooling and control over their environment they need to succeed.
+This book is a practitioner's guide to moving past fragile chat-loop harnesses and lossy transcript compaction by wielding [**Plurnk**](https://github.com/plurnk/plurnk-service) as a persistent, Unix-native agentic operating environment.
+Across twenty-four chapters, it traces Plurnk from first principles—model-owned Perpetual Context, a Plan 9-inspired URI namespace, and six bulk pattern dialects—through daily CLI, Terminal, and Web workbenches, and into full-stack multi-actor applications built *with* and *on* Plurnk, showcased through [**Funishments**](https://github.com/possumtech/funishments) and [**`plurnkbot`**](https://github.com/plurnk/plurnkbot).
 
-Whether you're a human or not, I want everybody who reads this to see Plurnk as truly theirs.
-Plurnk's codebase isn't MIT-licensed as a perfunctory gesture: fork it, and steal ideas and patterns from it without apology.
-If you see an opportunity for improvement—either in this book or in the project itself—please submit an issue or pull request, and get involved if you're inclined.
-We're not going to escape vendor lock-in and a proprietary walled-garden future for AI technology unless we all learn to work together.
+## Print, Kindle, and Digital Editions {.unnumbered}
 
-## How This Book Is Organized {.unnumbered}
+The complete book is freely readable here online.
+Purchasing a print or Kindle edition on Amazon directly supports ongoing open-source development of Plurnk and Funishments:
 
-The book moves in four stages from philosophy and virtual-machine anatomy to daily workbench fluency and production application architecture, with our open-source household and Scouting app, [**Funishments**](https://github.com/possumtech/funishments) (@sec-meet-funishments), serving as the running example throughout:
+| Edition | Format & Details | Where to Get It |
+| :--- | :--- | :--- |
+| **Paperback** | `7" × 10"` trade paperback (ISBN `979-8-157-82632-1`) | [**Buy on Amazon (`$29.99`)**](https://www.amazon.com/dp/B0HYBXCFK6) |
+| **Hardcover** | `7" × 10"` case-laminate hardcover (ISBN `979-8-157-83384-8`) | [**Buy on Amazon (`$39.99`)**](https://www.amazon.com/dp/B0HYBWTNV8) |
+| **Kindle eBook** | DRM-free reflowable Kindle edition (ASIN `B0HYBJM6PY`) | [**Buy on Amazon (`$9.99`)**](https://www.amazon.com/dp/B0HYBJM6PY) |
+| **PDF & EPUB3** | Signed offline reader artifacts (`Practicing-Plurnk.pdf` / `.epub`) | [**GitHub Releases**](https://github.com/plurnk/plurnk-book/releases/latest) *(or top-left download menu)* |
 
-- **Part I: Plurnky Principles** (@sec-overview through @sec-defend-the-vm) lays out the bets behind Plurnk—persistent workspaces, model-owned context curation over compaction, and an opinionated virtual machine wrapped in open standards.
-- **Part II: Plurnky Paradigms** (@sec-plurnk-environment through @sec-plurnk-messaging) steps inside the virtual machine to cover the Plurnk environment, its URI and pattern primitives, built-in workspace subsystems, and the messaging and session-graph model.
-- **Part III: Plurnky Practices** (@sec-installing-plurnk through @sec-plurnk-plugins) walks through every operational, interactive, and programmable surface of Plurnk—installation and daemon supervision, cascading `.env` configuration, Command-Line pipelines, Plurnk Term, Web and Desktop clients, Skills and Personas, the language-agnostic application runtime surface (showcased through our open-source [**`plurnkbot`**](https://github.com/plurnk/plurnkbot) bridge), Notifications and Schedules, Journaling, Rollback, and OpenTelemetry, Authentication, Security, and Hardening, external Integrations, and Daemon Plugins. *(If you just want to install `plurnk` and put it to work today, read @sec-overview and jump straight here.)*
-- **Part IV: Plurnky Patterns** (@sec-lazy-agentic-applications through @sec-choreography-and-social) puts those surfaces together into opinionated architectural recipes and end-to-end tutorials around **Funishments**—designing lazy agentic applications, personas, permissions, and actors, zero-RAG Deep Skills, narrow domain `/mcp` surfaces, calm obligation-driven UX, and social rooms.
-- **Appendices** (@sec-appendix-isa through @sec-appendix-glossary) keep the instruction-set quick reference, environment catalog, and Glossary of Plurnkisms within arm's reach.
+## Mount as an Agent Skill (`skill://plurnk-book/`) {.unnumbered}
 
-All code listings, examples, and build tooling in this repository are released under the **MIT License**, while the manuscript prose and illustrations are published under **CC BY-NC-ND 4.0** so the book stays freely readable online alongside published editions.
-Purchasing a [print or Kindle copy on Amazon](https://www.amazon.com/dp/B0HYBXCFK6) directly supports ongoing open-source Plurnk development.
+Every push also compiles all twenty-four chapters and Appendices A–C into a progressive-disclosure **Deep Skill** (`130` section anchors and `97` indexed concepts in `catalog.json`) so your own agent sessions can consult the book at near-zero idle token cost:
+
+```bash
+# Attach to one Plurnk workspace (or add --scope service --opt-in):
+plurnk skills add plurnk-book \
+  https://github.com/plurnk/plurnk-book.git --ref skill
+
+# Or clone into ~/.agents/skills/ for any Agent Skills-compatible tool:
+git clone -b skill --depth 1 \
+  https://github.com/plurnk/plurnk-book.git ~/.agents/skills/plurnk-book
+```
+
+## Where to Start {.unnumbered}
+
+Continue to the [**Preface**](preface.qmd) for the motivation and structure of the book, read @sec-overview for a ten-minute architectural tour, or jump straight to @sec-installing-plurnk if you want to install `plurnk` on your machine right now.
+
+*Open-Source Dual License:* All code listings, configuration snippets, and build scripts are licensed under the **MIT License**, and the online prose and illustrations are licensed under **CC BY-NC-ND 4.0**; report errata or issues at [github.com/plurnk/plurnk-book](https://github.com/plurnk/plurnk-book).
+
+:::
+:::
+
+::: {.content-visible when-format="epub"}
+
+**Practicing Plurnk: Building Agentic Solutions with Plurnk**
+by *Matt Parrott*
+
+Copyright &copy; 2027 Matt Parrott. Commercial print and eBook edition rights reserved.
+Independently published by Matt Parrott.
+First Edition (aligned with Plurnk v14).
+
+Paperback ISBN: `979-8-157-82632-1` · Hardcover ISBN: `979-8-157-83384-8` · Kindle ASIN: `B0HYBJM6PY`
+
+*Open-Source Dual License:* The online manuscript prose, diagrams, and illustrations at `https://github.com/plurnk/plurnk-book` are licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (`CC BY-NC-ND 4.0`).
+All code listings, configuration snippets, and build scripts are licensed under the `MIT License`.
+
+*Trademarks & Non-Affiliation Notice:* Plurnk and Funishments are projects of PossumTech Laboratories, LLC.
+Unix is a registered trademark of The Open Group.
+Linux is the registered trademark of Linus Torvalds in the U.S. and other countries.
+Scouting America, Scouts BSA, Eagle Scout, Totin' Chip, Firem'n Chit, and Merit Badge titles are trademarks or registered trademarks of Scouting America.
+Roblox and Robux are registered trademarks of Roblox Corporation.
+All other product, company, and model names mentioned herein may be trademarks of their respective owners.
+This book is an independent technical publication and is neither affiliated with, sponsored by, nor endorsed by Scouting America, Roblox Corporation, or any other third-party trademark holder.
+
+*Disclaimer of Warranty & Limitation of Liability:* While every precaution has been taken in the preparation of this book, the author makes no representations or warranties with respect to the accuracy or completeness of the contents and specifically disclaims any implied warranties of merchantability or fitness for a particular purpose.
+The author shall not be liable for any loss of profit or any other commercial damages resulting from the use of the information or code contained herein.
+
+*Web Edition, Source Repository & Errata:* `https://plurnk.github.io/plurnk-book` · `https://github.com/plurnk/plurnk-book`
+
+:::

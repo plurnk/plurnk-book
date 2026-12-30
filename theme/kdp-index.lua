@@ -134,6 +134,26 @@ function Para(el)
   return el
 end
 
+function Header(el)
+  if not quarto.doc.is_format("typst") then
+    return nil
+  end
+  if el.level == 1 and (el.identifier == "sec-welcome" or pandoc.utils.stringify(el) == "Welcome") then
+    return {}
+  end
+  return nil
+end
+
+function Div(el)
+  if not quarto.doc.is_format("typst") then
+    return nil
+  end
+  if el.identifier == "sec-welcome" then
+    return {}
+  end
+  return nil
+end
+
 function Pandoc(doc)
   if not quarto.doc.is_format("typst") then
     return nil

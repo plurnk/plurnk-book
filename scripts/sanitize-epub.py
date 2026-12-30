@@ -64,9 +64,24 @@ def sanitize_xhtml(filename: str, text: str) -> str:
                 text,
             )
 
-    # 5. Populate figure <img> alt text from sibling <figcaption>.
+    # 5. Retitle Web landing chapter (`ch001.xhtml` / `#sec-welcome`) to "Copyright and Editions" in EPUB.
+    if 'id="sec-welcome"' in text:
+        text = re.sub(r"(<title>)[^<]*?(</title>)", r"\1Copyright and Editions\2", text)
+        text = re.sub(r"(<h1\b[^>]*>)\s*Welcome\s*(</h1>)", r"\1Copyright and Editions\2", text)
+    elif filename.endswith("nav.xhtml"):
+        text = re.sub(r'(#sec-welcome"[^>]*>)\s*Welcome\s*(</a>)', r"\1Copyright and Editions\2", text)
+
+    # 6. Populate figure <img> alt text from sibling <figcaption>.
     text = populate_figure_alt(text)
     return text
+
+
+def sanitize_ncx(text: str) -> str:
+    return re.sub(
+        r"(<navLabel>\s*<text>)\s*Welcome\s*(</text>\s*</navLabel>\s*<content\s+src=\"[^\"]*#sec-welcome\")",
+        r"\1Copyright and Editions\2",
+        text,
+    )
 
 
 def sanitize_opf(text: str) -> str:
@@ -89,6 +104,10 @@ def main() -> None:
                 raw = cleaned.encode("utf-8")
             elif info.filename.endswith(".opf"):
                 cleaned = sanitize_opf(raw.decode("utf-8"))
+                ET.fromstring(cleaned.encode("utf-8"))
+                raw = cleaned.encode("utf-8")
+            elif info.filename.endswith(".ncx"):
+                cleaned = sanitize_ncx(raw.decode("utf-8"))
                 ET.fromstring(cleaned.encode("utf-8"))
                 raw = cleaned.encode("utf-8")
             entries.append((info, raw))

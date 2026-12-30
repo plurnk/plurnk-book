@@ -37,3 +37,20 @@ pre.sourceCode {
 .callout {
   border-radius: 4px;
 }
+
+.quarto-cover-image {
+  max-width: 34%;
+  margin: 0.25rem 0 1.25rem 1.75rem;
+  border: 1px solid #dfd9cd;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(28, 30, 33, 0.12);
+}
+
+@media (max-width: 575.98px) {
+  .quarto-cover-image {
+    float: none;
+    display: block;
+    max-width: 220px;
+    margin: 0 auto 1.5rem;
+  }
+}

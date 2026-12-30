@@ -119,8 +119,8 @@ const declaredQmds = [...quartoYml.matchAll(/^\s*-\s+([^\s#]+\.qmd)\s*$/gm)].map
 );
 assert.equal(
   declaredQmds.length,
-  29,
-  `Expected 29 .qmd entries in _quarto.yml (Preface + 24 chapters + 4 appendices/back-matter), found ${declaredQmds.length}`,
+  30,
+  `Expected 30 .qmd entries in _quarto.yml (Welcome + Preface + 24 chapters + 4 appendices/back-matter), found ${declaredQmds.length}`,
 );
 
 const diskQmds = walkFiles(ROOT, (f) => f.endsWith(".qmd")).sort();
@@ -228,15 +228,23 @@ assert.doesNotMatch(
 );
 
 const htmlIndex = path.join(ROOT, "_book", "index.html");
+const htmlPreface = path.join(ROOT, "_book", "preface.html");
 const pdfOut = path.join(ROOT, "_book", "Practicing-Plurnk.pdf");
 const epubOut = path.join(ROOT, "_book", "Practicing-Plurnk.epub");
 const noJekyll = path.join(ROOT, "_book", ".nojekyll");
 
 assert.ok(existsSync(htmlIndex), "Missing rendered _book/index.html");
+assert.ok(existsSync(htmlPreface), "Missing rendered _book/preface.html");
 assert.ok(existsSync(noJekyll), "Missing _book/.nojekyll for GitHub Pages");
 const sitemapXml = path.join(ROOT, "_book", "sitemap.xml");
 assert.ok(existsSync(sitemapXml), "Missing rendered _book/sitemap.xml");
 const indexHtmlContent = readFileSync(htmlIndex, "utf8");
+for (const asin of ["B0HYBJM6PY", "B0HYBXCFK6", "B0HYBWTNV8"]) {
+  assert.ok(
+    indexHtmlContent.includes(`https://www.amazon.com/dp/${asin}`),
+    `_book/index.html missing Amazon KDP link for ASIN ${asin}`,
+  );
+}
 assert.match(
   indexHtmlContent,
   /property="og:image"[^>]+cover-ebook\.png/,
@@ -312,6 +320,20 @@ const kindleCoverJpg = path.join(
 assert.ok(
   existsSync(kindleCoverJpg),
   "Missing rendered _book/kdp/Practicing-Plurnk-Kindle-Cover.jpg",
+);
+const epubCheck = spawnSync(
+  "python3",
+  [
+    "-c",
+    'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); ch1 = z.read("EPUB/text/ch001.xhtml").decode(); nav = z.read("EPUB/nav.xhtml").decode(); assert "Copyright and Editions" in ch1, "ch001 missing Copyright and Editions"; assert "Welcome to the online edition" not in ch1, "web Welcome leaked into EPUB ch001"; assert "Copyright and Editions" in nav, "nav.xhtml missing Copyright and Editions"',
+    epubOut,
+  ],
+  { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+);
+assert.equal(
+  epubCheck.status,
+  0,
+  `EPUB front-matter check failed:\n${epubCheck.stderr ?? ""}`,
 );
 
 function inspectPdfGeometry(pdfPath) {
