@@ -4,7 +4,7 @@
 
 Open-source manuscript for the book on how to plurnk, featuring [**Funishments**](https://github.com/possumtech/funishments) and **Scoutmaster Gookie** as the running application built *with* and *on* Plurnk's agentic operating environment.
 
-The complete book is freely readable online; purchasing a print or Kindle edition directly supports ongoing open-source Plurnk development.
+The complete book is [freely readable online](https://plurnk.github.io/plurnk-book/) (and downloadable as [PDF & EPUB](https://github.com/plurnk/plurnk-book/releases/latest)); purchasing a [Kindle](https://www.amazon.com/dp/B0HYBJM6PY), [Paperback](https://www.amazon.com/dp/B0HYBXCFK6), or [Hardcover](https://www.amazon.com/dp/B0HYBWTNV8) edition on Amazon directly supports ongoing open-source Plurnk development.
 
 See [`SPEC.md`](./SPEC.md) for the book architecture, terminology contracts, and build specification.
 

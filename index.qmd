@@ -28,4 +28,4 @@ The book moves in four stages from philosophy and virtual-machine anatomy to dai
 - **Appendices** (@sec-appendix-isa through @sec-appendix-glossary) keep the instruction-set quick reference, environment catalog, and Glossary of Plurnkisms within arm's reach.
 
 All code listings, examples, and build tooling in this repository are released under the **MIT License**, while the manuscript prose and illustrations are published under **CC BY-NC-ND 4.0** so the book stays freely readable online alongside published editions.
-Purchasing a print or Kindle copy directly supports ongoing open-source Plurnk development.
+Purchasing a [print or Kindle copy on Amazon](https://www.amazon.com/dp/B0HYBXCFK6) directly supports ongoing open-source Plurnk development.

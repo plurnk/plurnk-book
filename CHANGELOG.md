@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+- **Plurnk `v14.10`, `plurnk 14.6`, `plurnk-web 14.6`, and `plurnkbot 0.7.5` Alignment:**
+  - Documented ephemeral child-lifetime private-socket (`AF_UNIX`) CLI autostart (`plurnk#378`), release-pinned and SHA-256-verified `install.sh` (`glibc` & Alpine `musl`, `plurnk#376`, `#380`), best-effort `--share` export in `finally` on failed/cancelled runs (`plurnk#377`), and Harbor `ATIF-v1.7` trajectory export (`--format atif`, `plurnk-service#1830`).
+  - Updated Chapters 11–13, 21–22, and Appendices A–C for unified four-tier Functionality (`service` $\to$ `workspace` $\to$ `persona` $\to$ `session`), `--opt-in` catalog posture with shared Git checkouts and `plurnk-service host-cache` pre-warming, declarative `skills` and `mcp` selectors on `PERSONA.md`, `/version` / `/usage` / `/copy` / `/title` interactive parity, and retirement of the `...` composer sigil.
+  - Added the zero-ownership `PLURNK_EXECS_LAUNCHER` external OS sandbox wrapper seam (`bwrap`, `systemd-run`, `sandbox-exec`, `#1841`), `PLURNK_PROVIDERS_MAX_OUTPUT_TOKENS` (`#1838`), symmetrical `_PUBLIC_ONLY` / `_HTTPS_ONLY` / `_HOSTS` egress guards, and `plurnkbot 0.7.5` permission-matched `/mcp` tools and private owner-DM `507` storage alerts.
+- ***Funishments* Deep Skill Mounting & Unified Media Streaming (`#4`):**
+  - Updated Chapters 22 and 24 for `FUNISHMENTS_SKILLS_DIR` and `/skills/media` retirement, routing `skill://` and `workspace:///` media uniformly through `/chat/entries?target=...` with `ETag` / `304` revalidation and tying `kind: "event"` lossless transcripts back to Perpetual Stew preview pointers.
+- **Web Discoverability, Favicon, and Live Amazon Editions (`#5`):**
+  - Added `plurnk.svg` favicon, Open Graph & Twitter preview cards, `sitemap.xml`, `/llms.txt`, `App. A.N` Deep Skill appendix references, generalized the print copyright page stamp to `Plurnk v14`, and linked the live Amazon Kindle (`B0HYBJM6PY`), Paperback (`B0HYBXCFK6`), and Hardcover (`B0HYBWTNV8`) editions.
+
 ## 1.0.1
 
 - **Reader PDF Cleanup:** Removed the redundant prepended front-cover page from `Practicing-Plurnk.pdf` so the downloadable `7" × 10"` PDF opens directly onto the illustrated Syrian hamster Title Page (`Page i`) followed by Copyright & Disclaimers (`Page ii`), preserving exact `180`-page recto/verso parity.
