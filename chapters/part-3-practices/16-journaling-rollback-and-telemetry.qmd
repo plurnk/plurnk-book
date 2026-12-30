@@ -73,7 +73,7 @@ Instead, `plurnk share` and `plurnk-service share` snapshot the live database on
 # Pull a portable workspace digest from a local or remote daemon:
 plurnk share ./incident-42 --workspace ops
 
-# Or capture a digest automatically whenever a CI one-shot run exits:
+# Or capture a digest/trajectory in finally (even on failure or cancel):
 plurnk --workspace ci --auto --share ./ci-flight-record \
   "Verify release migration against staging fixtures."
 

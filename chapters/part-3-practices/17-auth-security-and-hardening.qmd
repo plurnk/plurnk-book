@@ -120,7 +120,7 @@ Prompt-injection payloads love two moves: tricking a session into reading intern
 Plurnk layers outbound network controls across every egress family:
 
 - **HTTP & WebSocket scheme confinement (`PLURNK_SCHEMES_HTTP_*`):** Set `PLURNK_SCHEMES_HTTP_ENABLED=0` to remove `http(s)://` and `ws(s)://` from the virtual machine completely. When web reads are needed, `PLURNK_SCHEMES_HTTP_HOSTS='["docs.example.org","*.rust-lang.org"]'` enforces an exact/wildcard hostname allowlist across initial requests and every redirect hop, `PLURNK_SCHEMES_HTTP_HTTPS_ONLY=1` blocks plaintext HTTP and TLS-downgrade redirects, cross-origin redirects automatically strip `Authorization` headers, and **`PLURNK_SCHEMES_HTTP_PUBLIC_ONLY=1`** runs dial-time DNS-lookup pinning—blocking loopback, RFC 1918 private LANs, link-local metadata IPs, and DNS-rebinding tricks (`403 url-not-public`) before opening a TCP socket. Meanwhile, mutating `POST`, `PUT`, remote `DELETE`, and WebSocket outbound frames always classify as `host` effects (`202` Proposal gate).
-- **Workspace MCP, Skill, and Provider egress locks:** In shared or untrusted workspaces, a project's `.agents/mcp.json` must not be allowed to spawn arbitrary local binaries or probe internal LAN ports. Setting `PLURNK_MCP_WORKSPACE_TRANSPORTS=streamable-http` restricts workspace-defined MCP servers exclusively to remote HTTP (reserving `stdio` subprocesses for host-tier operator config), while `PLURNK_MCP_PUBLIC_ONLY=1`, `PLURNK_SKILLS_PUBLIC_ONLY=1`, `PLURNK_PROVIDERS_PUBLIC_ONLY=1`, and `PLURNK_PROVIDERS_HTTPS_ONLY=1` extend the same DNS-pinned SSRF and TLS enforcement across MCP servers, Git skill clones, and custom model endpoints. (Recall too from @sec-two-stage-cascade that overriding a provider base URL in Stage-2 config automatically withholds host-tier API keys so a tenant cannot redirect your `OPENAI_API_KEY` to an attacker capture server.)
+- **Workspace MCP, Skill, and Provider egress locks:** In shared or untrusted workspaces, a project's `.agents/mcp.json` must not be allowed to spawn arbitrary local binaries or probe internal LAN ports. Setting `PLURNK_MCP_WORKSPACE_TRANSPORTS=streamable-http` restricts workspace-defined MCP servers exclusively to remote HTTP (reserving `stdio` subprocesses for host-tier operator config), while symmetrical `_PUBLIC_ONLY=1`, `_HTTPS_ONLY=1`, and `_HOSTS` allowlists across `PLURNK_MCP_*`, `PLURNK_SKILLS_*`, and `PLURNK_PROVIDERS_*` extend the same DNS-pinned SSRF, TLS, and hostname enforcement across MCP servers, Git skill clones, and custom model endpoints. (Recall too from @sec-two-stage-cascade that overriding a provider base URL in Stage-2 config automatically withholds host-tier API keys so a tenant cannot redirect your `OPENAI_API_KEY` to an attacker capture server.)
 
 ### Filesystem, Membership, and Hermetic Git Jailing
 
@@ -131,11 +131,11 @@ On disk, Plurnk enforces four independent barriers between a model turn and the 
 3. **Hermetic, hookless Git inspection (`PLURNK_SERVICE_GIT_ALLOWED`):** Cloning or inspecting an untrusted Git repository is a notorious remote-code-execution vector via `.git/hooks`, `core.fsmonitor`, or malicious `.git/config` `clean`/`process` filters. Whenever `plurnk-service` runs `git ls-files`, `git status`, or `git check-ignore`, it scrubs ambient `GIT_*` variables and global/system Git configs, forces `core.hooksPath=/dev/null` and `core.fsmonitor=false`, and refuses to inspect repositories declaring `filter.*.clean` or `filter.*.process` (`PLURNK_SERVICE_GIT_ALLOWED=0` disables Git inspection completely).
 4. **Ignore-CWD `.env` discipline:** Unlike tools that auto-load `.env` from whatever repository folder you happen to `cd` into, `plurnk-service` ignores working-directory `.env` files during boot so opening a hostile checkout never injects environment overrides into the daemon.
 
-### Subprocess Scrubbing and Host-Effect Circuit Breakers
+### Subprocess Scrubbing, OS Sandboxes, and Host-Effect Circuit Breakers
 
 Finally, when host subprocess execution (`sh`, `js`, `python3`) *is* enabled:
 
-- **Selective runtime disabling & privilege drop:** `PLURNK_EXECS_ONLY=` disables all local executors at once (or `PLURNK_EXECS_SH=0` disables shell while keeping `js`), and `PLURNK_EXECS_SPAWN_USER` drops child subprocesses to an unprivileged POSIX account.
+- **Selective runtime disabling, privilege drop, and external OS sandboxes:** `PLURNK_EXECS_ONLY=` disables all local executors at once (or `PLURNK_EXECS_SH=0` disables shell while keeping `js`), `PLURNK_EXECS_SPAWN_USER` drops child subprocesses to an unprivileged POSIX account, and host-only `PLURNK_EXECS_LAUNCHER` prepends an external OS sandbox wrapper (`bwrap --die-with-parent ...`, `systemd-run`, or macOS `sandbox-exec`) uniformly across every runtime availability probe and execution—delivering kernel-enforced filesystem and network isolation without dragging fragile distro jail engines inside `plurnk-service`.
 - **Environment secret scrubbing:** Child subprocesses and `stdio` MCP servers never inherit raw `process.env`; `plurnk-service` strips `PLURNK_*` configuration variables and model-provider API keys automatically (customizable via `PLURNK_SERVICE_EXEC_ENV_INHERIT` and `PLURNK_SERVICE_EXEC_ENV_EXCLUDE`), uses `0700`/`0600` scratch directories, and reaps runaway children with `SIGTERM` $\to$ `SIGKILL` grace deadlines.
 - **Host-effect burst circuit breakers (`PLURNK_SERVICE_HOST_EFFECT_BURST_MAX`):** Even when an operator enables automatic approval for routine `host` effects, setting `PLURNK_SERVICE_HOST_EFFECT_BURST_MAX=20` over `PLURNK_SERVICE_HOST_EFFECT_BURST_WINDOW_SEC=60` trips a workspace circuit breaker if a confused or prompt-injected loop fires twenty host mutations in a minute—immediately downgrading automatic execution back to human `review` (or `reject` when unattended) until a human explicitly resolves a gate or the reset window elapses.
 
@@ -170,6 +170,11 @@ PLURNK_SERVICE_EFFECT_HOST=review
 PLURNK_MEMBERS_AUTO_ADD=0
 PLURNK_MCP_WORKSPACE_TRANSPORTS=streamable-http
 PLURNK_MCP_PUBLIC_ONLY=1
+PLURNK_MCP_HTTPS_ONLY=1
+PLURNK_PROVIDERS_PUBLIC_ONLY=1
+PLURNK_PROVIDERS_HTTPS_ONLY=1
+PLURNK_SKILLS_PUBLIC_ONLY=1
+PLURNK_SKILLS_HTTPS_ONLY=1
 PLURNK_SCHEMES_HTTP_PUBLIC_ONLY=1
 PLURNK_SCHEMES_HTTP_HTTPS_ONLY=1
 ```

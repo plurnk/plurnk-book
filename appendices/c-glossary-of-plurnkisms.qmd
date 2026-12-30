@@ -54,7 +54,7 @@ When the model runs `kill` or `move` on a `log:///` path, the active prompt slim
 
 **Perpetual Context (Perpetual Stew)** — Plurnk's memory model: like a well-tended stockpot kept simmering across weeks, the model continuously distills lasting insights with `note` and retires spent tool receipts from `log:///` so sessions grow sharper over time instead of dumber.
 
-**Persona (`persona://`)** — Plurnk's declarative unit of inference (`PERSONA.md`), binding character instructions, presentation metadata (`title`, `metadata`), model/effort defaults, `visibility` (`workspace` or `actor`), capability `scopes`, and optional `output.schema.json` validation into one portable role.
+**Persona (`persona://`)** — Plurnk's declarative unit of inference (`PERSONA.md`), binding character instructions, presentation metadata (`title`, `metadata`), model/effort defaults, `visibility` (`workspace` or `actor`), capability `scopes`, active `skills` and `mcp` selectors, and optional `output.schema.json` validation into one portable role.
 
 **Plurnk** — **P**attern-**L**ookup **U**niversal **R**esource **N**etwor**k**.
 Capitalized (`Plurnk`) for the operating environment and virtual machine, monospace (`plurnk`) for the client binary, and lowercase (*plurnking*) for the craft of wielding it.

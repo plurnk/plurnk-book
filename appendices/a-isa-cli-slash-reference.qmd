@@ -154,7 +154,7 @@ plurnk.read({ path: "skill://scouts/badges/archery/index.md" }) // aside
 | `--auto`, `--yolo` | Conclude instead of parking on gates (`--auto`); auto-accept Proposals (`--yolo`) |
 | `--max-turns <n>`, `--timeout-ms <ms>` | Enforce inference turn budget (exit `2`) or wall-clock deadline (exit `3`) |
 | `--env-file[-if-exists] <path>` | Layer repeatable `.env` files into the client invocation cascade |
-| `--share <path>` | Save an unredacted diagnostic bundle automatically when the run ends |
+| `--share <dest>` | Export a digest or `.json` ATIF trajectory in `finally` (even on failure or cancel) |
 
 : High-frequency `plurnk` CLI flags {#tbl-ref-cli-flags tbl-colwidths="[38,62]"}
 

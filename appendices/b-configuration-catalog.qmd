@@ -58,8 +58,8 @@ Plurnk resolves configuration through one flat `KEY=VALUE` namespace evaluated i
 | `PLURNK_PERSONA` | *Default: unset.* Default persona slug bound onto newly created root sessions |
 | `PLURNK_PROVIDERS_EFFORT` | *Default: `adaptive`.* Reasoning policy (`adaptive`, `low`, `medium`, `high`, `xhigh`, `none`) |
 | `PLURNK_PROVIDERS_CACHE_AFFINITY` | *Default: `1`.* Preserve prefix-cache affinity across turns and provider lanes |
-| `PLURNK_PROVIDERS_OUTPUT_BUDGET` | *Default: `35%`.* Share of context window reserved for model completion output |
-| `PLURNK_PROVIDERS_PUBLIC_ONLY` | *Default: `0`.* Block provider base URLs resolving to loopback, link-local, or RFC 1918 IPs |
+| `PLURNK_PROVIDERS_OUTPUT_BUDGET` | *Default: `35%`.* Share of context window reserved for output (`..._MAX_OUTPUT_TOKENS` caps ceiling) |
+| `PLURNK_PROVIDERS_PUBLIC_ONLY` | *Default: `0`.* Block non-public provider IPs (paired with `..._HTTPS_ONLY` and `..._HOSTS`) |
 
 : Model routing, reasoning effort, and provider variables {#tbl-cfg-models tbl-colwidths="[48,52]"}
 
@@ -73,9 +73,10 @@ Plurnk resolves configuration through one flat `KEY=VALUE` namespace evaluated i
 | `PLURNK_SERVICE_PROJECT_ROOT_BASE` | *Default: empty.* Jail all workspace project roots beneath this directory (`none` = headless only) |
 | `PLURNK_SERVICE_GIT_ALLOWED` | *Default: `1`.* Permit hookless Git indexing and status (`0` locks Git out permanently) |
 | `PLURNK_SERVICE_EXEC_ENV_INHERIT` | *Default: safe POSIX list.* Allowlist of host env vars passed to `sh`/`js`/`python3` children |
+| `PLURNK_EXECS_SPAWN_USER` | *Default: unset.* Drop subprocesses to POSIX user/UID (`PLURNK_EXECS_LAUNCHER` wraps OS sandboxes) |
 | `PLURNK_SERVICE_HOST_EFFECT_BURST_MAX` | *Default: `-1` (off).* Trip circuit breaker back to `review` if host ops exceed burst count |
-| `PLURNK_MCP_WORKSPACE_TRANSPORTS` | *Default: `stdio,streamable-http`.* Allowed MCP transports (`""` locks out runtime MCP additions) |
-| `PLURNK_SKILLS_WORKSPACE_SOURCES` | *Default: `mcp,git,local`.* Permitted skill origins (`PLURNK_SKILLS_PUBLIC_ONLY=1` blocks private IPs) |
+| `PLURNK_MCP_WORKSPACE_TRANSPORTS` | *Default: `stdio,streamable-http`.* Allowed MCP transports (paired with `..._PUBLIC_ONLY`, `..._HTTPS_ONLY`, `..._HOSTS`) |
+| `PLURNK_SKILLS_WORKSPACE_SOURCES` | *Default: `mcp,git,local`.* Permitted skill origins (paired with `..._PUBLIC_ONLY`, `..._HTTPS_ONLY`, `..._HOSTS`) |
 | `PLURNK_SCHEMES_HTTP_PUBLIC_ONLY` | *Default: `0`.* Enforce DNS-pinned public-IP egress on `http(s)://` and `ws(s)://` schemes |
 | `PLURNK_SERVICE_EXTENSIONS` | *Default: empty.* Comma-separated plugin package names admitted at daemon startup |
 | `PLURNK_SERVICE_CLIENT_CONFIG` | *Default: safe workspace keys.* Allowlist of variables mutable via Stage-2 `/config` |
@@ -102,14 +103,14 @@ Plurnk resolves configuration through one flat `KEY=VALUE` namespace evaluated i
 
 | Client Variable or Workspace File | Role |
 | :--- | :--- |
-| `PLURNK_CLIENT_AUTOSTART` | *Default: `1`.* Auto-launch local `plurnk-service` on connection refusal (`0` = attach-only) |
+| `PLURNK_CLIENT_AUTOSTART` | *Default: `1`.* Run a child-lifetime private-socket service when nothing listens locally (`0` = attach-only) |
 | `PLURNK_CLIENT_TERM_SESSION` | *Default: `session1`.* Default session resumed when `plurnk` opens interactive Term |
 | `PLURNK_CLIENT_PREVIEW_LINES` | *Default: `3`.* Receipt body lines shown inline in Plurnk Term (`..._HISTORY_ENTRIES=50`) |
 | `PLURNK_CLIENT_COLOR` / `NO_COLOR` | *Default: `auto`.* ANSI color mode (`always`, `auto`, `never`; `NO_COLOR=1` forces plain text) |
 | `AGENTS.md` / `AGENTS.local.md` | Committed team policy and untracked personal overrides loaded as standing context |
 | `SPEC.md` | Behavioral contracts and architecture specifications read on demand by heading/pattern |
 | `.agents/skills/<name>/SKILL.md` | Project Agent Skills and Deep Skills discovered into `skill://<name>/` |
-| `.agents/personas/<name>/PERSONA.md` | Declarative persona definitions (`title`, `scopes`, `visibility`, `metadata`, `output.schema.json`) |
+| `.agents/personas/<name>/PERSONA.md` | Declarative persona definitions (`title`, `scopes`, `skills`, `mcp`, `visibility`, `metadata`) |
 | `.agents/mcp.json` *(+ `mcp.d/*.json`)* | Declarative outbound MCP servers and `"plurnkSkills"` SEP-2640 skill activations |
 
 : Client environment knobs and standard workspace files {#tbl-cfg-client tbl-colwidths="[46,54]"}

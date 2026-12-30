@@ -142,7 +142,7 @@ Look at how much leverage those forty lines unlock across every workspace:
 When you want sessions (or zero-token `plurnk schedule` macros) to run inline programs or workspace script files through a new interpreter or sandbox—say `lua`, `deno`, `Rscript`, or an isolated microVM runner—you author an `exec` plugin against `@plurnk/plurnk-execs`.
 
 Executors deliberately live inside a **zero-privilege capability slice**: an executor never imports `@plurnk/plurnk-service`, never touches SQLite or session state, and never spawns mysterious background sockets.
-Core owns Proposal admission, `exec:///<tag>/<id>#<channel>` stream storage, environment secret scrubbing, `PLURNK_EXECS_ONLY` / `PLURNK_EXECS_<TAG>=0` policy gates, `PLURNK_EXECS_SPAWN_USER` account switching, and process-group cancellation; your executor simply maps `(runtime, body, target)` to output channel writes.
+Core owns Proposal admission, `exec:///<tag>/<id>#<channel>` stream storage, environment secret scrubbing, `PLURNK_EXECS_ONLY` / `PLURNK_EXECS_<TAG>=0` policy gates, `PLURNK_EXECS_SPAWN_USER` account switching, `PLURNK_EXECS_LAUNCHER` OS sandbox wrapping, and process-group cancellation; your executor simply maps `(runtime, body, target)` to output channel writes.
 
 Declare `"kind": "exec"` and your runtime metadata in `package.json`:
 

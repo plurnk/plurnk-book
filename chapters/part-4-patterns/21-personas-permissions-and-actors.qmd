@@ -107,6 +107,13 @@ scopes:
   - mcp:funishments
   - net:read
   - schedule:write
+skills:
+  - scouts
+  - curriculum
+  - play
+mcp:
+  - brave
+  - funishments
 ---
 
 Follow `AGENTS.md` and the living reward framework in

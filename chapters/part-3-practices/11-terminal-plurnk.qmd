@@ -106,9 +106,9 @@ Every command family in @tbl-term-subsystem-families works identically from your
 | Command Family | Scope Tiers | What Operators Manage Directly (Zero Tokens) |
 | :--- | :--- | :--- |
 | `/config` | `session`, `workspace`, `service` | Runtime configuration overrides, model aliases, and `--secret` encrypted API keys |
-| `/mcp` | `workspace`, `service` | MCP Registry `discover`, `stdio` & authenticated HTTP `add`/`replace`, `secrets`, `skills`, and loopback `oauth` |
-| `/skills` | `workspace`, `service` | Portable `SKILL.md` playbooks (`discover`, `add --ref`, `enable`, `disable`, `remove`) |
-| `/personas` | `workspace`, `service` | `PERSONA.md` roles, default `model`/`effort`, `--scopes` capability ceilings, `--visibility`, and `--output-schema` |
+| `/mcp` | `session`, `workspace`, `service` | MCP Registry `discover`, `stdio` & HTTP `add`/`replace` (`--opt-in`), `secrets`, `skills`, `oauth`, and session toggles |
+| `/skills` | `session`, `workspace`, `service` | Portable `SKILL.md` playbooks (`discover`, `add --ref`, `--opt-in`, `enable`, `disable`, `remove`) |
+| `/personas` | `workspace`, `service` | `PERSONA.md` roles, default `model`/`effort`, `--scopes` ceilings, `--skills`/`--mcp` bindings, and `--visibility` |
 | `/actors` | `workspace` | Workspace participant roster (`list`, `set`, `remove`) and admission `policy` (`open` vs. `closed`) |
 | `/members` | `workspace` | Project file inclusion and `!` exclusion globs with live `discover` match counts |
 | `/env` | `session`, `workspace`, `service` | Subprocess environment variables (`set`, `unset`, `enable`, `disable`, `import <dotenv>`) |

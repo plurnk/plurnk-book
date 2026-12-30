@@ -119,13 +119,13 @@ When **Funishments** renders that card in Sam's browser, its Markdown sanitizer 
 ## Mounting Deep Skills Alongside Domain MCP Skills {#sec-composing-deep-skills}
 
 Because a Deep Skill is just a standard skill directory, domain knowledge corpora stay cleanly decoupled from your application server.
-Large reference archives—such as `skill://scouts/`, `skill://curriculum/`, `skill://ap/`, or even *Practicing Plurnk* itself (compiled on every push into a four-tier Deep Skill on its `skill` Git branch)—mount directly on `plurnk-service`, while **Funishments**'s `/mcp` endpoint publishes only the application's own built-in `skill://play/SKILL.md` artifact grammar via the official MCP `SkillsExtension` (`@modelcontextprotocol/server/ext/skills`):
+Large reference archives—such as `skill://scouts/`, `skill://curriculum/`, `skill://ap/`, or even *Practicing Plurnk* itself (compiled on every push into a four-tier Deep Skill on its `skill` Git branch)—can be cataloged once at `service` scope with `--opt-in` (sharing one Git checkout across the daemon, or pre-warming read-only host directories into `host.db` via `plurnk-service host-cache`), while **Funishments**'s `/mcp` endpoint publishes only the application's own built-in `skill://play/SKILL.md` artifact grammar via the official MCP `SkillsExtension` (`@modelcontextprotocol/server/ext/skills`):
 
 ```bash
-# Mount reference Deep Skills directly on plurnk-service:
-plurnk skills --scope service add scouts ~/.local/share/skills/scouts
-plurnk skills --scope service add curriculum ~/.local/share/skills/curriculum
-plurnk skills --scope service add plurnk-book \
+# Catalog shared Deep Skills once on plurnk-service (opt-in per workspace/persona):
+plurnk skills --scope service add --opt-in scouts ~/.local/share/skills/scouts
+plurnk skills --scope service add --opt-in curriculum ~/.local/share/skills/curriculum
+plurnk skills --scope service add --opt-in plurnk-book \
   https://github.com/plurnk/plurnk-book.git --ref skill
 ```
 

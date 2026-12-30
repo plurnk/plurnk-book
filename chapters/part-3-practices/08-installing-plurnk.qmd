@@ -23,7 +23,7 @@ npm install -g --ignore-scripts --omit=optional @plurnk/plurnk-service
 
 Seasoned Unix operators are rightly suspicious of mystery installers and global `npm` commands, so two details here are worth calling out explicitly.
 First, passing `--ignore-scripts` guarantees that `npm` never executes arbitrary `postinstall` hooks from transitive dependencies during installation.
-Second, the POSIX `install.sh` script requires no root privileges: by default it installs cleanly under your user home (`~/.local/share/plurnk` and `~/.local/bin`), fetches an isolated, checksum-verified Node.js 26 runtime only if your host lacks one, wires up manual pages, shell completions (`bash`, `zsh`, and `fish`), desktop launcher entries, and `systemd` user units, and honors standard `PREFIX` and `DESTDIR` variables for native distro packaging (such as Arch/AUR and Omarchy's `omarchy install ai cli plurnk`).
+Second, the POSIX `install.sh` script requires no root privileges: by default it installs cleanly under your user home (`~/.local/share/plurnk` and `~/.local/bin`), SHA-256-verifies both the pinned release archive (`--version` / `--sha256`) and an isolated `glibc` or Alpine `musl` Node.js 26 runtime (downloaded only if your host lacks one) before touching disk, wires up manual pages, shell completions (`bash`, `zsh`, and `fish`), desktop launcher entries, and `systemd` user units, and honors standard `PREFIX` and `DESTDIR` variables for native distro packaging (such as Arch/AUR and Omarchy's `omarchy install ai cli plurnk`).
 If you work inside ephemeral cloud sandboxes or GitHub Codespaces, adding the `devcontainer/plurnk` feature drops the exact same environment into any Dev Container specification.
 
 Once installed, Plurnk keeps every file it owns strictly inside standard XDG directories rather than scattering hidden dotfiles across your home folder (@tbl-xdg-layout).
@@ -46,9 +46,11 @@ Before running your first prompt, store at least one provider API key in the dae
 # Prompts hidden on stdin so the key never lands in your shell history:
 plurnk daemon config set DEEPSEEK_API_KEY
 
-# Auto-starts plurnk-service on 127.0.0.1:1066 if nothing is listening yet:
+# Zero-daemon smoke test (spawns a child-lifetime private-socket service):
 plurnk "What is the Scout Oath?"
-curl -fsS http://127.0.0.1:1066/health
+
+# Or start a persistent local daemon on 127.0.0.1:1066:
+plurnk daemon start && curl -fsS http://127.0.0.1:1066/health
 ```
 
 ::: {.callout-important title="The Daemon Owns the Keys"}
@@ -60,12 +62,12 @@ Once that smoke test returns `{"status":"pass"}`, your environment is live; @sec
 
 ## Daemon Supervision and Scale-to-Zero Hibernation {#sec-supervision-and-hibernation}
 
-Out of the box, you don't have to touch an init system at all: whenever you run `plurnk` and nothing is listening on port `1066`, the client quietly launches `plurnk-service` in the background and attaches to it.
-As soon as Plurnk becomes permanent infrastructure on a workstation or server, however, handing lifecycle ownership to the operating system unlocks cleaner logging, crash recovery, and scale-to-zero memory discipline (@tbl-supervision-postures).
+Out of the box, you don't have to touch an init system to run your first prompt: whenever you run `plurnk` and nothing is listening locally, the client spawns a child-lifetime `plurnk-service` bound to a private `0700` Unix domain socket and shuts it down cleanly the moment your command or Plurnk Term session exits—never leaving an orphan background daemon squatting on port `1066` or freezing a random shell's working directory.
+As soon as you want sessions, schedules, or browser tabs to outlive a single terminal command, handing lifecycle ownership to `plurnk daemon start` or the operating system unlocks persistent background loops, crash recovery, and scale-to-zero memory discipline (@tbl-supervision-postures).
 
 | Posture | Mechanism | Best Fit |
 | :--- | :--- | :--- |
-| **Client autostart** | Automatic first-launch spawn from `plurnk` | Zero-ceremony laptop trial and ad-hoc local work |
+| **Ephemeral autostart** | Child-lifetime private `AF_UNIX` spawn from `plurnk` | Zero-ceremony CLI one-shots, CI steps, and ad-hoc local trials |
 | **Always-on service** | `systemd --user` (`plurnk.service`), `brew services` / `launchd`, or Docker | Hosts running background schedules, `plurnkbot`, or remote Web/IDE clients |
 | **Scale-to-zero socket** | `plurnk.socket` activation + timed idle hibernation | Laptops and multi-service homelabs where an idle daemon should burn `0 MB` of RAM |
 
@@ -113,7 +115,7 @@ Once an admitted `sh`, `js`, or `python3` command—or a local `stdio` MCP serve
 Match your deployment boundary to who and what will touch the daemon:
 
 - **Solo workstation:** Stick with the default `127.0.0.1:1066` loopback listener (which admits local connections with zero password friction) or bind a filesystem-permissioned Unix domain socket (`PLURNK_SOCKET=/run/user/1000/plurnk.sock`) when you want no TCP listener on the host at all.
-- **Privilege-separated or tool-only hosts:** Isolate child execution under a dedicated unprivileged OS user with `PLURNK_EXECS_SPAWN_USER`, or disable local host executors altogether (`PLURNK_EXECS_ONLY=`) on daemons meant strictly to coordinate remote HTTP MCP tools and reasoning sessions.
+- **Privilege-separated, sandboxed, or tool-only hosts:** Isolate child execution under a dedicated unprivileged OS user with `PLURNK_EXECS_SPAWN_USER`, wrap subprocesses in an external OS sandbox (`bwrap`, `systemd-run`, or `sandbox-exec`) via `PLURNK_EXECS_LAUNCHER` (@sec-securing-and-hardening), or disable local host executors altogether (`PLURNK_EXECS_ONLY=`) on daemons meant strictly to coordinate remote HTTP MCP tools and reasoning sessions.
 - **Shared networks, tailnets, and remote access:** Never bind an unauthenticated daemon directly to `0.0.0.0` on an untrusted network. Terminate TLS through an authenticating reverse proxy (using the bundled `plurnk.nginx.conf` template, Caddy, or Tailscale Serve, taking care to forward WebSocket upgrades on `/acp` and disable proxy buffering on `/notifications` SSE) and enable OIDC / OAuth 2.1 bearer verification (@sec-environment-cascade).
 
 ## Containers, Orchestrators, and CI/CD {#sec-containers-orchestrators-ci}
