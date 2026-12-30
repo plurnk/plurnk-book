@@ -545,6 +545,11 @@ for (const mdFile of skillMdFiles) {
       /\{#(?:sec|tbl|fig)-|tbl-colwidths|^:{3,}\s*\{\.callout|\$\\(?:to|leftrightarrow)\$/,
       `skill/${relSkill}:${i + 1}: leaked Quarto/TeX markup in '${line}'`,
     );
+    assert.doesNotMatch(
+      plain,
+      /§[A-Za-z]/,
+      `skill/${relSkill}:${i + 1}: unbraced §<letter> conflicts with plurnk-spec-check in '${line}'`,
+    );
 
     for (const linkM of plain.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)) {
       const href = linkM[1];

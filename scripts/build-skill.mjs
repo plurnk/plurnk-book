@@ -382,6 +382,10 @@ function scanSymbols(units) {
   return symbols;
 }
 
+function formatSectionNumber(num) {
+  return /^\d/.test(num) ? `§${num}` : `App. ${num}`;
+}
+
 function formatXrefLink(fromOutRel, target) {
   const relFile =
     fromOutRel === target.outRel
@@ -399,7 +403,7 @@ function formatXrefLink(fromOutRel, target) {
     return `[${target.unitPrefix}: *${target.title}*](${href})`;
   }
   if (target.number) {
-    return `[§${target.number} (*${target.title}*)](${href})`;
+    return `[${formatSectionNumber(target.number)} (*${target.title}*)](${href})`;
   }
   return `[*${target.title}*](${href})`;
 }
@@ -704,7 +708,7 @@ function buildPartIndex(part, partUnits) {
     const baseFile = path.posix.basename(unit.outRel);
     const subSecs = unit.sections
       .filter((s) => s.level === 2)
-      .map((s) => `[§${s.number} ${s.title}](${baseFile}#${s.id})`)
+      .map((s) => `[${formatSectionNumber(s.number)} ${s.title}](${baseFile}#${s.id})`)
       .join("<br>");
     const mediaSummary = `${unit.figures.length} fig · ${unit.tables.length} tbl · ${unit.listings.length} listings`;
     lines.push(
@@ -748,7 +752,7 @@ function buildAppendicesIndex(appendixUnits) {
     const baseFile = path.posix.basename(unit.outRel);
     const subSecs = unit.sections
       .filter((s) => s.level === 2)
-      .map((s) => `[§${s.number} ${s.title}](${baseFile}#${s.id})`)
+      .map((s) => `[${formatSectionNumber(s.number)} ${s.title}](${baseFile}#${s.id})`)
       .join("<br>");
     lines.push(
       `| [**${unit.prefixLabel}: ${unit.title}**](${baseFile}#${unit.rootSecId}) | \`${baseFile}\` | ${subSecs || "—"} |`,
@@ -995,7 +999,7 @@ export function buildPlurnkBookSkill(options = {}) {
         .sort((a, b) => b.score - a.score)
         .slice(0, 8)
         .map(({ section: s }) => ({
-          ref: s.number ? `§${s.number}` : s.unitPrefix,
+          ref: s.number ? formatSectionNumber(s.number) : s.unitPrefix,
           title: s.title,
           path: `${s.outRel}#${s.id}`,
         })),
