@@ -1,0 +1,4821 @@
+{
+  "skill": "plurnk-book",
+  "title": "Practicing Plurnk: Building Agentic Solutions with Plurnk",
+  "author": "Matt Parrott",
+  "edition": 1,
+  "license": {
+    "prose": "CC-BY-NC-ND-4.0",
+    "code": "MIT"
+  },
+  "counts": {
+    "parts": 4,
+    "chapters": 24,
+    "appendices": 3,
+    "sections": 130,
+    "figures": 13,
+    "tables": 50,
+    "codeListings": 91,
+    "indexedConcepts": 97
+  },
+  "parts": [
+    {
+      "slug": "part-1-principles",
+      "number": "I",
+      "title": "Plurnky Principles",
+      "summary": "Architectural philosophy: why stochastic intelligence needs an agentic operating environment, self-curated Perpetual Context over lossy transcript compaction, and defending the virtual machine while standardizing outer protocol boundaries.",
+      "indexPath": "parts/part-1-principles/index.md"
+    },
+    {
+      "slug": "part-2-paradigms",
+      "number": "II",
+      "title": "Plurnky Paradigms",
+      "summary": "Core virtual-machine model: the three principals (model, client, _plurnk), workspaces/sessions/loops/turns, the constant mcp wire envelope and RENO, URI schemes, seven resource/curation verbs, six bulk pattern dialects, host/workspace subsystems, and Open Messages.",
+      "indexPath": "parts/part-2-paradigms/index.md"
+    },
+    {
+      "slug": "part-3-practices",
+      "number": "III",
+      "title": "Plurnky Practices",
+      "summary": "Operational and programmable surfaces: systemd socket-activated installation, the two-stage nine-layer configuration cascade, Unix CLI fd 3/fd 4 pipelines, Plurnk Term, Plurnk Web & Desktop, AGENTS.md/SKILL.md/PERSONA.md, /acp application runtimes & plurnkbot, /notifications SSE & schedule:///, journaling/rewind/OTel, OAuth 2.1/WAG/ID-JAG hardening, MCP/web integrations, and daemon plugins.",
+      "indexPath": "parts/part-3-practices/index.md"
+    },
+    {
+      "slug": "part-4-patterns",
+      "number": "IV",
+      "title": "Plurnky Patterns",
+      "summary": "Full-stack production recipes built around Funishments and Scoutmaster Gookie: lazy agentic application topology, three-role tenancy with SCIM actors and confined PERSONA.md ceilings, zero-RAG Deep Skills with EXIF figure metadata, narrow domain /mcp surfaces, and calm obligation-driven UX.",
+      "indexPath": "parts/part-4-patterns/index.md"
+    }
+  ],
+  "preface": {
+    "title": "Preface",
+    "path": "preface.md",
+    "rootAnchor": "sec-preface",
+    "sections": [
+      {
+        "id": "sec-preface",
+        "level": 1,
+        "title": "Preface",
+        "anchorPath": "preface.md#sec-preface"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "part": "part-1-principles",
+      "title": "An Overview of Plurnk",
+      "path": "parts/part-1-principles/01-overview.md",
+      "uri": "skill://plurnk-book/parts/part-1-principles/01-overview.md",
+      "rootAnchor": "sec-overview",
+      "abstract": "You can't strike a moving target by aiming directly at it. When I started building Plurnk, agentic development was clearly the target, but it was moving faster than anything in the history of software. To build an environment that wouldn't be obsolete on arrival, I had to lead the target—aiming somewhere far afield, fiercely opinionated, and bordering on the absurd.",
+      "figureCount": 1,
+      "tableCount": 0,
+      "listingCount": 2,
+      "listingLanguages": [
+        "bash"
+      ],
+      "sections": [
+        {
+          "id": "sec-overview",
+          "number": "1",
+          "level": 1,
+          "title": "An Overview of Plurnk",
+          "anchorPath": "parts/part-1-principles/01-overview.md#sec-overview"
+        },
+        {
+          "id": "sec-leading-the-target",
+          "number": "1.1",
+          "level": 2,
+          "title": "Leading the Target",
+          "anchorPath": "parts/part-1-principles/01-overview.md#sec-leading-the-target"
+        },
+        {
+          "id": "sec-persistent-plurnking",
+          "number": "1.2",
+          "level": 2,
+          "title": "Persistent Plurnking",
+          "anchorPath": "parts/part-1-principles/01-overview.md#sec-persistent-plurnking"
+        },
+        {
+          "id": "sec-meet-funishments",
+          "number": "1.3",
+          "level": 2,
+          "title": "Meet Funishments",
+          "anchorPath": "parts/part-1-principles/01-overview.md#sec-meet-funishments"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "part": "part-1-principles",
+      "title": "The Perpetual Stew",
+      "path": "parts/part-1-principles/02-perpetual-stew.md",
+      "uri": "skill://plurnk-book/parts/part-1-principles/02-perpetual-stew.md",
+      "rootAnchor": "sec-perpetual-stew",
+      "abstract": "At bottom, an LLM is a simple machine: context goes in, tokens come out. The output is only ever as good as the input. An agentic operating environment's first priority, then, is protecting the quality of that context—which boils down to three cardinal rules.",
+      "figureCount": 0,
+      "tableCount": 1,
+      "listingCount": 2,
+      "listingLanguages": [
+        "text",
+        "js"
+      ],
+      "sections": [
+        {
+          "id": "sec-perpetual-stew",
+          "number": "2",
+          "level": 1,
+          "title": "The Perpetual Stew",
+          "anchorPath": "parts/part-1-principles/02-perpetual-stew.md#sec-perpetual-stew"
+        },
+        {
+          "id": "sec-against-compaction",
+          "number": "2.1",
+          "level": 2,
+          "title": "Against Compaction",
+          "anchorPath": "parts/part-1-principles/02-perpetual-stew.md#sec-against-compaction"
+        },
+        {
+          "id": "sec-simmering-the-stew",
+          "number": "2.2",
+          "level": 2,
+          "title": "Simmering the Stew",
+          "anchorPath": "parts/part-1-principles/02-perpetual-stew.md#sec-simmering-the-stew"
+        },
+        {
+          "id": "sec-boiling-the-pot",
+          "number": "2.3",
+          "level": 2,
+          "title": "Boiling the Pot",
+          "anchorPath": "parts/part-1-principles/02-perpetual-stew.md#sec-boiling-the-pot"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "part": "part-1-principles",
+      "title": "Defend the VM, Standardize the Boundary",
+      "path": "parts/part-1-principles/03-defend-the-vm.md",
+      "uri": "skill://plurnk-book/parts/part-1-principles/03-defend-the-vm.md",
+      "rootAnchor": "sec-defend-the-vm",
+      "abstract": "Applied to agentic tooling, Rich Sutton's *Bitter Lesson*—that general methods scaling with intelligence inevitably outrun clever hand-coded domain tricks—is usually read as a mandate to build the thinnest possible harness. In the popular imagination, the harness will simply wither away like the state after a Communist revolution. Plurnk rejects that conclusion in favor of what looks, at first glance, like a deliberately \"fat\" runtime.",
+      "figureCount": 0,
+      "tableCount": 1,
+      "listingCount": 0,
+      "listingLanguages": [],
+      "sections": [
+        {
+          "id": "sec-defend-the-vm",
+          "number": "3",
+          "level": 1,
+          "title": "Defend the VM, Standardize the Boundary",
+          "anchorPath": "parts/part-1-principles/03-defend-the-vm.md#sec-defend-the-vm"
+        },
+        {
+          "id": "sec-bitter-lesson-vm",
+          "number": "3.1",
+          "level": 2,
+          "title": "Muscle, Not Fat",
+          "anchorPath": "parts/part-1-principles/03-defend-the-vm.md#sec-bitter-lesson-vm"
+        },
+        {
+          "id": "sec-open-standards-surface",
+          "number": "3.2",
+          "level": 2,
+          "title": "Open Standards at the Surface",
+          "anchorPath": "parts/part-1-principles/03-defend-the-vm.md#sec-open-standards-surface"
+        },
+        {
+          "id": "sec-unix-bedrock",
+          "number": "3.3",
+          "level": 2,
+          "title": "Standing on Unix Bedrock",
+          "anchorPath": "parts/part-1-principles/03-defend-the-vm.md#sec-unix-bedrock"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "part": "part-2-paradigms",
+      "title": "The Plurnk Environment",
+      "path": "parts/part-2-paradigms/04-the-plurnk-environment.md",
+      "uri": "skill://plurnk-book/parts/part-2-paradigms/04-the-plurnk-environment.md",
+      "rootAnchor": "sec-plurnk-environment",
+      "abstract": "Every Plurnk session lives inside a workspace. A workspace usually wraps a project folder on disk (though folderless workspaces like a group chat or household room work the same way), and it also provides shared virtual extended storage across all sessions in that workspace.",
+      "figureCount": 0,
+      "tableCount": 1,
+      "listingCount": 1,
+      "listingLanguages": [
+        "json"
+      ],
+      "sections": [
+        {
+          "id": "sec-plurnk-environment",
+          "number": "4",
+          "level": 1,
+          "title": "The Plurnk Environment",
+          "anchorPath": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-plurnk-environment"
+        },
+        {
+          "id": "sec-workspaces-sessions-loops",
+          "number": "4.1",
+          "level": 2,
+          "title": "Workspaces, Sessions, Loops, and Turns",
+          "anchorPath": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-workspaces-sessions-loops"
+        },
+        {
+          "id": "sec-three-principals",
+          "number": "4.2",
+          "level": 2,
+          "title": "Three Principals, One Machine",
+          "anchorPath": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-three-principals"
+        },
+        {
+          "id": "sec-laziness-and-forgiveness",
+          "number": "4.3",
+          "level": 2,
+          "title": "Laziness and Forgiveness",
+          "anchorPath": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-laziness-and-forgiveness"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "part": "part-2-paradigms",
+      "title": "The Plurnk Primitives",
+      "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md",
+      "uri": "skill://plurnk-book/parts/part-2-paradigms/05-the-plurnk-primitives.md",
+      "rootAnchor": "sec-plurnk-primitives",
+      "abstract": "Plurnk is relentlessly lazy about what it pushes into the model's context, and equally eager about what it ingests behind the scenes. Every non-binary file in the workspace, every log receipt, and every virtual entry is indexed automatically as it enters the database: Plurnk runs Tree-sitter across code files to extract a structural symbol graph, feeds text through SQLite's full-text search (FTS5) engine, and parses structured documents as JSON and XML/HTML trees.",
+      "figureCount": 0,
+      "tableCount": 1,
+      "listingCount": 2,
+      "listingLanguages": [
+        "markdown",
+        "js"
+      ],
+      "sections": [
+        {
+          "id": "sec-plurnk-primitives",
+          "number": "5",
+          "level": 1,
+          "title": "The Plurnk Primitives",
+          "anchorPath": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-primitives"
+        },
+        {
+          "id": "sec-bulk-pattern-matching",
+          "number": "5.1",
+          "level": 2,
+          "title": "Bulk Pattern Matching at Scale",
+          "anchorPath": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-bulk-pattern-matching"
+        },
+        {
+          "id": "sec-everything-is-a-uri",
+          "number": "5.2",
+          "level": 2,
+          "title": "Everything Is a URI",
+          "anchorPath": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-everything-is-a-uri"
+        },
+        {
+          "id": "sec-plurnk-server",
+          "number": "5.3",
+          "level": 2,
+          "title": "The Plurnk Server",
+          "anchorPath": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "part": "part-2-paradigms",
+      "title": "The Plurnk Subsystems",
+      "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md",
+      "uri": "skill://plurnk-book/parts/part-2-paradigms/06-the-plurnk-subsystems.md",
+      "rootAnchor": "sec-plurnk-subsystems",
+      "abstract": "Earlier, we discussed how Plurnk delivers a model-optimized agentic operating environment instead of lazily falling back to the shell. That was a lie. I am a dishonest person with a toxic relationship with the truth. Plurnk absolutely can and will run shell commands—it simply does so on Plurnk's terms, exposing host execution as MCP tool operations that produce addressable streams the model handles with standard Plurnk patterns and paradigms.",
+      "figureCount": 0,
+      "tableCount": 2,
+      "listingCount": 2,
+      "listingLanguages": [
+        "json",
+        "js"
+      ],
+      "sections": [
+        {
+          "id": "sec-plurnk-subsystems",
+          "number": "6",
+          "level": 1,
+          "title": "The Plurnk Subsystems",
+          "anchorPath": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-plurnk-subsystems"
+        },
+        {
+          "id": "sec-host-runtimes",
+          "number": "6.1",
+          "level": 2,
+          "title": "Host Runtimes and Streams",
+          "anchorPath": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-host-runtimes"
+        },
+        {
+          "id": "sec-workspace-subsystems",
+          "number": "6.2",
+          "level": 2,
+          "title": "Workspace Subsystems",
+          "anchorPath": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-workspace-subsystems"
+        },
+        {
+          "id": "sec-proposals-and-scopes",
+          "number": "6.3",
+          "level": 2,
+          "title": "Proposals and Capability Scopes",
+          "anchorPath": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-proposals-and-scopes"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "part": "part-2-paradigms",
+      "title": "The Plurnk Messaging Model",
+      "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md",
+      "uri": "skill://plurnk-book/parts/part-2-paradigms/07-the-plurnk-messaging-model.md",
+      "rootAnchor": "sec-plurnk-messaging",
+      "abstract": "Treating the end of a model's response as proof that a job is finished breaks down as soon as work spans multiple turns or actors. When a model stops calling tools and emits a paragraph of prose, text alone cannot tell you whether that prose is the final deliverable, a mid-flight status update, a clarifying question, or an early surrender after dropping half the prompt on the floor. Throw a second message into the middle of an active run—from an impatient human, a fired timer, or a peer session—and an implicit turn loop quickly loses track of who is still owed an answer.",
+      "figureCount": 1,
+      "tableCount": 1,
+      "listingCount": 2,
+      "listingLanguages": [
+        "js"
+      ],
+      "sections": [
+        {
+          "id": "sec-plurnk-messaging",
+          "number": "7",
+          "level": 1,
+          "title": "The Plurnk Messaging Model",
+          "anchorPath": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-plurnk-messaging"
+        },
+        {
+          "id": "sec-open-messages",
+          "number": "7.1",
+          "level": 2,
+          "title": "Open Messages and Turn Settlement",
+          "anchorPath": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-open-messages"
+        },
+        {
+          "id": "sec-session-graph",
+          "number": "7.2",
+          "level": 2,
+          "title": "The Durable Session Graph",
+          "anchorPath": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "id": "sec-wire-projection",
+          "number": "7.3",
+          "level": 2,
+          "title": "Projecting Outward to Open Wire Standards",
+          "anchorPath": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-wire-projection"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "part": "part-3-practices",
+      "title": "Installing Plurnk",
+      "path": "parts/part-3-practices/08-installing-plurnk.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/08-installing-plurnk.md",
+      "rootAnchor": "sec-installing-plurnk",
+      "abstract": "Most developers meet Plurnk on a laptop or workstation by installing a single bundle that includes the command-line client, Plurnk Term, the `plurnk-service` daemon, and the built-in browser workbench. When you are deploying onto a headless server or container that never needs a local terminal UI, you can install the standalone daemon package on its own—omitting optional browser and telemetry dependencies to keep the footprint lean.",
+      "figureCount": 0,
+      "tableCount": 2,
+      "listingCount": 5,
+      "listingLanguages": [
+        "bash",
+        "ini",
+        "yaml"
+      ],
+      "sections": [
+        {
+          "id": "sec-installing-plurnk",
+          "number": "8",
+          "level": 1,
+          "title": "Installing Plurnk",
+          "anchorPath": "parts/part-3-practices/08-installing-plurnk.md#sec-installing-plurnk"
+        },
+        {
+          "id": "sec-workstation-and-headless",
+          "number": "8.1",
+          "level": 2,
+          "title": "Workstation and Headless Installs",
+          "anchorPath": "parts/part-3-practices/08-installing-plurnk.md#sec-workstation-and-headless"
+        },
+        {
+          "id": "sec-supervision-and-hibernation",
+          "number": "8.2",
+          "level": 2,
+          "title": "Daemon Supervision and Scale-to-Zero Hibernation",
+          "anchorPath": "parts/part-3-practices/08-installing-plurnk.md#sec-supervision-and-hibernation"
+        },
+        {
+          "id": "sec-trust-boundaries",
+          "number": "8.3",
+          "level": 2,
+          "title": "Trust Boundaries and Network Exposure",
+          "anchorPath": "parts/part-3-practices/08-installing-plurnk.md#sec-trust-boundaries"
+        },
+        {
+          "id": "sec-containers-orchestrators-ci",
+          "number": "8.4",
+          "level": 2,
+          "title": "Containers, Orchestrators, and CI/CD",
+          "anchorPath": "parts/part-3-practices/08-installing-plurnk.md#sec-containers-orchestrators-ci"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "part": "part-3-practices",
+      "title": "Configuring Plurnk",
+      "path": "parts/part-3-practices/09-configuring-plurnk.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/09-configuring-plurnk.md",
+      "rootAnchor": "sec-environment-cascade",
+      "abstract": "If there is one corner of Plurnk guaranteed to make a newcomer squint on first contact, it is configuration. Where you might expect a nested TOML, YAML, or JSON settings file inside a hidden project folder, every tunable choice across Plurnk—from TCP ports and SQLite durability down to model failover chains, proposal gates, and token quotas—is a flat `SCREAMING_SNAKE` environment key.",
+      "figureCount": 0,
+      "tableCount": 1,
+      "listingCount": 5,
+      "listingLanguages": [
+        "bash",
+        "ini"
+      ],
+      "sections": [
+        {
+          "id": "sec-environment-cascade",
+          "number": "9",
+          "level": 1,
+          "title": "Configuring Plurnk",
+          "anchorPath": "parts/part-3-practices/09-configuring-plurnk.md#sec-environment-cascade"
+        },
+        {
+          "id": "sec-why-env-cascade",
+          "number": "9.1",
+          "level": 2,
+          "title": "Why Everything Is an Environment Variable",
+          "anchorPath": "parts/part-3-practices/09-configuring-plurnk.md#sec-why-env-cascade"
+        },
+        {
+          "id": "sec-two-stage-cascade",
+          "number": "9.2",
+          "level": 2,
+          "title": "The Two-Stage Cascade and Secret Custody",
+          "anchorPath": "parts/part-3-practices/09-configuring-plurnk.md#sec-two-stage-cascade"
+        },
+        {
+          "id": "sec-models-aliases-effort",
+          "number": "9.3",
+          "level": 2,
+          "title": "Model Discovery, Aliases, Failover Chains, and Effort",
+          "anchorPath": "parts/part-3-practices/09-configuring-plurnk.md#sec-models-aliases-effort"
+        },
+        {
+          "id": "sec-auth-proposals-quotas",
+          "number": "9.4",
+          "level": 2,
+          "title": "Authentication, Proposal Governance, and Spend Accounting",
+          "anchorPath": "parts/part-3-practices/09-configuring-plurnk.md#sec-auth-proposals-quotas"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "part": "part-3-practices",
+      "title": "Command-Line Plurnk",
+      "path": "parts/part-3-practices/10-command-line-plurnk.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/10-command-line-plurnk.md",
+      "rootAnchor": "sec-command-line-plurnk",
+      "abstract": "Dropping stochastic inference into an unattended shell pipeline or `cron` job exposes four classic failure modes.",
+      "figureCount": 0,
+      "tableCount": 2,
+      "listingCount": 7,
+      "listingLanguages": [
+        "bash",
+        "ini"
+      ],
+      "sections": [
+        {
+          "id": "sec-command-line-plurnk",
+          "number": "10",
+          "level": 1,
+          "title": "Command-Line Plurnk",
+          "anchorPath": "parts/part-3-practices/10-command-line-plurnk.md#sec-command-line-plurnk"
+        },
+        {
+          "id": "sec-stateless-filter-stateful-daemon",
+          "number": "10.1",
+          "level": 2,
+          "title": "A Stateless Filter Backed by a Stateful Daemon",
+          "anchorPath": "parts/part-3-practices/10-command-line-plurnk.md#sec-stateless-filter-stateful-daemon"
+        },
+        {
+          "id": "sec-five-descriptor-pipelines",
+          "number": "10.2",
+          "level": 2,
+          "title": "Five-Descriptor Pipelines and Schema-Checked Output",
+          "anchorPath": "parts/part-3-practices/10-command-line-plurnk.md#sec-five-descriptor-pipelines"
+        },
+        {
+          "id": "sec-hardened-automation",
+          "number": "10.3",
+          "level": 2,
+          "title": "Hardened Automation: Scopes, Budgets, and Exit Codes",
+          "anchorPath": "parts/part-3-practices/10-command-line-plurnk.md#sec-hardened-automation"
+        },
+        {
+          "id": "sec-flags-as-cascade",
+          "number": "10.4",
+          "level": 2,
+          "title": "Flags Are the Cascade Spelled Once",
+          "anchorPath": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "id": "sec-scripts-subcommands-acp",
+          "number": "10.5",
+          "level": 2,
+          "title": "Zero-Token Scripts, Subcommands, and ACP Passthrough",
+          "anchorPath": "parts/part-3-practices/10-command-line-plurnk.md#sec-scripts-subcommands-acp"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "part": "part-3-practices",
+      "title": "Terminal Plurnk",
+      "path": "parts/part-3-practices/11-terminal-plurnk.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/11-terminal-plurnk.md",
+      "rootAnchor": "sec-terminal-plurnk",
+      "abstract": "What separates one-shot CLI mode ([Chapter 10: *Command-Line Plurnk*](10-command-line-plurnk.md#sec-command-line-plurnk)) from interactive **Plurnk Term** is not a subcommand or a stripped-down flag set—it is simply whether you supply an opening prompt. Pass a prompt string or pipe `stdin`, and `plurnk` runs one loop to completion and exits; omit both on an interactive terminal—whether bare `plurnk` in a repository or `plurnk --workspace funishments --session badge-planner --model fast --bell`—and `plurnk` honors every client flag from the cascade ([§10.4 (*Flags Are the Cascade Spelled Once*)](10-command-line-plurnk.md#sec-flags-as-cascade)) and opens Plurnk Term. On the surface it looks familiar—a composer at the bottom, an operation waterfall above, and a compact telemetry line keeping score—but the architectural boundary underneath is completely different from a standalone terminal agent.",
+      "figureCount": 0,
+      "tableCount": 2,
+      "listingCount": 4,
+      "listingLanguages": [
+        "text"
+      ],
+      "sections": [
+        {
+          "id": "sec-terminal-plurnk",
+          "number": "11",
+          "level": 1,
+          "title": "Terminal Plurnk",
+          "anchorPath": "parts/part-3-practices/11-terminal-plurnk.md#sec-terminal-plurnk"
+        },
+        {
+          "id": "sec-thin-terminal-viewport",
+          "number": "11.1",
+          "level": 2,
+          "title": "A Thin Viewport onto a Living Daemon",
+          "anchorPath": "parts/part-3-practices/11-terminal-plurnk.md#sec-thin-terminal-viewport"
+        },
+        {
+          "id": "sec-term-topology-and-time",
+          "number": "11.2",
+          "level": 2,
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "anchorPath": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "id": "sec-term-sigils-and-gates",
+          "number": "11.3",
+          "level": 2,
+          "title": "Composer Sigils, Inline Proposals, and Questions",
+          "anchorPath": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-sigils-and-gates"
+        },
+        {
+          "id": "sec-term-subsystems",
+          "number": "11.4",
+          "level": 2,
+          "title": "Driving Workspace Subsystems Without a Model",
+          "anchorPath": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-subsystems"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "part": "part-3-practices",
+      "title": "Web and Desktop Plurnk",
+      "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/12-web-and-desktop-plurnk.md",
+      "rootAnchor": "sec-web-and-desktop-plurnk",
+      "abstract": "Point any modern browser at `http://127.0.0.1:1066/`—or run `plurnk web` from a terminal—and **Plurnk Web** opens directly onto your running daemon. No separate frontend server starts up, no background bundler runs, and no browser database starts hoarding a second copy of your conversations. Like Plurnk Term ([Chapter 11: *Terminal Plurnk*](11-terminal-plurnk.md#sec-terminal-plurnk)), Plurnk Web is a pure, stateless viewport served directly by `plurnk-service`: every workspace, session, stream, and pending review gate lives on the daemon, so you can start a refactor in Plurnk Term at your desk, close your laptop lid, and answer a pending Proposal from your phone browser on the couch without losing a beat.",
+      "figureCount": 0,
+      "tableCount": 1,
+      "listingCount": 4,
+      "listingLanguages": [
+        "bash",
+        "text",
+        "ini"
+      ],
+      "sections": [
+        {
+          "id": "sec-web-and-desktop-plurnk",
+          "number": "12",
+          "level": 1,
+          "title": "Web and Desktop Plurnk",
+          "anchorPath": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-and-desktop-plurnk"
+        },
+        {
+          "id": "sec-zero-state-browser-workbench",
+          "number": "12.1",
+          "level": 2,
+          "title": "A Zero-State Browser Workbench",
+          "anchorPath": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "id": "sec-collaborative-files-and-roles",
+          "number": "12.2",
+          "level": 2,
+          "title": "Live Collaborative Files and Role-Scoped Views",
+          "anchorPath": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-collaborative-files-and-roles"
+        },
+        {
+          "id": "sec-web-scoped-settings",
+          "number": "12.3",
+          "level": 2,
+          "title": "Visual Administration Across Service, Workspace, and Session",
+          "anchorPath": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-scoped-settings"
+        },
+        {
+          "id": "sec-desktop-and-omarchy",
+          "number": "12.4",
+          "level": 2,
+          "title": "Native Desktop Integration and `plurnk-omarchy`",
+          "anchorPath": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-desktop-and-omarchy"
+        },
+        {
+          "id": "sec-web-auth-and-branding",
+          "number": "12.5",
+          "level": 2,
+          "title": "Remote Authentication, Proxies, and White-Label Hosting",
+          "anchorPath": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-auth-and-branding"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "part": "part-3-practices",
+      "title": "Skills, Personas, and Workspace Policy",
+      "path": "parts/part-3-practices/13-skills-personas-and-policy.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/13-skills-personas-and-policy.md",
+      "rootAnchor": "sec-skills-personas-policy",
+      "abstract": "Stuffing every piece of project guidance into a single root prompt file—five hundred lines of architecture lore, database quirks, deployment runbooks, style nitpicks, and personal editor habits—creates an expensive failure mode: you pay for all of it in input tokens and diluted model attention on *every single turn*.",
+      "figureCount": 0,
+      "tableCount": 1,
+      "listingCount": 6,
+      "listingLanguages": [
+        "text",
+        "markdown",
+        "bash"
+      ],
+      "sections": [
+        {
+          "id": "sec-skills-personas-policy",
+          "number": "13",
+          "level": 1,
+          "title": "Skills, Personas, and Workspace Policy",
+          "anchorPath": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-skills-personas-policy"
+        },
+        {
+          "id": "sec-workspace-policy-files",
+          "number": "13.1",
+          "level": 2,
+          "title": "Plain-Text Workspace Policy: SPEC.md and AGENTS.md",
+          "anchorPath": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-workspace-policy-files"
+        },
+        {
+          "id": "sec-agent-skills",
+          "number": "13.2",
+          "level": 2,
+          "title": "Portable Agent Skills and Progressive Disclosure",
+          "anchorPath": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-agent-skills"
+        },
+        {
+          "id": "sec-personas",
+          "number": "13.3",
+          "level": 2,
+          "title": "Personas: Identity, Ceilings, and Actor Isolation",
+          "anchorPath": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-personas"
+        },
+        {
+          "id": "sec-members-and-actors",
+          "number": "13.4",
+          "level": 2,
+          "title": "File Membership and Workspace Actors",
+          "anchorPath": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "part": "part-3-practices",
+      "title": "Application Runtime Plurnk",
+      "path": "parts/part-3-practices/14-runtime-plurnk.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/14-runtime-plurnk.md",
+      "rootAnchor": "sec-runtime-plurnk",
+      "abstract": "Calling a raw model SDK directly inside a web route handler or background worker starts out deceptively simple—whether in Go, Rust, Rails, C#, Python, or TypeScript—before growing into an accidental second runtime: custom tool-dispatch loops, shadow transcript tables, ad-hoc context-trimming jobs, orphaned child processes when an HTTP request times out, and scant visibility into why a user's turn burned forty thousand tokens at two in the morning.",
+      "figureCount": 1,
+      "tableCount": 1,
+      "listingCount": 2,
+      "listingLanguages": [
+        "ts"
+      ],
+      "sections": [
+        {
+          "id": "sec-runtime-plurnk",
+          "number": "14",
+          "level": 1,
+          "title": "Application Runtime Plurnk",
+          "anchorPath": "parts/part-3-practices/14-runtime-plurnk.md#sec-runtime-plurnk"
+        },
+        {
+          "id": "sec-plurnk-beneath-your-app",
+          "number": "14.1",
+          "level": 2,
+          "title": "Plurnk Beneath Your Application",
+          "anchorPath": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "id": "sec-acp-client-sdk",
+          "number": "14.2",
+          "level": 2,
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "anchorPath": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "id": "sec-runtime-tokens-and-delegation",
+          "number": "14.3",
+          "level": 2,
+          "title": "Scoped Tokens, Workload Grants, and Delegation",
+          "anchorPath": "parts/part-3-practices/14-runtime-plurnk.md#sec-runtime-tokens-and-delegation"
+        },
+        {
+          "id": "sec-plurnkbot-case-study",
+          "number": "14.4",
+          "level": 2,
+          "title": "Case Study: `@plurnk/plurnkbot` in Production",
+          "anchorPath": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnkbot-case-study"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "part": "part-3-practices",
+      "title": "Plurnk Notifications, Streams, and Schedules",
+      "path": "parts/part-3-practices/15-plurnk-notifications.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/15-plurnk-notifications.md",
+      "rootAnchor": "sec-plurnk-notifications",
+      "abstract": "Connecting live UIs, webhook pipelines, and recurring jobs to a stateful agent daemon exposes three common failure modes: dashboards polling status endpoints every two seconds to check whether a turn finished, webhook bridges waking an expensive model on routine chatter or CI heartbeats, and external `cron` wrappers losing track of whether yesterday's task succeeded or is still waiting on human review.",
+      "figureCount": 1,
+      "tableCount": 2,
+      "listingCount": 7,
+      "listingLanguages": [
+        "sh",
+        "ts"
+      ],
+      "sections": [
+        {
+          "id": "sec-plurnk-notifications",
+          "number": "15",
+          "level": 1,
+          "title": "Plurnk Notifications, Streams, and Schedules",
+          "anchorPath": "parts/part-3-practices/15-plurnk-notifications.md#sec-plurnk-notifications"
+        },
+        {
+          "id": "sec-watching-without-polling",
+          "number": "15.1",
+          "level": 2,
+          "title": "Watching Without Polling",
+          "anchorPath": "parts/part-3-practices/15-plurnk-notifications.md#sec-watching-without-polling"
+        },
+        {
+          "id": "sec-passive-streams",
+          "number": "15.2",
+          "level": 2,
+          "title": "Ingesting the Outside World with Passive Streams",
+          "anchorPath": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "id": "sec-schedules-macros-obligations",
+          "number": "15.3",
+          "level": 2,
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "anchorPath": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "id": "sec-uri-event-triggers",
+          "number": "15.4",
+          "level": 2,
+          "title": "Event-Driven Automation with URI Triggers",
+          "anchorPath": "parts/part-3-practices/15-plurnk-notifications.md#sec-uri-event-triggers"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "part": "part-3-practices",
+      "title": "Journaling, Rollback, and Telemetry",
+      "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/16-journaling-rollback-and-telemetry.md",
+      "rootAnchor": "sec-journaling-rollback-telemetry",
+      "abstract": "When you first watch a Plurnk session curate its own context—retiring stale searches and folding noisy build output with `kill log:///...` ([Chapter 2: *The Perpetual Stew*](../part-1-principles/02-perpetual-stew.md#sec-perpetual-stew))—a healthy operational suspicion naturally follows: *if the model can trim its working memory, what happens to my audit trail?*",
+      "figureCount": 1,
+      "tableCount": 2,
+      "listingCount": 4,
+      "listingLanguages": [
+        "sh",
+        "ini"
+      ],
+      "sections": [
+        {
+          "id": "sec-journaling-rollback-telemetry",
+          "number": "16",
+          "level": 1,
+          "title": "Journaling, Rollback, and Telemetry",
+          "anchorPath": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-journaling-rollback-telemetry"
+        },
+        {
+          "id": "sec-curation-without-amnesia",
+          "number": "16.1",
+          "level": 2,
+          "title": "Curation Without Amnesia",
+          "anchorPath": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-curation-without-amnesia"
+        },
+        {
+          "id": "sec-atomic-rewind",
+          "number": "16.2",
+          "level": 2,
+          "title": "Atomic Time-Travel Rollback (`rewind`)",
+          "anchorPath": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-atomic-rewind"
+        },
+        {
+          "id": "sec-forensic-digests-and-requiem",
+          "number": "16.3",
+          "level": 2,
+          "title": "Forensic Flight Records and `--requiem` Interviews",
+          "anchorPath": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-forensic-digests-and-requiem"
+        },
+        {
+          "id": "sec-opentelemetry",
+          "number": "16.4",
+          "level": 2,
+          "title": "Standards-Pure OpenTelemetry (`@plurnk/plurnk-otel`)",
+          "anchorPath": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-opentelemetry"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "part": "part-3-practices",
+      "title": "Authentication, Security, and Hardening",
+      "path": "parts/part-3-practices/17-auth-security-and-hardening.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/17-auth-security-and-hardening.md",
+      "rootAnchor": "sec-securing-and-hardening",
+      "abstract": "Securing an agentic daemon pulls operators between two opposite failure modes. Stop at a terminal `y/N` prompt with one shared `.env` full of root API tokens, and you have zero cryptographic identity, zero multi-user isolation, and background tasks inheriting ambient authority indiscriminately; demand an OAuth authorization server, a cluster, and three YAML sidecars up front, and solo workstation workflows grind to a halt before running a single prompt.",
+      "figureCount": 1,
+      "tableCount": 2,
+      "listingCount": 4,
+      "listingLanguages": [
+        "ini"
+      ],
+      "sections": [
+        {
+          "id": "sec-securing-and-hardening",
+          "number": "17",
+          "level": 1,
+          "title": "Authentication, Security, and Hardening",
+          "anchorPath": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-securing-and-hardening"
+        },
+        {
+          "id": "sec-three-trust-planes",
+          "number": "17.1",
+          "level": 2,
+          "title": "Three Orthogonal Trust Planes",
+          "anchorPath": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-three-trust-planes"
+        },
+        {
+          "id": "sec-oauth-oidc-wag",
+          "number": "17.2",
+          "level": 2,
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "anchorPath": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "id": "sec-capability-lattice-and-ema",
+          "number": "17.3",
+          "level": 2,
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "anchorPath": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "id": "sec-host-confinement",
+          "number": "17.4",
+          "level": 2,
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "anchorPath": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "id": "sec-hardening-profiles",
+          "number": "17.5",
+          "level": 2,
+          "title": "Production Hardening Profiles",
+          "anchorPath": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "part": "part-3-practices",
+      "title": "Plurnk Integrations",
+      "path": "parts/part-3-practices/18-plurnk-integrations.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/18-plurnk-integrations.md",
+      "rootAnchor": "sec-plurnk-integrations",
+      "abstract": "Because URLs are first-class addresses inside Plurnk's URI namespace ([§5.2 (*Everything Is a URI*)](../part-2-paradigms/05-the-plurnk-primitives.md#sec-everything-is-a-uri)), a session never needs a third-party \"fetch\" plugin—or a `curl` shell escape—to talk to the open web. The built-in `http(s)://` and `ws(s)://` schemes map REST endpoints, W3C Server-Sent Event streams, full-duplex WebSockets, documentation sites, and multimodal media straight onto `read`, `find`, `send`, `edit`, and `kill` ([Table 18.1](#tbl-web-scheme-verbs))—working identically even in hardened `PLURNK_EXECS_ONLY=` deployments where host shell execution is completely disabled ([§17.4 (*Outbound Network, Filesystem, and Subprocess Confinement*)](17-auth-security-and-hardening.md#sec-host-confinement)).",
+      "figureCount": 1,
+      "tableCount": 2,
+      "listingCount": 7,
+      "listingLanguages": [
+        "js",
+        "sh",
+        "json",
+        "yaml"
+      ],
+      "sections": [
+        {
+          "id": "sec-plurnk-integrations",
+          "number": "18",
+          "level": 1,
+          "title": "Plurnk Integrations",
+          "anchorPath": "parts/part-3-practices/18-plurnk-integrations.md#sec-plurnk-integrations"
+        },
+        {
+          "id": "sec-web-and-multimodal-uris",
+          "number": "18.1",
+          "level": 2,
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "anchorPath": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "id": "sec-outbound-mcp",
+          "number": "18.2",
+          "level": 2,
+          "title": "Outbound MCP: Attaching External Tool and Data Servers",
+          "anchorPath": "parts/part-3-practices/18-plurnk-integrations.md#sec-outbound-mcp"
+        },
+        {
+          "id": "sec-inbound-mcp",
+          "number": "18.3",
+          "level": 2,
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "anchorPath": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        },
+        {
+          "id": "sec-editors-ci-and-connectors",
+          "number": "18.4",
+          "level": 2,
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "anchorPath": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "part": "part-3-practices",
+      "title": "Plurnk Plugins and Extensions",
+      "path": "parts/part-3-practices/19-plurnk-plugins.md",
+      "uri": "skill://plurnk-book/parts/part-3-practices/19-plurnk-plugins.md",
+      "rootAnchor": "sec-plurnk-plugins",
+      "abstract": "Look under the hood of `plurnk-service` and you will discover a pleasant architectural secret: Plurnk is built almost entirely out of its own plugins.",
+      "figureCount": 1,
+      "tableCount": 2,
+      "listingCount": 7,
+      "listingLanguages": [
+        "sh",
+        "ini",
+        "json",
+        "ts"
+      ],
+      "sections": [
+        {
+          "id": "sec-plurnk-plugins",
+          "number": "19",
+          "level": 1,
+          "title": "Plurnk Plugins and Extensions",
+          "anchorPath": "parts/part-3-practices/19-plurnk-plugins.md#sec-plurnk-plugins"
+        },
+        {
+          "id": "sec-pluggable-vm",
+          "number": "19.1",
+          "level": 2,
+          "title": "A Radically Pluggable Virtual Machine",
+          "anchorPath": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "id": "sec-authoring-mimetypes",
+          "number": "19.2",
+          "level": 2,
+          "title": "Teaching Plurnk New File and Binary Formats (`mimetype`)",
+          "anchorPath": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-mimetypes"
+        },
+        {
+          "id": "sec-authoring-executors",
+          "number": "19.3",
+          "level": 2,
+          "title": "Adding Native Execution Runtimes (`exec`)",
+          "anchorPath": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-executors"
+        },
+        {
+          "id": "sec-schemes-providers-modules",
+          "number": "19.4",
+          "level": 2,
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "anchorPath": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "part": "part-4-patterns",
+      "title": "Anatomy of a Lazy Agentic Application",
+      "path": "parts/part-4-patterns/20-lazy-agentic-applications.md",
+      "uri": "skill://plurnk-book/parts/part-4-patterns/20-lazy-agentic-applications.md",
+      "rootAnchor": "sec-lazy-agentic-applications",
+      "abstract": "Parts I and II opened up Plurnk's virtual machine so you could see *why* its memory, pattern, and obligation mechanics work, and Part III toured every operational and programmable surface around that daemon. Now, as we step into **Part IV (*Plurnky Patterns*)** to build real software on top of Plurnk, all of that internal machinery disappears beneath the floorboards—which was the entire goal of building an agentic operating environment in the first place.",
+      "figureCount": 1,
+      "tableCount": 2,
+      "listingCount": 1,
+      "listingLanguages": [
+        "ts"
+      ],
+      "sections": [
+        {
+          "id": "sec-lazy-agentic-applications",
+          "number": "20",
+          "level": 1,
+          "title": "Anatomy of a Lazy Agentic Application",
+          "anchorPath": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-lazy-agentic-applications"
+        },
+        {
+          "id": "sec-llm-off-the-hot-path",
+          "number": "20.1",
+          "level": 2,
+          "title": "Keeping the LLM Off the Hot Path",
+          "anchorPath": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "id": "sec-division-of-authority",
+          "number": "20.2",
+          "level": 2,
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "anchorPath": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "id": "sec-wiring-two-process-stack",
+          "number": "20.3",
+          "level": 2,
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "anchorPath": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "part": "part-4-patterns",
+      "title": "Personas, Permissions, and Actors",
+      "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md",
+      "uri": "skill://plurnk-book/parts/part-4-patterns/21-personas-permissions-and-actors.md",
+      "rootAnchor": "sec-personas-permissions-actors",
+      "abstract": "As soon as an agentic application serves more than one human—parents and children in a household, instructors and students in a course, or managers and specialists on an operations desk—identity and permissions become the hardest part of the product. If every user shares one anonymous prompt pipe, one person's private coaching leaks into another person's screen, and anyone who talks the model into calling a mutation tool can approve their own assignments or delete someone else's work.",
+      "figureCount": 1,
+      "tableCount": 1,
+      "listingCount": 5,
+      "listingLanguages": [
+        "ts",
+        "markdown"
+      ],
+      "sections": [
+        {
+          "id": "sec-personas-permissions-actors",
+          "number": "21",
+          "level": 1,
+          "title": "Personas, Permissions, and Actors",
+          "anchorPath": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-personas-permissions-actors"
+        },
+        {
+          "id": "sec-mapping-product-tenancy",
+          "number": "21.1",
+          "level": 2,
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "anchorPath": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        },
+        {
+          "id": "sec-zero-shadow-actor-rosters",
+          "number": "21.2",
+          "level": 2,
+          "title": "Actors: OIDC Sign-In and Zero-Shadow Rosters",
+          "anchorPath": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-shadow-actor-rosters"
+        },
+        {
+          "id": "sec-structural-role-boundaries",
+          "number": "21.3",
+          "level": 2,
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "anchorPath": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "id": "sec-zero-duplication-entries",
+          "number": "21.4",
+          "level": 2,
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "anchorPath": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "part": "part-4-patterns",
+      "title": "Deep Skills: Zero-RAG Domain Corpora",
+      "path": "parts/part-4-patterns/22-deep-skills.md",
+      "uri": "skill://plurnk-book/parts/part-4-patterns/22-deep-skills.md",
+      "rootAnchor": "sec-deep-skills",
+      "abstract": "Giving an application persona authoritative command over a large body of domain knowledge—an academic curriculum, an aviation maintenance manual, a clinical handbook, or an engineering standards library—usually sends teams straight down the retrieval-augmented generation (RAG) rabbit hole. Documents get sliced into arbitrary five-hundred-token windows, passed through an embedding API, loaded into a separate vector database, and stitched back together at query time by cosine similarity.",
+      "figureCount": 1,
+      "tableCount": 1,
+      "listingCount": 6,
+      "listingLanguages": [
+        "yaml",
+        "json",
+        "markdown",
+        "bash"
+      ],
+      "sections": [
+        {
+          "id": "sec-deep-skills",
+          "number": "22",
+          "level": 1,
+          "title": "Deep Skills: Zero-RAG Domain Corpora",
+          "anchorPath": "parts/part-4-patterns/22-deep-skills.md#sec-deep-skills"
+        },
+        {
+          "id": "sec-beyond-chunked-rag",
+          "number": "22.1",
+          "level": 2,
+          "title": "Why Structured Domains Break Chunked Retrieval",
+          "anchorPath": "parts/part-4-patterns/22-deep-skills.md#sec-beyond-chunked-rag"
+        },
+        {
+          "id": "sec-deep-skill-spine",
+          "number": "22.2",
+          "level": 2,
+          "title": "The Four-Tier Progressive Disclosure Spine",
+          "anchorPath": "parts/part-4-patterns/22-deep-skills.md#sec-deep-skill-spine"
+        },
+        {
+          "id": "sec-zero-scan-visual-fluency",
+          "number": "22.3",
+          "level": 2,
+          "title": "Zero-Scan Visual Fluency with EXIF and `skill://` Pass-Through",
+          "anchorPath": "parts/part-4-patterns/22-deep-skills.md#sec-zero-scan-visual-fluency"
+        },
+        {
+          "id": "sec-composing-deep-skills",
+          "number": "22.4",
+          "level": 2,
+          "title": "Mounting Deep Skills Alongside Domain MCP Skills",
+          "anchorPath": "parts/part-4-patterns/22-deep-skills.md#sec-composing-deep-skills"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "part": "part-4-patterns",
+      "title": "Narrow Domain /mcp Surfaces",
+      "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md",
+      "uri": "skill://plurnk-book/parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md",
+      "rootAnchor": "sec-narrow-domain-mcp",
+      "abstract": "Once an embedded persona has isolated participant threads ([Chapter 21: *Personas, Permissions, and Actors*](21-personas-permissions-and-actors.md#sec-personas-permissions-actors)) and an entire reference library mounted as a Deep Skill ([Chapter 22: *Deep Skills: Zero-RAG Domain Corpora*](22-deep-skills.md#sec-deep-skills)), she needs domain hands to create study experiences and record domain outcomes inside your application.",
+      "figureCount": 1,
+      "tableCount": 1,
+      "listingCount": 3,
+      "listingLanguages": [
+        "markdown",
+        "json",
+        "ts"
+      ],
+      "sections": [
+        {
+          "id": "sec-narrow-domain-mcp",
+          "number": "23",
+          "level": 1,
+          "title": "Narrow Domain /mcp Surfaces",
+          "anchorPath": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-narrow-domain-mcp"
+        },
+        {
+          "id": "sec-drawing-domain-boundary",
+          "number": "23.1",
+          "level": 2,
+          "title": "Drawing the Domain Boundary: Why Six Tools Beat Raw SQL",
+          "anchorPath": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-drawing-domain-boundary"
+        },
+        {
+          "id": "sec-magic-markdown-play",
+          "number": "23.2",
+          "level": 2,
+          "title": "Generative Study Artifacts: The Magic Markdown Play Engine",
+          "anchorPath": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-magic-markdown-play"
+        },
+        {
+          "id": "sec-factual-ledgers-living-policy",
+          "number": "23.3",
+          "level": 2,
+          "title": "Factual Ledgers Paired with Living Workspace Policy",
+          "anchorPath": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-factual-ledgers-living-policy"
+        },
+        {
+          "id": "sec-self-correcting-mcp",
+          "number": "23.4",
+          "level": 2,
+          "title": "Self-Correcting Schemas, Causal Actors, and Loopback Auth",
+          "anchorPath": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-self-correcting-mcp"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "part": "part-4-patterns",
+      "title": "Calm Agentic UX and Social Channels",
+      "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md",
+      "uri": "skill://plurnk-book/parts/part-4-patterns/24-obligation-ux-and-choreography.md",
+      "rootAnchor": "sec-choreography-and-social",
+      "abstract": "Nothing ruins an everyday application faster than an overeager AI assistant that chimes in on every button click, hovers over routine chores with unsolicited encouragement, or forces your backend into brittle cron-polling loops just to decide whether the model should say something. Good agentic software follows the same rule as good Unix tooling: **stay silent when deterministic work succeeds, and speak up only when judgment is genuinely called for**.",
+      "figureCount": 1,
+      "tableCount": 1,
+      "listingCount": 2,
+      "listingLanguages": [
+        "ts"
+      ],
+      "sections": [
+        {
+          "id": "sec-choreography-and-social",
+          "number": "24",
+          "level": 1,
+          "title": "Calm Agentic UX and Social Channels",
+          "anchorPath": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-choreography-and-social"
+        },
+        {
+          "id": "sec-silence-by-default",
+          "number": "24.1",
+          "level": 2,
+          "title": "Silence by Default: Obligation-Driven Wakeups",
+          "anchorPath": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-silence-by-default"
+        },
+        {
+          "id": "sec-progressive-live-ui",
+          "number": "24.2",
+          "level": 2,
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "anchorPath": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "id": "sec-social-rooms-and-specialists",
+          "number": "24.3",
+          "level": 2,
+          "title": "Extending Outward: Social Rooms and Specialist Boundaries",
+          "anchorPath": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-social-rooms-and-specialists"
+        }
+      ]
+    }
+  ],
+  "appendices": [
+    {
+      "letter": "A",
+      "title": "ISA, CLI, and Slash-Command Quick Reference",
+      "path": "appendices/a-isa-cli-slash-reference.md",
+      "uri": "skill://plurnk-book/appendices/a-isa-cli-slash-reference.md",
+      "rootAnchor": "sec-appendix-isa",
+      "abstract": "Every model operation crosses the virtual machine through one constant tool envelope (`mcp`), which interactive clients also expose as shorthand statements.",
+      "tableCount": 11,
+      "sections": [
+        {
+          "id": "sec-appendix-isa",
+          "number": "A",
+          "level": 1,
+          "title": "ISA, CLI, and Slash-Command Quick Reference",
+          "anchorPath": "appendices/a-isa-cli-slash-reference.md#sec-appendix-isa"
+        },
+        {
+          "id": "sec-ref-envelope",
+          "number": "A.1",
+          "level": 2,
+          "title": "Wire Envelope, Statements, and Composer Sigils",
+          "anchorPath": "appendices/a-isa-cli-slash-reference.md#sec-ref-envelope"
+        },
+        {
+          "id": "sec-ref-core-verbs",
+          "number": "A.2",
+          "level": 2,
+          "title": "Core Instruction Set and Built-In Tools",
+          "anchorPath": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "id": "sec-ref-grammars",
+          "number": "A.3",
+          "level": 2,
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "anchorPath": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "id": "sec-ref-cli",
+          "number": "A.4",
+          "level": 2,
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "anchorPath": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        },
+        {
+          "id": "sec-ref-slash-commands",
+          "number": "A.5",
+          "level": 2,
+          "title": "Interactive Slash Commands",
+          "anchorPath": "appendices/a-isa-cli-slash-reference.md#sec-ref-slash-commands"
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "title": "Configuration and Environment Cascade Catalog",
+      "path": "appendices/b-configuration-catalog.md",
+      "uri": "skill://plurnk-book/appendices/b-configuration-catalog.md",
+      "rootAnchor": "sec-appendix-config",
+      "abstract": "Plurnk resolves configuration through one flat `KEY=VALUE` namespace evaluated in two deterministic stages ([Chapter 9: *Configuring Plurnk*](../parts/part-3-practices/09-configuring-plurnk.md#sec-environment-cascade)), from lowest to highest precedence.",
+      "tableCount": 6,
+      "sections": [
+        {
+          "id": "sec-appendix-config",
+          "number": "B",
+          "level": 1,
+          "title": "Configuration and Environment Cascade Catalog",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-appendix-config"
+        },
+        {
+          "id": "sec-ref-cascade-order",
+          "number": "B.1",
+          "level": 2,
+          "title": "Precedence Across the Two-Stage Cascade",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-ref-cascade-order"
+        },
+        {
+          "id": "sec-ref-cfg-network",
+          "number": "B.2",
+          "level": 2,
+          "title": "Listener, Socket, Web, and Origin Variables",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-ref-cfg-network"
+        },
+        {
+          "id": "sec-ref-cfg-auth",
+          "number": "B.3",
+          "level": 2,
+          "title": "Authentication, Delegation, and Tenancy Variables",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-ref-cfg-auth"
+        },
+        {
+          "id": "sec-ref-cfg-models",
+          "number": "B.4",
+          "level": 2,
+          "title": "Model Routing, Effort, and Provider Variables",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-ref-cfg-models"
+        },
+        {
+          "id": "sec-ref-cfg-vm",
+          "number": "B.5",
+          "level": 2,
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        },
+        {
+          "id": "sec-ref-cfg-storage-otel",
+          "number": "B.6",
+          "level": 2,
+          "title": "Storage, Hibernation, and OpenTelemetry Variables",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-ref-cfg-storage-otel"
+        },
+        {
+          "id": "sec-ref-cfg-client",
+          "number": "B.7",
+          "level": 2,
+          "title": "Client Knobs and Standard Workspace Files",
+          "anchorPath": "appendices/b-configuration-catalog.md#sec-ref-cfg-client"
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "title": "Glossary of Plurnkisms",
+      "path": "appendices/c-glossary-of-plurnkisms.md",
+      "uri": "skill://plurnk-book/appendices/c-glossary-of-plurnkisms.md",
+      "rootAnchor": "sec-appendix-glossary",
+      "abstract": "**ACPv2 (Agent Client Protocol v2)** — The open JSON-RPC 2.0 wire protocol served at `/acp` over HTTP, WebSocket, Unix sockets, or `plurnk acp` `stdio` pipes. Every Plurnk surface—CLI, Term, Web, editors, `plurnkbot`, and **Funishments**—drives the daemon through `ACPv2` rather than private backdoors.",
+      "tableCount": 0,
+      "sections": [
+        {
+          "id": "sec-appendix-glossary",
+          "number": "C",
+          "level": 1,
+          "title": "Glossary of Plurnkisms",
+          "anchorPath": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "term": "ACPv2 (Agent Client Protocol v2)",
+      "sections": [
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "ref": "§1.2",
+          "title": "Persistent Plurnking",
+          "path": "parts/part-1-principles/01-overview.md#sec-persistent-plurnking"
+        },
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "ref": "§15.1",
+          "title": "Watching Without Polling",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-watching-without-polling"
+        },
+        {
+          "ref": "§18.4",
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Actors (acp://)",
+      "sections": [
+        {
+          "ref": "§21.1",
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        },
+        {
+          "ref": "§21.2",
+          "title": "Actors: OIDC Sign-In and Zero-Shadow Rosters",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-shadow-actor-rosters"
+        },
+        {
+          "ref": "§23.3",
+          "title": "Factual Ledgers Paired with Living Workspace Policy",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-factual-ledgers-living-policy"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        }
+      ]
+    },
+    {
+      "term": "actorSession.sendEvent",
+      "sections": [
+        {
+          "ref": "§24.1",
+          "title": "Silence by Default: Obligation-Driven Wakeups",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-silence-by-default"
+        },
+        {
+          "ref": "§23.2",
+          "title": "Generative Study Artifacts: The Magic Markdown Play Engine",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-magic-markdown-play"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "AGENTS.local.md",
+      "sections": [
+        {
+          "ref": "§13.1",
+          "title": "Plain-Text Workspace Policy: SPEC.md and AGENTS.md",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-workspace-policy-files"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "App. B.7",
+          "title": "Client Knobs and Standard Workspace Files",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-client"
+        }
+      ]
+    },
+    {
+      "term": "AGENTS.md",
+      "sections": [
+        {
+          "ref": "§13.1",
+          "title": "Plain-Text Workspace Policy: SPEC.md and AGENTS.md",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-workspace-policy-files"
+        },
+        {
+          "ref": "§3.2",
+          "title": "Open Standards at the Surface",
+          "path": "parts/part-1-principles/03-defend-the-vm.md#sec-open-standards-surface"
+        },
+        {
+          "ref": "§8.1",
+          "title": "Workstation and Headless Installs",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-workstation-and-headless"
+        },
+        {
+          "ref": "§12.5",
+          "title": "Remote Authentication, Proxies, and White-Label Hosting",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-auth-and-branding"
+        },
+        {
+          "ref": "§13.2",
+          "title": "Portable Agent Skills and Progressive Disclosure",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-agent-skills"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        }
+      ]
+    },
+    {
+      "term": "Aside annotations",
+      "sections": [
+        {
+          "ref": "§4.3",
+          "title": "Laziness and Forgiveness",
+          "path": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-laziness-and-forgiveness"
+        },
+        {
+          "ref": "§6.1",
+          "title": "Host Runtimes and Streams",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-host-runtimes"
+        },
+        {
+          "ref": "App. A.1",
+          "title": "Wire Envelope, Statements, and Composer Sigils",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-envelope"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Authentication (OAuth 2.1 & OIDC)",
+      "sections": [
+        {
+          "ref": "§17.2",
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "ref": "§9.4",
+          "title": "Authentication, Proposal Governance, and Spend Accounting",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-auth-proposals-quotas"
+        },
+        {
+          "ref": "§3.2",
+          "title": "Open Standards at the Surface",
+          "path": "parts/part-1-principles/03-defend-the-vm.md#sec-open-standards-surface"
+        },
+        {
+          "ref": "§12.5",
+          "title": "Remote Authentication, Proxies, and White-Label Hosting",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-auth-and-branding"
+        },
+        {
+          "ref": "§21.2",
+          "title": "Actors: OIDC Sign-In and Zero-Shadow Rosters",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-shadow-actor-rosters"
+        },
+        {
+          "ref": "App. B.3",
+          "title": "Authentication, Delegation, and Tenancy Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-auth"
+        },
+        {
+          "ref": "§8.3",
+          "title": "Trust Boundaries and Network Exposure",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-trust-boundaries"
+        },
+        {
+          "ref": "§12.3",
+          "title": "Visual Administration Across Service, Workspace, and Session",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-scoped-settings"
+        }
+      ]
+    },
+    {
+      "term": "bare verb",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Capability scopes",
+      "sections": [
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§10.3",
+          "title": "Hardened Automation: Scopes, Budgets, and Exit Codes",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-hardened-automation"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§10.4",
+          "title": "Flags Are the Cascade Spelled Once",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "§11.4",
+          "title": "Driving Workspace Subsystems Without a Model",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-subsystems"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        }
+      ]
+    },
+    {
+      "term": "Channels (#fragment)",
+      "sections": [
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§16.1",
+          "title": "Curation Without Amnesia",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-curation-without-amnesia"
+        },
+        {
+          "ref": "§16.2",
+          "title": "Atomic Time-Travel Rollback (`rewind`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-atomic-rewind"
+        },
+        {
+          "ref": "§6.1",
+          "title": "Host Runtimes and Streams",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-host-runtimes"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        }
+      ]
+    },
+    {
+      "term": "client.personas.profiles",
+      "sections": [
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        }
+      ]
+    },
+    {
+      "term": "client.schedule.watch",
+      "sections": [
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        }
+      ]
+    },
+    {
+      "term": "Compaction vs. curation",
+      "sections": [
+        {
+          "ref": "§2.1",
+          "title": "Against Compaction",
+          "path": "parts/part-1-principles/02-perpetual-stew.md#sec-against-compaction"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§24.3",
+          "title": "Extending Outward: Social Rooms and Specialist Boundaries",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-social-rooms-and-specialists"
+        },
+        {
+          "ref": "Preface",
+          "title": "Preface",
+          "path": "preface.md#sec-preface"
+        },
+        {
+          "ref": "§3.2",
+          "title": "Open Standards at the Surface",
+          "path": "parts/part-1-principles/03-defend-the-vm.md#sec-open-standards-surface"
+        },
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        }
+      ]
+    },
+    {
+      "term": "Configuration cascade",
+      "sections": [
+        {
+          "ref": "§9.2",
+          "title": "The Two-Stage Cascade and Secret Custody",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-two-stage-cascade"
+        },
+        {
+          "ref": "App. B.1",
+          "title": "Precedence Across the Two-Stage Cascade",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cascade-order"
+        },
+        {
+          "ref": "§10.4",
+          "title": "Flags Are the Cascade Spelled Once",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "ref": "§9.1",
+          "title": "Why Everything Is an Environment Variable",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-why-env-cascade"
+        },
+        {
+          "ref": "§10.5",
+          "title": "Zero-Token Scripts, Subcommands, and ACP Passthrough",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-scripts-subcommands-acp"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        },
+        {
+          "ref": "App. B.5",
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        }
+      ]
+    },
+    {
+      "term": "Containers & CI/CD",
+      "sections": [
+        {
+          "ref": "§8.4",
+          "title": "Containers, Orchestrators, and CI/CD",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-containers-orchestrators-ci"
+        },
+        {
+          "ref": "§18.4",
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        }
+      ]
+    },
+    {
+      "term": "copy verb",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "Curated log (log:///)",
+      "sections": [
+        {
+          "ref": "§16.1",
+          "title": "Curation Without Amnesia",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-curation-without-amnesia"
+        },
+        {
+          "ref": "§2.2",
+          "title": "Simmering the Stew",
+          "path": "parts/part-1-principles/02-perpetual-stew.md#sec-simmering-the-stew"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "§4.1",
+          "title": "Workspaces, Sessions, Loops, and Turns",
+          "path": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-workspaces-sessions-loops"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§16.2",
+          "title": "Atomic Time-Travel Rollback (`rewind`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-atomic-rewind"
+        }
+      ]
+    },
+    {
+      "term": "Daemon supervision (plurnk-service)",
+      "sections": [
+        {
+          "ref": "§9.2",
+          "title": "The Two-Stage Cascade and Secret Custody",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-two-stage-cascade"
+        },
+        {
+          "ref": "§8.1",
+          "title": "Workstation and Headless Installs",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-workstation-and-headless"
+        },
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "ref": "§8.2",
+          "title": "Daemon Supervision and Scale-to-Zero Hibernation",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-supervision-and-hibernation"
+        },
+        {
+          "ref": "§8.4",
+          "title": "Containers, Orchestrators, and CI/CD",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-containers-orchestrators-ci"
+        },
+        {
+          "ref": "§16.4",
+          "title": "Standards-Pure OpenTelemetry (`@plurnk/plurnk-otel`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-opentelemetry"
+        },
+        {
+          "ref": "§17.2",
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Deep Skills",
+      "sections": [
+        {
+          "ref": "§22.4",
+          "title": "Mounting Deep Skills Alongside Domain MCP Skills",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-composing-deep-skills"
+        },
+        {
+          "ref": "§22",
+          "title": "Deep Skills: Zero-RAG Domain Corpora",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-deep-skills"
+        },
+        {
+          "ref": "§22.2",
+          "title": "The Four-Tier Progressive Disclosure Spine",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-deep-skill-spine"
+        },
+        {
+          "ref": "§21.4",
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        },
+        {
+          "ref": "§22.1",
+          "title": "Why Structured Domains Break Chunked Retrieval",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-beyond-chunked-rag"
+        },
+        {
+          "ref": "§22.3",
+          "title": "Zero-Scan Visual Fluency with EXIF and `skill://` Pass-Through",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-zero-scan-visual-fluency"
+        },
+        {
+          "ref": "§24.3",
+          "title": "Extending Outward: Social Rooms and Specialist Boundaries",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-social-rooms-and-specialists"
+        }
+      ]
+    },
+    {
+      "term": "done verb",
+      "sections": [
+        {
+          "ref": "§7.1",
+          "title": "Open Messages and Turn Settlement",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-open-messages"
+        },
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§13.3",
+          "title": "Personas: Identity, Ceilings, and Actor Isolation",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-personas"
+        },
+        {
+          "ref": "§21.1",
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§6.2",
+          "title": "Workspace Subsystems",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-workspace-subsystems"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        }
+      ]
+    },
+    {
+      "term": "edit verb",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "ref": "§13.2",
+          "title": "Portable Agent Skills and Progressive Disclosure",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-agent-skills"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        }
+      ]
+    },
+    {
+      "term": "Effort routing",
+      "sections": [
+        {
+          "ref": "§9.3",
+          "title": "Model Discovery, Aliases, Failover Chains, and Effort",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-models-aliases-effort"
+        },
+        {
+          "ref": "§10.1",
+          "title": "A Stateless Filter Backed by a Stateful Daemon",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-stateless-filter-stateful-daemon"
+        },
+        {
+          "ref": "§11.4",
+          "title": "Driving Workspace Subsystems Without a Model",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-subsystems"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        },
+        {
+          "ref": "App. A.5",
+          "title": "Interactive Slash Commands",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-slash-commands"
+        },
+        {
+          "ref": "App. B.4",
+          "title": "Model Routing, Effort, and Provider Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-models"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Elicitations (question tool)",
+      "sections": [
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§6.2",
+          "title": "Workspace Subsystems",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-workspace-subsystems"
+        },
+        {
+          "ref": "§7.3",
+          "title": "Projecting Outward to Open Wire Standards",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-wire-projection"
+        },
+        {
+          "ref": "§8.2",
+          "title": "Daemon Supervision and Scale-to-Zero Hibernation",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-supervision-and-hibernation"
+        },
+        {
+          "ref": "§10.3",
+          "title": "Hardened Automation: Scopes, Budgets, and Exit Codes",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-hardened-automation"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "ref": "§14.4",
+          "title": "Case Study: `@plurnk/plurnkbot` in Production",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnkbot-case-study"
+        }
+      ]
+    },
+    {
+      "term": "Entries (/entries & workspace:///)",
+      "sections": [
+        {
+          "ref": "§21.4",
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        },
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§23.3",
+          "title": "Factual Ledgers Paired with Living Workspace Policy",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-factual-ledgers-living-policy"
+        },
+        {
+          "ref": "§15.4",
+          "title": "Event-Driven Automation with URI Triggers",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-uri-event-triggers"
+        },
+        {
+          "ref": "§22.3",
+          "title": "Zero-Scan Visual Fluency with EXIF and `skill://` Pass-Through",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-zero-scan-visual-fluency"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Environment subsystem (env)",
+      "sections": [
+        {
+          "ref": "§8.2",
+          "title": "Daemon Supervision and Scale-to-Zero Hibernation",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-supervision-and-hibernation"
+        },
+        {
+          "ref": "§9.1",
+          "title": "Why Everything Is an Environment Variable",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-why-env-cascade"
+        },
+        {
+          "ref": "§11.4",
+          "title": "Driving Workspace Subsystems Without a Model",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-subsystems"
+        },
+        {
+          "ref": "§12.3",
+          "title": "Visual Administration Across Service, Workspace, and Session",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-scoped-settings"
+        },
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "App. A.5",
+          "title": "Interactive Slash Commands",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-slash-commands"
+        }
+      ]
+    },
+    {
+      "term": "ETag & HTTP 304 caching",
+      "sections": [
+        {
+          "ref": "§21.4",
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        },
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§9.3",
+          "title": "Model Discovery, Aliases, Failover Chains, and Effort",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-models-aliases-effort"
+        },
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§22.3",
+          "title": "Zero-Scan Visual Fluency with EXIF and `skill://` Pass-Through",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-zero-scan-visual-fluency"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Event turns (kind: \"event\")",
+      "sections": [
+        {
+          "ref": "§24.1",
+          "title": "Silence by Default: Obligation-Driven Wakeups",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-silence-by-default"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§13.3",
+          "title": "Personas: Identity, Ceilings, and Actor Isolation",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-personas"
+        },
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "§15.4",
+          "title": "Event-Driven Automation with URI Triggers",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-uri-event-triggers"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        }
+      ]
+    },
+    {
+      "term": "exec:/// subprocess streams",
+      "sections": [
+        {
+          "ref": "§19.3",
+          "title": "Adding Native Execution Runtimes (`exec`)",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-executors"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§6.1",
+          "title": "Host Runtimes and Streams",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-host-runtimes"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "EXIF zero-scan figure metadata",
+      "sections": [
+        {
+          "ref": "§22.3",
+          "title": "Zero-Scan Visual Fluency with EXIF and `skill://` Pass-Through",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-zero-scan-visual-fluency"
+        },
+        {
+          "ref": "§22.1",
+          "title": "Why Structured Domains Break Chunked Retrieval",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-beyond-chunked-rag"
+        },
+        {
+          "ref": "§22.4",
+          "title": "Mounting Deep Skills Alongside Domain MCP Skills",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-composing-deep-skills"
+        },
+        {
+          "ref": "§23.2",
+          "title": "Generative Study Artifacts: The Magic Markdown Play Engine",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-magic-markdown-play"
+        },
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Exit codes (plurnk CLI)",
+      "sections": [
+        {
+          "ref": "§10.3",
+          "title": "Hardened Automation: Scopes, Budgets, and Exit Codes",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-hardened-automation"
+        },
+        {
+          "ref": "§10.4",
+          "title": "Flags Are the Cascade Spelled Once",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        }
+      ]
+    },
+    {
+      "term": "fail verb",
+      "sections": [
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "§7.1",
+          "title": "Open Messages and Turn Settlement",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-open-messages"
+        },
+        {
+          "ref": "§7.3",
+          "title": "Projecting Outward to Open Wire Standards",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-wire-projection"
+        },
+        {
+          "ref": "§10.3",
+          "title": "Hardened Automation: Scopes, Budgets, and Exit Codes",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-hardened-automation"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        }
+      ]
+    },
+    {
+      "term": "File descriptors (fd 3 & fd 4)",
+      "sections": [
+        {
+          "ref": "§10.2",
+          "title": "Five-Descriptor Pipelines and Schema-Checked Output",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-five-descriptor-pipelines"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        }
+      ]
+    },
+    {
+      "term": "File membership (members)",
+      "sections": [
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§11.4",
+          "title": "Driving Workspace Subsystems Without a Model",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-subsystems"
+        },
+        {
+          "ref": "§12.3",
+          "title": "Visual Administration Across Service, Workspace, and Session",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-scoped-settings"
+        },
+        {
+          "ref": "App. A.5",
+          "title": "Interactive Slash Commands",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-slash-commands"
+        }
+      ]
+    },
+    {
+      "term": "file:/// scheme",
+      "sections": [
+        {
+          "ref": "§10.5",
+          "title": "Zero-Token Scripts, Subcommands, and ACP Passthrough",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-scripts-subcommands-acp"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "find verb",
+      "sections": [
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§19.2",
+          "title": "Teaching Plurnk New File and Binary Formats (`mimetype`)",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-mimetypes"
+        },
+        {
+          "ref": "§11.3",
+          "title": "Composer Sigils, Inline Proposals, and Questions",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-sigils-and-gates"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        }
+      ]
+    },
+    {
+      "term": "fork verb",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§16.4",
+          "title": "Standards-Pure OpenTelemetry (`@plurnk/plurnk-otel`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-opentelemetry"
+        },
+        {
+          "ref": "§9.3",
+          "title": "Model Discovery, Aliases, Failover Chains, and Effort",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-models-aliases-effort"
+        },
+        {
+          "ref": "§11.1",
+          "title": "A Thin Viewport onto a Living Daemon",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-thin-terminal-viewport"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "ref": "§16.1",
+          "title": "Curation Without Amnesia",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-curation-without-amnesia"
+        }
+      ]
+    },
+    {
+      "term": "Full-text search (FTS5 ~)",
+      "sections": [
+        {
+          "ref": "§5.1",
+          "title": "Bulk Pattern Matching at Scale",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-bulk-pattern-matching"
+        },
+        {
+          "ref": "§8.1",
+          "title": "Workstation and Headless Installs",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-workstation-and-headless"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "Funishments showcase app",
+      "sections": [
+        {
+          "ref": "§23.1",
+          "title": "Drawing the Domain Boundary: Why Six Tools Beat Raw SQL",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-drawing-domain-boundary"
+        },
+        {
+          "ref": "§1.3",
+          "title": "Meet Funishments",
+          "path": "parts/part-1-principles/01-overview.md#sec-meet-funishments"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "ref": "§24.1",
+          "title": "Silence by Default: Obligation-Driven Wakeups",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-silence-by-default"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "Preface",
+          "title": "Preface",
+          "path": "preface.md#sec-preface"
+        },
+        {
+          "ref": "§23.4",
+          "title": "Self-Correcting Schemas, Causal Actors, and Loopback Auth",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-self-correcting-mcp"
+        }
+      ]
+    },
+    {
+      "term": "Git jailing & --no-git",
+      "sections": [
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "ref": "§10.4",
+          "title": "Flags Are the Cascade Spelled Once",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "App. B.5",
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        }
+      ]
+    },
+    {
+      "term": "Gutter hash anchors (@hash)",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "Hibernation & scale-to-zero",
+      "sections": [
+        {
+          "ref": "§15.1",
+          "title": "Watching Without Polling",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-watching-without-polling"
+        },
+        {
+          "ref": "§8.2",
+          "title": "Daemon Supervision and Scale-to-Zero Hibernation",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-supervision-and-hibernation"
+        },
+        {
+          "ref": "App. B.6",
+          "title": "Storage, Hibernation, and OpenTelemetry Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-storage-otel"
+        },
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "ref": "§10.1",
+          "title": "A Stateless Filter Backed by a Stateful Daemon",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-stateless-filter-stateful-daemon"
+        },
+        {
+          "ref": "§12.4",
+          "title": "Native Desktop Integration and `plurnk-omarchy`",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-desktop-and-omarchy"
+        },
+        {
+          "ref": "§17.5",
+          "title": "Production Hardening Profiles",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        }
+      ]
+    },
+    {
+      "term": "HTTP & SSE URI schemes",
+      "sections": [
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§16.4",
+          "title": "Standards-Pure OpenTelemetry (`@plurnk/plurnk-otel`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-opentelemetry"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "App. B.2",
+          "title": "Listener, Socket, Web, and Origin Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-network"
+        }
+      ]
+    },
+    {
+      "term": "ID-JAG enterprise MCP auth",
+      "sections": [
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§17.1",
+          "title": "Three Orthogonal Trust Planes",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-three-trust-planes"
+        },
+        {
+          "ref": "§17.2",
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        }
+      ]
+    },
+    {
+      "term": "Inbound /mcp server",
+      "sections": [
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        },
+        {
+          "ref": "§24.3",
+          "title": "Extending Outward: Social Rooms and Specialist Boundaries",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-social-rooms-and-specialists"
+        }
+      ]
+    },
+    {
+      "term": "Journaling & /rewind",
+      "sections": [
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§16.2",
+          "title": "Atomic Time-Travel Rollback (`rewind`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-atomic-rewind"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§16.1",
+          "title": "Curation Without Amnesia",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-curation-without-amnesia"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "§10.5",
+          "title": "Zero-Token Scripts, Subcommands, and ACP Passthrough",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-scripts-subcommands-acp"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "ref": "§21.4",
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        }
+      ]
+    },
+    {
+      "term": "JSONPath ($) dialect",
+      "sections": [
+        {
+          "ref": "§5.1",
+          "title": "Bulk Pattern Matching at Scale",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-bulk-pattern-matching"
+        },
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§19.2",
+          "title": "Teaching Plurnk New File and Binary Formats (`mimetype`)",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-mimetypes"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§22.2",
+          "title": "The Four-Tier Progressive Disclosure Spine",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-deep-skill-spine"
+        }
+      ]
+    },
+    {
+      "term": "kill verb",
+      "sections": [
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        },
+        {
+          "ref": "§2.2",
+          "title": "Simmering the Stew",
+          "path": "parts/part-1-principles/02-perpetual-stew.md#sec-simmering-the-stew"
+        },
+        {
+          "ref": "§9.4",
+          "title": "Authentication, Proposal Governance, and Spend Accounting",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-auth-proposals-quotas"
+        },
+        {
+          "ref": "§13.2",
+          "title": "Portable Agent Skills and Progressive Disclosure",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-agent-skills"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        }
+      ]
+    },
+    {
+      "term": "Lazy agentic applications",
+      "sections": [
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Loops & /loops",
+      "sections": [
+        {
+          "ref": "§7.1",
+          "title": "Open Messages and Turn Settlement",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-open-messages"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "§7.3",
+          "title": "Projecting Outward to Open Wire Standards",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-wire-projection"
+        },
+        {
+          "ref": "§10.2",
+          "title": "Five-Descriptor Pipelines and Schema-Checked Output",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-five-descriptor-pipelines"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        }
+      ]
+    },
+    {
+      "term": "Magic Markdown (Play decks)",
+      "sections": [
+        {
+          "ref": "§23.2",
+          "title": "Generative Study Artifacts: The Magic Markdown Play Engine",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-magic-markdown-play"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "ref": "§22.4",
+          "title": "Mounting Deep Skills Alongside Domain MCP Skills",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-composing-deep-skills"
+        },
+        {
+          "ref": "§23.1",
+          "title": "Drawing the Domain Boundary: Why Six Tools Beat Raw SQL",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-drawing-domain-boundary"
+        },
+        {
+          "ref": "§13.2",
+          "title": "Portable Agent Skills and Progressive Disclosure",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-agent-skills"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§24.1",
+          "title": "Silence by Default: Obligation-Driven Wakeups",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-silence-by-default"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        }
+      ]
+    },
+    {
+      "term": "MCP (Model Context Protocol)",
+      "sections": [
+        {
+          "ref": "§22.4",
+          "title": "Mounting Deep Skills Alongside Domain MCP Skills",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-composing-deep-skills"
+        },
+        {
+          "ref": "§18.2",
+          "title": "Outbound MCP: Attaching External Tool and Data Servers",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-outbound-mcp"
+        },
+        {
+          "ref": "§3.2",
+          "title": "Open Standards at the Surface",
+          "path": "parts/part-1-principles/03-defend-the-vm.md#sec-open-standards-surface"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        },
+        {
+          "ref": "App. B.7",
+          "title": "Client Knobs and Standard Workspace Files",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-client"
+        },
+        {
+          "ref": "§8.1",
+          "title": "Workstation and Headless Installs",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-workstation-and-headless"
+        },
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        }
+      ]
+    },
+    {
+      "term": "Mimetype plugins (BaseHandler)",
+      "sections": [
+        {
+          "ref": "§19.2",
+          "title": "Teaching Plurnk New File and Binary Formats (`mimetype`)",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-mimetypes"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        }
+      ]
+    },
+    {
+      "term": "Model catalog (models.dev)",
+      "sections": [
+        {
+          "ref": "§9.3",
+          "title": "Model Discovery, Aliases, Failover Chains, and Effort",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-models-aliases-effort"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        },
+        {
+          "ref": "App. B.4",
+          "title": "Model Routing, Effort, and Provider Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-models"
+        },
+        {
+          "ref": "§8.1",
+          "title": "Workstation and Headless Installs",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-workstation-and-headless"
+        },
+        {
+          "ref": "§18.4",
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        }
+      ]
+    },
+    {
+      "term": "move verb",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "note verb",
+      "sections": [
+        {
+          "ref": "§2.2",
+          "title": "Simmering the Stew",
+          "path": "parts/part-1-principles/02-perpetual-stew.md#sec-simmering-the-stew"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§16.1",
+          "title": "Curation Without Amnesia",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-curation-without-amnesia"
+        },
+        {
+          "ref": "§2.1",
+          "title": "Against Compaction",
+          "path": "parts/part-1-principles/02-perpetual-stew.md#sec-against-compaction"
+        },
+        {
+          "ref": "§3.1",
+          "title": "Muscle, Not Fat",
+          "path": "parts/part-1-principles/03-defend-the-vm.md#sec-bitter-lesson-vm"
+        },
+        {
+          "ref": "§10.1",
+          "title": "A Stateless Filter Backed by a Stateful Daemon",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-stateless-filter-stateful-daemon"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        }
+      ]
+    },
+    {
+      "term": "Notifications Watch (/notifications)",
+      "sections": [
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "ref": "§15.1",
+          "title": "Watching Without Polling",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-watching-without-polling"
+        },
+        {
+          "ref": "§17.2",
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§1.2",
+          "title": "Persistent Plurnking",
+          "path": "parts/part-1-principles/01-overview.md#sec-persistent-plurnking"
+        },
+        {
+          "ref": "§3.2",
+          "title": "Open Standards at the Surface",
+          "path": "parts/part-1-principles/03-defend-the-vm.md#sec-open-standards-surface"
+        },
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        }
+      ]
+    },
+    {
+      "term": "Obligations (schedule:///)",
+      "sections": [
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "§15.4",
+          "title": "Event-Driven Automation with URI Triggers",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-uri-event-triggers"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§24.1",
+          "title": "Silence by Default: Obligation-Driven Wakeups",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-silence-by-default"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§6.2",
+          "title": "Workspace Subsystems",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-workspace-subsystems"
+        },
+        {
+          "ref": "§14.4",
+          "title": "Case Study: `@plurnk/plurnkbot` in Production",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnkbot-case-study"
+        }
+      ]
+    },
+    {
+      "term": "OpenTelemetry (OTEL_*)",
+      "sections": [
+        {
+          "ref": "§16.4",
+          "title": "Standards-Pure OpenTelemetry (`@plurnk/plurnk-otel`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-opentelemetry"
+        },
+        {
+          "ref": "App. B.6",
+          "title": "Storage, Hibernation, and OpenTelemetry Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-storage-otel"
+        }
+      ]
+    },
+    {
+      "term": "Output Schema (--output-schema)",
+      "sections": [
+        {
+          "ref": "§13.3",
+          "title": "Personas: Identity, Ceilings, and Actor Isolation",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-personas"
+        },
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        },
+        {
+          "ref": "§10.2",
+          "title": "Five-Descriptor Pipelines and Schema-Checked Output",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-five-descriptor-pipelines"
+        },
+        {
+          "ref": "§10.4",
+          "title": "Flags Are the Cascade Spelled Once",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "§10.3",
+          "title": "Hardened Automation: Scopes, Budgets, and Exit Codes",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-hardened-automation"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "Passive Streams (stream.append)",
+      "sections": [
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§14.4",
+          "title": "Case Study: `@plurnk/plurnkbot` in Production",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnkbot-case-study"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§15.1",
+          "title": "Watching Without Polling",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-watching-without-polling"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§15.4",
+          "title": "Event-Driven Automation with URI Triggers",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-uri-event-triggers"
+        },
+        {
+          "ref": "§18.4",
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        }
+      ]
+    },
+    {
+      "term": "Pattern dialects",
+      "sections": [
+        {
+          "ref": "§5.1",
+          "title": "Bulk Pattern Matching at Scale",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-bulk-pattern-matching"
+        },
+        {
+          "ref": "§13.2",
+          "title": "Portable Agent Skills and Progressive Disclosure",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-agent-skills"
+        }
+      ]
+    },
+    {
+      "term": "Personas (PERSONA.md)",
+      "sections": [
+        {
+          "ref": "§13.3",
+          "title": "Personas: Identity, Ceilings, and Actor Isolation",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-personas"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§6.2",
+          "title": "Workspace Subsystems",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-workspace-subsystems"
+        },
+        {
+          "ref": "§11.4",
+          "title": "Driving Workspace Subsystems Without a Model",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-subsystems"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        }
+      ]
+    },
+    {
+      "term": "Plurnk Plugins & Extensions",
+      "sections": [
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        },
+        {
+          "ref": "App. B.5",
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        }
+      ]
+    },
+    {
+      "term": "Plurnk Term",
+      "sections": [
+        {
+          "ref": "§11.1",
+          "title": "A Thin Viewport onto a Living Daemon",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-thin-terminal-viewport"
+        },
+        {
+          "ref": "§1.2",
+          "title": "Persistent Plurnking",
+          "path": "parts/part-1-principles/01-overview.md#sec-persistent-plurnking"
+        },
+        {
+          "ref": "§11.3",
+          "title": "Composer Sigils, Inline Proposals, and Questions",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-sigils-and-gates"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "ref": "App. A.1",
+          "title": "Wire Envelope, Statements, and Composer Sigils",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-envelope"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        },
+        {
+          "ref": "App. A.5",
+          "title": "Interactive Slash Commands",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-slash-commands"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Plurnk Web (plurnk-web)",
+      "sections": [
+        {
+          "ref": "App. B.2",
+          "title": "Listener, Socket, Web, and Origin Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-network"
+        },
+        {
+          "ref": "§1.2",
+          "title": "Persistent Plurnking",
+          "path": "parts/part-1-principles/01-overview.md#sec-persistent-plurnking"
+        },
+        {
+          "ref": "§9.4",
+          "title": "Authentication, Proposal Governance, and Spend Accounting",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-auth-proposals-quotas"
+        },
+        {
+          "ref": "§11.3",
+          "title": "Composer Sigils, Inline Proposals, and Questions",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-sigils-and-gates"
+        },
+        {
+          "ref": "§12.5",
+          "title": "Remote Authentication, Proxies, and White-Label Hosting",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-auth-and-branding"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "plurnk-omarchy desktop integration",
+      "sections": [
+        {
+          "ref": "§12.4",
+          "title": "Native Desktop Integration and `plurnk-omarchy`",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-desktop-and-omarchy"
+        },
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "ref": "§15.1",
+          "title": "Watching Without Polling",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-watching-without-polling"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "PlurnkAcpClient",
+      "sections": [
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        },
+        {
+          "ref": "§21.1",
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        }
+      ]
+    },
+    {
+      "term": "PlurnkActorSession",
+      "sections": [
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§24.2",
+          "title": "Progressive Live UI Over `/acp` and `/notifications`",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-progressive-live-ui"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        },
+        {
+          "ref": "§21.1",
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        },
+        {
+          "ref": "§22.4",
+          "title": "Mounting Deep Skills Alongside Domain MCP Skills",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-composing-deep-skills"
+        }
+      ]
+    },
+    {
+      "term": "plurnkbot chat bridge",
+      "sections": [
+        {
+          "ref": "§14.4",
+          "title": "Case Study: `@plurnk/plurnkbot` in Production",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnkbot-case-study"
+        },
+        {
+          "ref": "§18.4",
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        },
+        {
+          "ref": "§24.3",
+          "title": "Extending Outward: Social Rooms and Specialist Boundaries",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-social-rooms-and-specialists"
+        },
+        {
+          "ref": "§1.2",
+          "title": "Persistent Plurnking",
+          "path": "parts/part-1-principles/01-overview.md#sec-persistent-plurnking"
+        },
+        {
+          "ref": "Preface",
+          "title": "Preface",
+          "path": "preface.md#sec-preface"
+        },
+        {
+          "ref": "§15.2",
+          "title": "Ingesting the Outside World with Passive Streams",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-passive-streams"
+        },
+        {
+          "ref": "§17.5",
+          "title": "Production Hardening Profiles",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Principals (model, client, _plurnk)",
+      "sections": [
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§4.2",
+          "title": "Three Principals, One Machine",
+          "path": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-three-principals"
+        },
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        }
+      ]
+    },
+    {
+      "term": "Problem Details (RFC 9457)",
+      "sections": [
+        {
+          "ref": "§14.1",
+          "title": "Plurnk Beneath Your Application",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-plurnk-beneath-your-app"
+        },
+        {
+          "ref": "§21.1",
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§10.2",
+          "title": "Five-Descriptor Pipelines and Schema-Checked Output",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-five-descriptor-pipelines"
+        }
+      ]
+    },
+    {
+      "term": "Proposals & /review",
+      "sections": [
+        {
+          "ref": "§11.3",
+          "title": "Composer Sigils, Inline Proposals, and Questions",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-sigils-and-gates"
+        },
+        {
+          "ref": "App. A.5",
+          "title": "Interactive Slash Commands",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-slash-commands"
+        },
+        {
+          "ref": "§9.4",
+          "title": "Authentication, Proposal Governance, and Spend Accounting",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-auth-proposals-quotas"
+        },
+        {
+          "ref": "App. B.5",
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        }
+      ]
+    },
+    {
+      "term": "read verb",
+      "sections": [
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§2.2",
+          "title": "Simmering the Stew",
+          "path": "parts/part-1-principles/02-perpetual-stew.md#sec-simmering-the-stew"
+        },
+        {
+          "ref": "§10.4",
+          "title": "Flags Are the Cascade Spelled Once",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "ref": "§13.4",
+          "title": "File Membership and Workspace Actors",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-members-and-actors"
+        },
+        {
+          "ref": "§19.2",
+          "title": "Teaching Plurnk New File and Binary Formats (`mimetype`)",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-mimetypes"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "reasoning:// journal plane",
+      "sections": [
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§16.1",
+          "title": "Curation Without Amnesia",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-curation-without-amnesia"
+        },
+        {
+          "ref": "§21.4",
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "Regular expression (/) dialect",
+      "sections": [
+        {
+          "ref": "§5.1",
+          "title": "Bulk Pattern Matching at Scale",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-bulk-pattern-matching"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "RENO (Reflective Emission Normalization)",
+      "sections": [
+        {
+          "ref": "§4.3",
+          "title": "Laziness and Forgiveness",
+          "path": "parts/part-2-paradigms/04-the-plurnk-environment.md#sec-laziness-and-forgiveness"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Requiem forensics (--requiem)",
+      "sections": [
+        {
+          "ref": "§16.3",
+          "title": "Forensic Flight Records and `--requiem` Interviews",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-forensic-digests-and-requiem"
+        },
+        {
+          "ref": "§18.4",
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        },
+        {
+          "ref": "§15.4",
+          "title": "Event-Driven Automation with URI Triggers",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-uri-event-triggers"
+        },
+        {
+          "ref": "§17.2",
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "ref": "§18.2",
+          "title": "Outbound MCP: Attaching External Tool and Data Servers",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-outbound-mcp"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        }
+      ]
+    },
+    {
+      "term": "Reward ledgers & rewards.md",
+      "sections": [
+        {
+          "ref": "§23.3",
+          "title": "Factual Ledgers Paired with Living Workspace Policy",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-factual-ledgers-living-policy"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§23.1",
+          "title": "Drawing the Domain Boundary: Why Six Tools Beat Raw SQL",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-drawing-domain-boundary"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§24.3",
+          "title": "Extending Outward: Social Rooms and Specialist Boundaries",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-social-rooms-and-specialists"
+        }
+      ]
+    },
+    {
+      "term": "SCIM 2.0 actor roster",
+      "sections": [
+        {
+          "ref": "§21.2",
+          "title": "Actors: OIDC Sign-In and Zero-Shadow Rosters",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-shadow-actor-rosters"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "App. B.3",
+          "title": "Authentication, Delegation, and Tenancy Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-auth"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        }
+      ]
+    },
+    {
+      "term": "Scoutmaster Gookie",
+      "sections": [
+        {
+          "ref": "§13.3",
+          "title": "Personas: Identity, Ceilings, and Actor Isolation",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-personas"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§21.4",
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        },
+        {
+          "ref": "§22.1",
+          "title": "Why Structured Domains Break Chunked Retrieval",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-beyond-chunked-rag"
+        }
+      ]
+    },
+    {
+      "term": "Secret store (--secret)",
+      "sections": [
+        {
+          "ref": "§11.4",
+          "title": "Driving Workspace Subsystems Without a Model",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-subsystems"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§8.1",
+          "title": "Workstation and Headless Installs",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-workstation-and-headless"
+        },
+        {
+          "ref": "§9.2",
+          "title": "The Two-Stage Cascade and Secret Custody",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-two-stage-cascade"
+        },
+        {
+          "ref": "§18.2",
+          "title": "Outbound MCP: Attaching External Tool and Data Servers",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-outbound-mcp"
+        },
+        {
+          "ref": "App. B.1",
+          "title": "Precedence Across the Two-Stage Cascade",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cascade-order"
+        }
+      ]
+    },
+    {
+      "term": "send verb",
+      "sections": [
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§7.1",
+          "title": "Open Messages and Turn Settlement",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-open-messages"
+        },
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        },
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§7.3",
+          "title": "Projecting Outward to Open Wire Standards",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-wire-projection"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "§16.4",
+          "title": "Standards-Pure OpenTelemetry (`@plurnk/plurnk-otel`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-opentelemetry"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        }
+      ]
+    },
+    {
+      "term": "Sessions (session://)",
+      "sections": [
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "§21.1",
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        },
+        {
+          "ref": "§24.1",
+          "title": "Silence by Default: Obligation-Driven Wakeups",
+          "path": "parts/part-4-patterns/24-obligation-ux-and-choreography.md#sec-silence-by-default"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§13.3",
+          "title": "Personas: Identity, Ceilings, and Actor Isolation",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-personas"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        }
+      ]
+    },
+    {
+      "term": "sh, js, & python3 executors",
+      "sections": [
+        {
+          "ref": "§8.3",
+          "title": "Trust Boundaries and Network Exposure",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-trust-boundaries"
+        },
+        {
+          "ref": "§9.1",
+          "title": "Why Everything Is an Environment Variable",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-why-env-cascade"
+        },
+        {
+          "ref": "§17.1",
+          "title": "Three Orthogonal Trust Planes",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-three-trust-planes"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "ref": "§18.2",
+          "title": "Outbound MCP: Attaching External Tool and Data Servers",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-outbound-mcp"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        }
+      ]
+    },
+    {
+      "term": "Skills (SKILL.md & skill://)",
+      "sections": [
+        {
+          "ref": "§22.3",
+          "title": "Zero-Scan Visual Fluency with EXIF and `skill://` Pass-Through",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-zero-scan-visual-fluency"
+        },
+        {
+          "ref": "§13.2",
+          "title": "Portable Agent Skills and Progressive Disclosure",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-agent-skills"
+        },
+        {
+          "ref": "§22.4",
+          "title": "Mounting Deep Skills Alongside Domain MCP Skills",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-composing-deep-skills"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        },
+        {
+          "ref": "§22.2",
+          "title": "The Four-Tier Progressive Disclosure Spine",
+          "path": "parts/part-4-patterns/22-deep-skills.md#sec-deep-skill-spine"
+        },
+        {
+          "ref": "App. C",
+          "title": "Glossary of Plurnkisms",
+          "path": "appendices/c-glossary-of-plurnkisms.md#sec-appendix-glossary"
+        },
+        {
+          "ref": "§21.4",
+          "title": "Zero-Duplication Media and Skill Assets via `/entries`",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-zero-duplication-entries"
+        },
+        {
+          "ref": "§23.2",
+          "title": "Generative Study Artifacts: The Magic Markdown Play Engine",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-magic-markdown-play"
+        }
+      ]
+    },
+    {
+      "term": "SPEC.md contract file",
+      "sections": [
+        {
+          "ref": "§13.1",
+          "title": "Plain-Text Workspace Policy: SPEC.md and AGENTS.md",
+          "path": "parts/part-3-practices/13-skills-personas-and-policy.md#sec-workspace-policy-files"
+        },
+        {
+          "ref": "§19.4",
+          "title": "Custom URI Schemes, Providers, and Daemon Modules",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-schemes-providers-modules"
+        },
+        {
+          "ref": "§10.1",
+          "title": "A Stateless Filter Backed by a Stateful Daemon",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-stateless-filter-stateful-daemon"
+        },
+        {
+          "ref": "§20.3",
+          "title": "Bootstrapping and Graceful Standalone Fallbacks",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-wiring-two-process-stack"
+        },
+        {
+          "ref": "§1.2",
+          "title": "Persistent Plurnking",
+          "path": "parts/part-1-principles/01-overview.md#sec-persistent-plurnking"
+        },
+        {
+          "ref": "§10.3",
+          "title": "Hardened Automation: Scopes, Budgets, and Exit Codes",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-hardened-automation"
+        },
+        {
+          "ref": "§10.4",
+          "title": "Flags Are the Cascade Spelled Once",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-flags-as-cascade"
+        },
+        {
+          "ref": "§18.4",
+          "title": "Editors, CI Actions, and Ready-Made Connectors",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-editors-ci-and-connectors"
+        }
+      ]
+    },
+    {
+      "term": "SQLite WAL & CAS persistence",
+      "sections": [
+        {
+          "ref": "§20.2",
+          "title": "The Division of Authority: What to Keep and What to Delete",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-division-of-authority"
+        },
+        {
+          "ref": "§8.4",
+          "title": "Containers, Orchestrators, and CI/CD",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-containers-orchestrators-ci"
+        },
+        {
+          "ref": "§16.3",
+          "title": "Forensic Flight Records and `--requiem` Interviews",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-forensic-digests-and-requiem"
+        },
+        {
+          "ref": "§8.2",
+          "title": "Daemon Supervision and Scale-to-Zero Hibernation",
+          "path": "parts/part-3-practices/08-installing-plurnk.md#sec-supervision-and-hibernation"
+        },
+        {
+          "ref": "§15.3",
+          "title": "Schedules, Scripted Macros, and Bilateral Obligations",
+          "path": "parts/part-3-practices/15-plurnk-notifications.md#sec-schedules-macros-obligations"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§20.1",
+          "title": "Keeping the LLM Off the Hot Path",
+          "path": "parts/part-4-patterns/20-lazy-agentic-applications.md#sec-llm-off-the-hot-path"
+        },
+        {
+          "ref": "§23.3",
+          "title": "Factual Ledgers Paired with Living Workspace Policy",
+          "path": "parts/part-4-patterns/23-narrow-domain-mcp-surfaces.md#sec-factual-ledgers-living-policy"
+        }
+      ]
+    },
+    {
+      "term": "SSRF & DNS-pinned egress guards",
+      "sections": [
+        {
+          "ref": "§17.5",
+          "title": "Production Hardening Profiles",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        },
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "ref": "App. B.5",
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        },
+        {
+          "ref": "§18.3",
+          "title": "Symmetrical Inbound `/mcp`: Plurnk as an MCP Server",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-inbound-mcp"
+        },
+        {
+          "ref": "App. B.4",
+          "title": "Model Routing, Effort, and Provider Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-models"
+        }
+      ]
+    },
+    {
+      "term": "Symbol graph (&) dialect",
+      "sections": [
+        {
+          "ref": "§5.1",
+          "title": "Bulk Pattern Matching at Scale",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-bulk-pattern-matching"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    },
+    {
+      "term": "Tenancy triad (acp, session, actor)",
+      "sections": [
+        {
+          "ref": "§17.5",
+          "title": "Production Hardening Profiles",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§21.3",
+          "title": "Personas: Addressing Inference Without Hardcoding Models",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-structural-role-boundaries"
+        },
+        {
+          "ref": "§14.2",
+          "title": "Driving Workspaces and Actor Sessions over `/acp`",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-acp-client-sdk"
+        },
+        {
+          "ref": "§14.3",
+          "title": "Scoped Tokens, Workload Grants, and Delegation",
+          "path": "parts/part-3-practices/14-runtime-plurnk.md#sec-runtime-tokens-and-delegation"
+        },
+        {
+          "ref": "§21.1",
+          "title": "Permissions: Workspace Tenancy and Bilateral Authority",
+          "path": "parts/part-4-patterns/21-personas-permissions-and-actors.md#sec-mapping-product-tenancy"
+        },
+        {
+          "ref": "App. B.3",
+          "title": "Authentication, Delegation, and Tenancy Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-auth"
+        }
+      ]
+    },
+    {
+      "term": "wait verb",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§6.1",
+          "title": "Host Runtimes and Streams",
+          "path": "parts/part-2-paradigms/06-the-plurnk-subsystems.md#sec-host-runtimes"
+        },
+        {
+          "ref": "§7.1",
+          "title": "Open Messages and Turn Settlement",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-open-messages"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "App. A.2",
+          "title": "Core Instruction Set and Built-In Tools",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-core-verbs"
+        }
+      ]
+    },
+    {
+      "term": "WebSockets (ws:// & wss://)",
+      "sections": [
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§17.3",
+          "title": "The Capability Lattice, Delegation, and Enterprise MCP Auth",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-capability-lattice-and-ema"
+        },
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        },
+        {
+          "ref": "App. B.2",
+          "title": "Listener, Socket, Web, and Origin Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-network"
+        },
+        {
+          "ref": "App. B.5",
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        }
+      ]
+    },
+    {
+      "term": "work verb",
+      "sections": [
+        {
+          "ref": "§5.3",
+          "title": "The Plurnk Server",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-plurnk-server"
+        },
+        {
+          "ref": "§7.2",
+          "title": "The Durable Session Graph",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-session-graph"
+        },
+        {
+          "ref": "§7.3",
+          "title": "Projecting Outward to Open Wire Standards",
+          "path": "parts/part-2-paradigms/07-the-plurnk-messaging-model.md#sec-wire-projection"
+        },
+        {
+          "ref": "§9.3",
+          "title": "Model Discovery, Aliases, Failover Chains, and Effort",
+          "path": "parts/part-3-practices/09-configuring-plurnk.md#sec-models-aliases-effort"
+        },
+        {
+          "ref": "§11.1",
+          "title": "A Thin Viewport onto a Living Daemon",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-thin-terminal-viewport"
+        },
+        {
+          "ref": "§11.2",
+          "title": "Navigating Workspaces, Session Trees, and Time",
+          "path": "parts/part-3-practices/11-terminal-plurnk.md#sec-term-topology-and-time"
+        },
+        {
+          "ref": "§12.1",
+          "title": "A Zero-State Browser Workbench",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-zero-state-browser-workbench"
+        },
+        {
+          "ref": "§12.3",
+          "title": "Visual Administration Across Service, Workspace, and Session",
+          "path": "parts/part-3-practices/12-web-and-desktop-plurnk.md#sec-web-scoped-settings"
+        }
+      ]
+    },
+    {
+      "term": "Workload Authorization Grants (WAG)",
+      "sections": [
+        {
+          "ref": "§17.2",
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "ref": "App. B.3",
+          "title": "Authentication, Delegation, and Tenancy Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-auth"
+        },
+        {
+          "ref": "§17.5",
+          "title": "Production Hardening Profiles",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        }
+      ]
+    },
+    {
+      "term": "Workspaces",
+      "sections": [
+        {
+          "ref": "§17.4",
+          "title": "Outbound Network, Filesystem, and Subprocess Confinement",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-host-confinement"
+        },
+        {
+          "ref": "§17.5",
+          "title": "Production Hardening Profiles",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        },
+        {
+          "ref": "§10.5",
+          "title": "Zero-Token Scripts, Subcommands, and ACP Passthrough",
+          "path": "parts/part-3-practices/10-command-line-plurnk.md#sec-scripts-subcommands-acp"
+        },
+        {
+          "ref": "App. A.4",
+          "title": "`plurnk` CLI Subcommands, Descriptors, and Exit Codes",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-cli"
+        },
+        {
+          "ref": "App. B.5",
+          "title": "Execution, Sandboxing, and Subsystem Ceilings",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-vm"
+        }
+      ]
+    },
+    {
+      "term": "XDG Base Directories",
+      "sections": [
+        {
+          "ref": "§17.2",
+          "title": "OAuth 2.1, OIDC, and Workload Authorization Grants",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-oauth-oidc-wag"
+        },
+        {
+          "ref": "§16.4",
+          "title": "Standards-Pure OpenTelemetry (`@plurnk/plurnk-otel`)",
+          "path": "parts/part-3-practices/16-journaling-rollback-and-telemetry.md#sec-opentelemetry"
+        },
+        {
+          "ref": "§17.5",
+          "title": "Production Hardening Profiles",
+          "path": "parts/part-3-practices/17-auth-security-and-hardening.md#sec-hardening-profiles"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "App. B.1",
+          "title": "Precedence Across the Two-Stage Cascade",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cascade-order"
+        },
+        {
+          "ref": "App. B.6",
+          "title": "Storage, Hibernation, and OpenTelemetry Variables",
+          "path": "appendices/b-configuration-catalog.md#sec-ref-cfg-storage-otel"
+        }
+      ]
+    },
+    {
+      "term": "XPath 1.0 (//) dialect",
+      "sections": [
+        {
+          "ref": "§5.1",
+          "title": "Bulk Pattern Matching at Scale",
+          "path": "parts/part-2-paradigms/05-the-plurnk-primitives.md#sec-bulk-pattern-matching"
+        },
+        {
+          "ref": "§18.1",
+          "title": "Native Web, SSE, WebSocket, and Multimodal URIs",
+          "path": "parts/part-3-practices/18-plurnk-integrations.md#sec-web-and-multimodal-uris"
+        },
+        {
+          "ref": "§19.1",
+          "title": "A Radically Pluggable Virtual Machine",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-pluggable-vm"
+        },
+        {
+          "ref": "§19.2",
+          "title": "Teaching Plurnk New File and Binary Formats (`mimetype`)",
+          "path": "parts/part-3-practices/19-plurnk-plugins.md#sec-authoring-mimetypes"
+        },
+        {
+          "ref": "App. A.3",
+          "title": "Range, Pattern, URI, and Capability Grammars",
+          "path": "appendices/a-isa-cli-slash-reference.md#sec-ref-grammars"
+        }
+      ]
+    }
+  ]
+}
